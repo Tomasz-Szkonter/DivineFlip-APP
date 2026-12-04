@@ -22,7 +22,7 @@ const DEFAULTS = {
   capDiv: '30', capEx: '0', goldPerUnit: '350',
   cDiv: '198', cIE: '1380', cID: '7.2', cCha: '21.5', cICha: '', cUnits: '30',
   sortKey: 'score', sortDir: 'desc', search: '', buyCur: 'any', sellCur: 'any', showImplied: false,
-  persistentOnly: false,
+  persistentOnly: false, robustOnly: false,
   // league '' = auto: follow whatever league is active (survives league launches like 1.0).
   league: '', hiddenCats: [], liveUrl: ENV_LIVE_URL, v: SETTINGS_VERSION,
 };
@@ -70,10 +70,10 @@ function looseItem(o) {
   const cha = o.cha != null ? num(o.cha) : null;
   const cat = (o.cat || o.CategoryApiId || o.category || 'currency').toString().toLowerCase();
   const vol = num(o.CurrentQuantity ?? o.vol ?? o.Quantity ?? 0);
-  // Pass through liq/spark/seen/icon when pasting a full DivineFlip snapshot (else they're absent).
+  // Pass through liq/spark/seen/band/icon when pasting a full DivineFlip snapshot (else absent).
   return {
     id: o.id || o.ApiId, name, cat, ex, div, cha, vol, liq: o.liq, spark: o.spark, seen: o.seen,
-    icon: o.icon || o.IconUrl,
+    band: o.band, icon: o.icon || o.IconUrl,
   };
 }
 
@@ -96,6 +96,22 @@ function SeenBadge({ o }) {
       title={`This ${o.buyCur.toUpperCase()}→${o.sellCur.toUpperCase()} edge showed up in ${o.seenN} of the last ${o.seenOf} hourly market readings. Prices are hourly averages, so a one-off gap is often noise; a persistent one is more likely real.`}>
       {o.seenN}/{o.seenOf}
     </span>
+  );
+}
+
+// Worst-case margin from GGG's hourly price range, shown under the average margin.
+function WorstLine({ r }) {
+  if (r.worstPct == null) return null;
+  const cls = r.robust ? 'hi' : r.robust === false ? 'lo' : 'na';
+  const title = r.robust
+    ? 'Held for every trade this hour (GGG): buying at the highest price and selling at the lowest still profits.'
+    : r.robust === false
+      ? 'The two books’ price ranges overlapped this hour (GGG): at the worst prices this loop loses.'
+      : 'Too few trades this hour (< 5 units on a book) to judge the range.';
+  return (
+    <div className={`worst ${cls}`} title={title}>
+      worst {r.worstPct > 0 ? '+' : ''}{fmt(r.worstPct, 1)}%
+    </div>
   );
 }
 
@@ -179,6 +195,18 @@ export default function App() {
     }
   }
 
+  // GGG's hourly price ranges (`band`) come only from the pipeline and describe ONE market hour:
+  // carry them onto Worker data of the same league and the same hour, never across hours.
+  function carryBands(data, prev) {
+    if (!prev || prev.league !== data.league || !prev.epoch || prev.epoch !== data.epoch) return;
+    const band = new Map(prev.items.filter((i) => i.band).map((i) => [i.id || i.name, i.band]));
+    if (!band.size) return;
+    for (const it of data.items) {
+      if (!it.band && band.has(it.id || it.name)) it.band = band.get(it.id || it.name);
+    }
+    if (!data.ggg && prev.ggg) data.ggg = prev.ggg;
+  }
+
   // A snapshot is "full schema" once it carries the multi-currency / liquidity fields.
   const isFull = (snap) => !!snap && snap.chaosPrice != null;
 
@@ -200,6 +228,7 @@ export default function App() {
     const prev = prevSnapRef.current;
     if (!data.rateHist && prev?.rateHist && prev.league === data.league) data.rateHist = prev.rateHist;
     carrySeen(data, prev);
+    carryBands(data, prev);
     prevSnapRef.current = data;
     setSnapshot(data);
     const real = data.items.filter((i) => i.div != null).length;
@@ -324,6 +353,7 @@ export default function App() {
     if (!o.hasEdge) return settings.showImplied;
     if (o.marginPct < num(settings.minMargin)) return false;
     if (settings.persistentOnly && !(o.persist != null && o.persist >= 0.5)) return false;
+    if (settings.robustOnly && o.robust !== true) return false;
     if (settings.buyCur !== 'any' && o.buyCur !== settings.buyCur) return false;
     if (settings.sellCur !== 'any' && o.sellCur !== settings.sellCur) return false;
     const q = settings.search.trim().toLowerCase();
@@ -333,7 +363,7 @@ export default function App() {
 
   const view = useMemo(
     () => rankOpportunities(opps.filter(passesFilters), settings.sortKey, { limit: 60, dir: settings.sortDir }),
-    [opps, settings.hiddenCats, settings.showImplied, settings.minMargin, settings.buyCur, settings.sellCur, settings.search, settings.sortKey, settings.sortDir, settings.persistentOnly], // eslint-disable-line
+    [opps, settings.hiddenCats, settings.showImplied, settings.minMargin, settings.buyCur, settings.sellCur, settings.search, settings.sortKey, settings.sortDir, settings.persistentOnly, settings.robustOnly], // eslint-disable-line
   );
 
   // Empty table → say which filter emptied it (each count = rows that filter alone hides).
@@ -349,12 +379,16 @@ export default function App() {
     add(`min margin ${fmt(mm)}%`, edges.filter((o) => o.marginPct < mm).length);
     add('switched-off categories', edges.filter((o) => !catActive(o.cat)).length);
     if (settings.persistentOnly) add('“Persistent only”', edges.filter((o) => !(o.persist != null && o.persist >= 0.5)).length);
+    if (settings.robustOnly) {
+      add(edges.some((o) => o.worstPct != null) ? '“Robust only”' : '“Robust only” (this data has no GGG price ranges yet)',
+        edges.filter((o) => o.robust !== true).length);
+    }
     if (settings.buyCur !== 'any') add(`Buy: ${CUR[settings.buyCur].label}`, edges.filter((o) => o.buyCur !== settings.buyCur).length);
     if (settings.sellCur !== 'any') add(`Sell: ${CUR[settings.sellCur].label}`, edges.filter((o) => o.sellCur !== settings.sellCur).length);
     if (q) add(`search “${settings.search.trim()}”`, edges.filter((o) => !o.name.toLowerCase().includes(q)).length);
     return out;
   };
-  const FILTER_KEYS = ['minMargin', 'minVol', 'search', 'buyCur', 'sellCur', 'showImplied', 'persistentOnly', 'hiddenCats', 'league'];
+  const FILTER_KEYS = ['minMargin', 'minVol', 'search', 'buyCur', 'sellCur', 'showImplied', 'persistentOnly', 'robustOnly', 'hiddenCats', 'league'];
   const resetFilters = () => {
     const wasPinned = !!settings.league;
     setSettings((s) => ({ ...s, ...Object.fromEntries(FILTER_KEYS.map((k) => [k, DEFAULTS[k]])) }));
@@ -604,6 +638,10 @@ export default function App() {
               <input type="checkbox" checked={settings.persistentOnly} onChange={(e) => setField('persistentOnly', e.target.checked)} />
               Persistent only
             </label>
+            <label className="implied-toggle" title="Only edges that held for every trade this hour (GGG data): buying at the hour's highest price and selling at its lowest still profits, on at least 5 units per book">
+              <input type="checkbox" checked={settings.robustOnly} onChange={(e) => setField('robustOnly', e.target.checked)} />
+              Robust only
+            </label>
           </div>
           <div className="chips" style={{ marginBottom: 14 }}>
             {allCats.length === 0
@@ -661,7 +699,10 @@ export default function App() {
                               : <span className="oneway" title="One-way — the sell side has no stock; you may not be able to sell back">✗</span>)}
                             {r.hasEdge && <SeenBadge o={r} />}
                           </td>
-                          <td className={`num ${pc}`}>{fmt(r.marginPct)}%</td>
+                          <td className={`num ${pc}`}>
+                            {fmt(r.marginPct)}%
+                            <WorstLine r={r} />
+                          </td>
                           <td className={`num ${pc}`}>{fmt(r.perUnit)} <span className="exalted">ex</span></td>
                           <td className="num">
                             <div className="volcell">
@@ -788,7 +829,8 @@ league:   ${snapshot.league}
 divine:   ${snapshot.divinePrice} ex   chaos: ${snapshot.chaosPrice} ex
 market:   ${snapshot.epoch ? new Date(snapshot.epoch * 1000).toISOString() : '—'}${age ? ` (${age.label})` : ''}
 fetched:  ${snapshot.updated}
-items:    ${snapshot.items.length}   with persistence: ${snapshot.items.filter((i) => i.seen).length}
+items:    ${snapshot.items.length}   with persistence: ${snapshot.items.filter((i) => i.seen).length}   with GGG range: ${snapshot.items.filter((i) => i.band).length}
+ggg:      ${snapshot.ggg ? `${new Date(snapshot.ggg.hour * 1000).toISOString().slice(11, 16)} UTC · ${snapshot.ggg.markets} markets · ${snapshot.ggg.mapped} items matched` : 'none (Live data newer than the last pipeline run, or GGG unavailable)'}
 warnings: ${(snapshot.warnings || []).join(' | ') || 'none'}
 sample:   ${JSON.stringify(snapshot.items[0] || {}, null, 0)}`}
                   </pre>
@@ -947,6 +989,19 @@ function FlipDetail({ r, d, ch, goldPerUnit, onSend, onGuide }) {
         <KV k="Persistence">{r.seenOf != null
           ? <span className={`num ${r.persist >= 0.5 ? 'profit' : 'loss'}`}>{fmt(r.seenN, 0)} of last {fmt(r.seenOf, 0)} readings</span>
           : <span className="num muted">— (needs ≥ 2 hourly readings)</span>}</KV>
+        <KV k="Worst case this hour (GGG)">{r.worstPct != null
+          ? <span className={`num ${r.robust ? 'profit' : r.robust === false ? 'loss' : ''}`}>
+            {r.worstPct > 0 ? '+' : ''}{fmt(r.worstPct, 1)}% · {r.robust ? 'held all hour' : r.robust === false ? 'ranges overlap' : 'too few trades'}
+          </span>
+          : <span className="num muted">— (no GGG range for this hour)</span>}</KV>
+        {r.buyBand && r.sellBand && (
+          <KV k="Range this hour · buy / sell book">
+            <span className="num">
+              {fmt(r.buyBand[0], 4)}–{fmt(r.buyBand[1], 4)} <span className={buy.cls}>{buy.label}</span>
+              {' / '}{fmt(r.sellBand[0], 4)}–{fmt(r.sellBand[1], 4)} <span className={sell.cls}>{sell.label}</span>
+            </span>
+          </KV>
+        )}
         <KV k="Units @ your capital"><span className="num">{fmt(r.units, 0)}</span></KV>
         <KV k="Total @ your capital"><span className={`num ${pc}`}>{fmt(r.totalProfit, 0)} ex</span></KV>
       </div>
@@ -1023,6 +1078,18 @@ function FlipDetail({ r, d, ch, goldPerUnit, onSend, onGuide }) {
           {r.seenOf != null && (
             <li><b>Persistence {fmt(r.seenN, 0)}/{fmt(r.seenOf, 0)}</b> — the same {buy.label}→{sell.label} gap showed up in {fmt(r.seenN, 0)} of the last {fmt(r.seenOf, 0)} hourly readings. poe2scout prices are hourly averages per book, so a one-off gap is often noise; a recurring one is more likely a real, repeatable edge.</li>
           )}
+          {r.worstPct != null && r.buyBand && r.sellBand && (
+            <li>
+              <b>Worst case {r.worstPct > 0 ? '+' : ''}{fmt(r.worstPct, 1)}%</b> — GGG's own data shows the price range of every trade this hour:
+              one {r.name} went for {fmt(r.buyBand[0], 4)}–{fmt(r.buyBand[1], 4)} {buy.label} on the <b className={buy.cls}>{buy.name}</b> book
+              and {fmt(r.sellBand[0], 4)}–{fmt(r.sellBand[1], 4)} {sell.label} on the <b className={sell.cls}>{sell.name}</b> book.{' '}
+              {r.robust
+                ? 'Even buying at the highest and selling at the lowest of those prices made money, so the gap held all hour — not just on the averages.'
+                : r.robust === false
+                  ? 'At the worst of those prices this loop loses money: the average edge may simply not be there when you trade.'
+                  : 'Fewer than 5 units traded on one of the books — too few trades to judge the range.'}
+            </li>
+          )}
           <li><b>Profit / 1000 gold {fmt(r.ppg * 1000)} ex</b> — the exchange charges gold per trade; this is the ex you earn per 1,000 gold of fees. Higher = more gold-efficient.</li>
           <li><b>@ your capital</b> — with the orbs you entered in Settings → Your capital you can run ~<span className="num">{fmt(r.units, 0)}</span> loops now for ~<span className="num">{fmt(r.totalProfit, 0)}</span> ex. This is just a personal figure — it never affects the ranking.</li>
         </ul>
@@ -1046,6 +1113,7 @@ function GuideDrawer({ open, onClose }) {
     ['Profit / flip', '200.8 ex'],
     ['Vol/h', '1,471'],
     ['Persistence', '5 of last 6 readings'],
+    ['Worst case this hour (GGG)', '+6.4% · held all hour'],
     ['Value via Exalted market', '1,179.83 ex'],
     ['Value via Divine market', '1,380.63 ex (6.888 div)'],
     ['Profit / unit', '200.8 ex'],
@@ -1099,6 +1167,7 @@ function GuideDrawer({ open, onClose }) {
             <li><b>Profit / flip — 200.8 ex.</b> The ex you net on a single unit: 1,380.63 − 1,179.83.</li>
             <li><b>Vol/h — 1,471.</b> Units traded in the last hour on the thinner book. High volume = your orders fill fast; thin volume = you may not get filled at the shown price.</li>
             <li><b>Persistence — 5 of last 6 readings.</b> poe2scout publishes one hourly <i>average</i> per book, so a gap seen once can be timing noise. The same-direction gap recurring hour after hour is the signal you want. Top flips hide edges seen in fewer than half of the recent readings.</li>
+            <li><b>Worst case this hour — +6.4% · held all hour.</b> From GGG's own Currency Exchange data, which records the lowest and highest price traded on every book each hour. The worst case buys at the hour's <i>highest</i> price on the buy book and sells at its <i>lowest</i> on the sell book. Positive on at least 5 units per book = the gap held for every trade that hour (<b>Robust only</b> shows just these). “Ranges overlap” = at the worst prices the loop loses — the average edge may not be there when you trade. Also shown under the margin in the table.</li>
             <li><b>Hourly ceiling — 295,379 ex/h.</b> Profit if you captured the <i>entire</i> hourly flow (200.8 × 1,471). A ceiling — other traders share that flow and prices move as you trade.</li>
             <li><b>Profit / 1000 gold — 573.72 ex.</b> The exchange burns gold per trade. This is your ex earned per 1,000 gold of fees — a gold-efficiency score.</li>
             <li><b>Gold for 1 h of flow — 514,850 gold.</b> The gold you'd spend in fees to flip all ~1,471 units. Make sure you actually have the gold.</li>

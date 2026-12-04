@@ -65,26 +65,35 @@ All pair books in one call (no pagination; ~960 pairs late-league, ~2 150 mid-le
 - ⇒ **`VolumeTraded` = units traded in that hour** — already a per-hour rate, **not** a cumulative
   counter (it goes up and down between readings). The old `vph = Δvol/Δh` derivation was wrong and
   was removed; `vol` is shown as "/h".
-- ⇒ **`RelativePrice` is an hourly average** per side (≈ value in exalted;
-  `ValueTraded / VolumeTraded` ≈ `RelativePrice`). Different books average over different trades, so
+- ⇒ Prices are **hourly averages** per book. Different books average over different trades, so
   part of any cross-book gap is timing noise. Even the divine/exalted rate swings ±10 % hour to hour
-  in late-league data. Hence the **edge-persistence** feature (below).
+  in late-league data. Hence the **edge-persistence** feature (below) and GGG's price ranges.
+- **poe2scout relays GGG's own hourly digests**: on 2026-12-04 every one of 1,019 pairs matched the
+  GGG Currency Exchange feed's `volume_traded` for the same hour to the unit (see "GGG feed" below).
 - The newest reading can be **re-published** with refined numbers under the same `Epoch`
   (divine 407.9 → 463.7 within the 11:00 reading on 2026-12-04). Treat the latest hour as provisional.
 - `HighestStock` = max units listed on that side during the hour; `StockValue` ≈ HighestStock ×
   price (in exalted).
 
-### Price semantics
+### Price semantics (corrected 2026-12-04)
 
-- **In-book exchange rate = ratio of the two RelativePrices:** `1 A = (A.RelativePrice / B.RelativePrice) · B`.
-  Each book is independent, so an item reads a *different* exalted value via its exalted, divine
-  and chaos books. That drift is the triangular edge.
+- **In-book price = the hour's volume ratio:** `1 item = (counter.VolumeTraded / item.VolumeTraded)
+  counter` — the volume-weighted average rate of every trade in that book that hour, identical to
+  GGG's digest. Each book is independent, so an item reads a *different* exalted value via its
+  exalted, divine and chaos books. That drift is the triangular edge.
+- ⚠ **Do not divide the two `RelativePrice`s.** In the .NET API a side's `RelativePrice` is
+  *"counter units received per unit × the counter's **overall** value in ex"* (verified on all 761
+  item books to < 1 %). So `A.RelativePrice / B.RelativePrice` = (true ratio)² × v(B)/v(A): it
+  **squares every cross-book gap** (a real +10 % read as +21 %, a real +50 % as +125 %). DivineFlip
+  used that formula until 2026-12-04 — margins before then were inflated, and `topFlips`' 80 % cap
+  was tuned against the inflated numbers.
+- A book with no trade in the hour (`VolumeTraded` 0 on either side) has no price.
 - **Divine → exalted `d`:** from the direct `divine/exalted` book (`divinePrice`); chaos likewise
   (`chaosPrice`). Fallbacks: league `DivinePrice`, `DivinePrice / ChaosDivinePrice`.
-- Cheap items quoted against an expensive currency (e.g. a 0.5 ex item on the divine book) are
-  prone to absurd hourly averages from a handful of odd trades (Arcanist's Etcher: 0.5 ex on its
-  exalted book, ≈151 ex via its divine book on 12 divines of volume). The strict Top-Flips filter
-  (receive volume ≥ 500/h, margin ≤ 80 %, persistence) exists for exactly this.
+- Thin books produce absurd hourly averages from a handful of odd trades — e.g. Arcanist's Etcher
+  (14:00, 2026-12-04) traded anywhere from 0.07 to 9 ex on its exalted book within one hour. The
+  strict Top-Flips filter (receive volume ≥ 500/h, margin ≤ 80 %, persistence) and GGG's
+  worst-case margin exist for exactly this.
 
 ### How `shared/poe2scout.mjs` maps it (snapshot schema v3)
 
@@ -92,11 +101,13 @@ All pair books in one call (no pagination; ~960 pairs late-league, ~2 150 mid-le
 | --- | --- |
 | `id` | item `ApiId` (stable key; used for persistence + carry-forward) |
 | `icon` | `IconUrl` minus `https://web.poecdn.com/` (UI re-adds the host) |
-| `ex` / `div` / `cha` | item's RelativePrice ratio in its item/exalted, item/divine, item/chaos book; `null` = no book |
+| `ex` / `div` / `cha` | item's price in its item/exalted, item/divine, item/chaos book = counter units / item units traded that hour; `null` = no book / no trade |
 | `vol` | `min(VolumeTraded)` of the item side across the books it has — **units/hour** on the thinnest book |
 | `liq[cur]` | counter-currency (**receive**) side of the item/`cur` book: `{ s: StockValue, v: VolumeTraded }` |
 | `spark` | `Currencies/ByCategory` `PriceLogs[].Price`, 7 daily points, chronological, nulls dropped |
 | `seen` *(committed only)* | `[hits, readings, "buy>sell"]` from `data/edge-history.json` (see below) |
+| `band` *(committed only)* | `{ ex\|div\|cha: [lowest, highest, units] }` the item's price range in that book during the hour, from the GGG feed (see "GGG feed") |
+| top-level `ggg` *(committed only)* | `{ hour, markets, mapped, items, rates: { div, cha } }` — the GGG hour used, how many items matched, and divine/chaos ranges in ex; `null` when GGG was unavailable |
 | top-level `divinePrice` / `chaosPrice` | direct `divine/exalted`, `chaos/exalted` book ratios |
 | top-level `epoch` | `ExchangeSnapshot.Epoch` — the hour the reading describes; UI shows its age |
 | top-level `rateHist` | `{ div:{ '6h','1d','7d' }, cha:{…} }` value-in-ex series (see ByCategory) |
@@ -113,6 +124,53 @@ change, same epoch replaces). Each item then gets `seen = [n, of, dir]`: the sam
 appeared in `n` of the last `of` readings. Top Flips drop edges with `n/of < 0.5` once `of ≥ 3`, and
 the smart score is scaled by `0.4 + 0.6·n/of`. The Worker can't compute it (no history); the page
 carries `seen` forward from the committed snapshot of the same league.
+
+## GGG feed — official Currency Exchange history (`shared/ggg.mjs`)
+
+`GET https://web.poecdn.com/api/currency-exchange/poe2/<hour>` — public, no auth, "Public API" in
+the [GGG docs](https://www.pathofexile.com/developer/docs/reference#currency-exchange) (made public
+in 3.29, Jul 2026). Verified 2026-12-04:
+
+```json
+{ "next_change_id": 1796385600, "markets": [
+  { "league": "Forbidden Rites",
+    "market_id": "Metadata/Items/Currency/CurrencyModValues|Metadata/Items/Currency/CurrencyAddModToRare",
+    "market_pair": ["<DIV>", "<EX>"],
+    "volume_traded": { "<DIV>": 188, "<EX>": 77414 },
+    "lowest_stock":  { "<DIV>": 2217, "<EX>": 227363 },
+    "highest_stock": { "<DIV>": 2255, "<EX>": 265644 },
+    "lowest_ratio":  { "<DIV>": 1, "<EX>": 465 },
+    "highest_ratio": { "<DIV>": 1, "<EX>": 360 } } ] }
+```
+
+(`<DIV>` / `<EX>` stand for the full metadata paths. This hour: 188 Divine traded for 77,414 Exalted
+= 411.8 ex average, every trade between 360 and 465 ex.)
+
+- **One document = one hour, all leagues** of the realm (~1,650 markets, ~1.5 MB, ~90 KB gzipped).
+  `<hour>` = unix seconds truncated to the hour; the response describes that hour.
+- **Publication:** an hour appears shortly after it ends. The current / any future hour answers
+  **404** with `{ next_change_id: <first unpublished hour>, markets: [] }` → one request finds the
+  newest hour (`latestGggHour`). That 404 carries `Cache-Control: max-age=31536000` — never cache it
+  (Akamai itself doesn't: `Miss from child, Miss from parent`). The bare endpoint (no `<hour>`)
+  returns the *first* hour of history (Dec 2024, empty).
+- **No CORS** headers → pipeline / Worker only, never the browser.
+- **Ids are base-item metadata paths, no names.** Bases: Exalted `CurrencyAddModToRare`, Divine
+  `CurrencyModValues`, Chaos `CurrencyRerollRare` (Greater/Perfect variants end in `2`/`3`).
+- **Ratios** (undocumented, verified): `{ A: a, B: b }` = a rate of *a A : b B*. `lowest_ratio` /
+  `highest_ratio` are the min / max of (`market_pair[0]` per `market_pair[1]`) traded in the hour; the
+  hour's average (volume ratio) lies inside them on all 809 traded markets checked.
+- **Matching to poe2scout:** poe2scout relays these digests, so each item|base book is found by its
+  signature — same base, same units on both sides, same highest stock on both sides — intersected
+  across the item's books (`matchScoutToGgg`). 491 of 507 items matched uniquely, 0 conflicts; the
+  rest had no trades that hour. Icon art paths are **not** usable (Greater/Perfect orbs share art).
+- **Use in DivineFlip:** `band` per item (price range per book) → `worstCase()` in `src/lib/arb.js`:
+  buy at the hour's highest price on the buy book, sell at its lowest on the sell book, convert at
+  the hourly average. > 0 on ≥ 5 units per book = **robust** (the gap held for every trade that
+  hour). The pipeline fetches the hour matching poe2scout's epoch (`withGgg`); the Worker doesn't
+  (CPU budget), so the page carries `band` over from the committed snapshot **only for the same
+  hour**. A GGG failure is a warning, never a failed run.
+- Possible next uses: back-fill edge persistence from past hours; a GGG-only fallback when
+  poe2scout is down (needs a stored ApiId ↔ metadata map for names/icons).
 
 ## Currencies by category — `GET /poe2/Leagues/{League}/Currencies/ByCategory`
 

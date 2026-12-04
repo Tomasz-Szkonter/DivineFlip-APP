@@ -11,6 +11,8 @@ import {
   edgeRecord,
   pushEdgeHistory,
   persistenceOf,
+  worstCase,
+  ROBUST_MIN_UNITS,
 } from './arb.js';
 
 // A two-way-liquid book on every market, so liquidity never gates these fixtures unless we
@@ -360,5 +362,42 @@ describe('edge persistence — hourly-average noise filter', () => {
     expect(topFlips(steady, { minVol: 0 })).toHaveLength(1);
     const young = buildOpportunities([{ ...edgeItem, seen: [1, 2, 'ex>div'] }], 200); // < 3 readings
     expect(topFlips(young, { minVol: 0 })).toHaveLength(1);
+  });
+});
+
+describe('worst case — GGG hourly price range', () => {
+  // d = 400 ex. Item: 100 ex on the ex book, 0.3 div (= 120 ex) on the div book -> +20 % on the averages.
+  const base = { name: 'Ranged', cat: 'x', ex: 100, div: 0.3, cha: null, vol: 50, liq: LIQ };
+  const loopOf = (it) => bestLoop(it, { divinePrice: 400 });
+
+  it('buys at the highest price of the hour and sells at the lowest', () => {
+    const it = { ...base, band: { ex: [95, 104, 40], div: [0.28, 0.31, 20] } };
+    const w = worstCase(it, loopOf(it), { divinePrice: 400 });
+    expect(w.worstPct).toBeCloseTo((0.28 * 400 / 104 - 1) * 100, 10); // +7.7 %
+    expect(w.robust).toBe(true);
+  });
+
+  it('flags overlapping ranges as not robust, even on a fat average edge', () => {
+    const it = { ...base, band: { ex: [60, 140, 40], div: [0.2, 0.4, 20] } };
+    expect(worstCase(it, loopOf(it), { divinePrice: 400 })).toMatchObject({ robust: false });
+  });
+
+  it('cannot judge a range made of a handful of units', () => {
+    const it = { ...base, band: { ex: [100, 100, 1], div: [0.3, 0.3, ROBUST_MIN_UNITS] } };
+    const w = worstCase(it, loopOf(it), { divinePrice: 400 });
+    expect(w.worstPct).toBeCloseTo(20, 10);
+    expect(w.robust).toBeNull();
+  });
+
+  it('is unknown without a range (Worker data, unmatched item)', () => {
+    expect(worstCase(base, loopOf(base), { divinePrice: 400 })).toEqual({ worstPct: null, robust: null });
+    const partial = { ...base, band: { ex: [95, 104, 40] } };
+    expect(worstCase(partial, loopOf(partial), { divinePrice: 400 })).toEqual({ worstPct: null, robust: null });
+  });
+
+  it('rides along on every opportunity', () => {
+    const [o] = buildOpportunities([{ ...base, band: { ex: [95, 104, 40], div: [0.28, 0.31, 20] } }], 400);
+    expect(o).toMatchObject({ buyCur: 'ex', sellCur: 'div', robust: true, buyBand: [95, 104, 40], sellBand: [0.28, 0.31, 20] });
+    expect(o.worstPct).toBeGreaterThan(0);
   });
 });

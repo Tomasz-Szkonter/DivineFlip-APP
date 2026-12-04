@@ -108,6 +108,34 @@ export function bestLoop(
   return { buyCur, sellCur, buyValEx, sellValEx, perUnit, marginPct, twoWay, recvStock, recvVol, vals };
 }
 
+/** Units a book must trade in the hour before its price range means anything (1 trade = a point). */
+export const ROBUST_MIN_UNITS = 5;
+
+/**
+ * Worst case of a loop over the hour, from GGG's per-book price range (item.band[cur] =
+ * [lowest, highest, units] price in that currency): buy at the hour's HIGHEST price on the buy
+ * book, sell at its LOWEST on the sell book, convert at the hourly average rate. worstPct > 0
+ * means the gap held for every trade that hour — not just on the averages.
+ *
+ * @returns {{worstPct: ?number, robust: ?boolean}}  robust: true = held all hour on enough
+ *   trades; false = the ranges overlap (worst case is a loss); null = no range / too few trades.
+ */
+export function worstCase(item, loop, { divinePrice = 0, chaosPrice = 0 } = {}, { minUnits = ROBUST_MIN_UNITS } = {}) {
+  const none = { worstPct: null, robust: null };
+  if (!loop || !item || !item.band) return none;
+  const buy = item.band[loop.buyCur];
+  const sell = item.band[loop.sellCur];
+  if (!Array.isArray(buy) || !Array.isArray(sell)) return none;
+  const rate = { ex: 1, div: divinePrice, cha: chaosPrice };
+  const buyHi = buy[1] * rate[loop.buyCur];
+  const sellLo = sell[0] * rate[loop.sellCur];
+  if (!(buyHi > 0 && sellLo > 0)) return none;
+  const worstPct = (sellLo / buyHi - 1) * 100;
+  if (worstPct <= 0) return { worstPct, robust: false };
+  const enough = (buy[2] || 0) >= minUnits && (sell[2] || 0) >= minUnits;
+  return { worstPct, robust: enough ? true : null };
+}
+
 /**
  * Smallest whole-number lot for a flip. In-game the Currency Exchange only accepts integer
  * "give : get" ratios and trades whole orbs/items, so a per-1-item plan with sub-orb prices
@@ -269,6 +297,7 @@ export function buildOpportunities(
         r.seen[1] >= 2 &&
         (r.seen[2] == null || r.seen[2] === `${loop.buyCur}>${loop.sellCur}`);
       const persist = seenOk ? r.seen[0] / r.seen[1] : null;
+      const wc = worstCase(r, loop, { divinePrice: d || 0, chaosPrice });
       return {
         id: r.id || r.name,
         name: r.name,
@@ -304,6 +333,12 @@ export function buildOpportunities(
         persist,
         seenN: seenOk ? r.seen[0] : null,
         seenOf: seenOk ? r.seen[1] : null,
+        // GGG hourly price range (pipeline only): worst-case margin + "held all hour" flag, and
+        // the two books' ranges in their own currency for the detail view.
+        worstPct: wc.worstPct,
+        robust: wc.robust,
+        buyBand: loop && r.band ? r.band[loop.buyCur] || null : null,
+        sellBand: loop && r.band ? r.band[loop.sellCur] || null : null,
         // Smart score (margin x liquidity x persistence) and the hourly-flow profit ceiling
         // (= perUnit x units traded per hour; you'll only ever capture a share of it).
         score: scoreOf(marginPct, vol, persist),

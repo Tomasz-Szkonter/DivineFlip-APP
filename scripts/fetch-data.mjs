@@ -71,6 +71,10 @@ async function main() {
     source: 'github-action',
     withSpark: true,
     minItems: 10, // never replace a good snapshot with a half-populated league
+    // GGG's own digest of the same hour -> per-book price ranges (worst-case margins).
+    // GGG=0 turns it off; GGG_API overrides the base if GGG ever moves it.
+    withGgg: !/^(0|false|no|off)$/i.test(process.env.GGG || ''),
+    ...(process.env.GGG_API ? { gggApi: process.env.GGG_API } : {}),
   });
 
   const hist = attachPersistence(snapshot, await readJSON(HIST));
@@ -88,7 +92,11 @@ async function main() {
     `  league=${snapshot.league}  divinePrice=${snapshot.divinePrice}  chaosPrice=${snapshot.chaosPrice}  ` +
       `epoch=${snapshot.epoch ? new Date(snapshot.epoch * 1000).toISOString() : '—'}\n` +
       `  items=${snapshot.items.length}  (divine book: ${withDiv}, chaos book: ${withCha}, ` +
-      `persistence: ${withSeen} over ${hist.entries.length} reading(s))`,
+      `persistence: ${withSeen} over ${hist.entries.length} reading(s))` +
+      (snapshot.ggg
+        ? `\n  GGG ${new Date(snapshot.ggg.hour * 1000).toISOString().slice(11, 16)} UTC: ${snapshot.ggg.markets} markets, ` +
+          `${snapshot.ggg.mapped} items matched, ${snapshot.ggg.items} with a price range`
+        : ''),
   );
   for (const w of snapshot.warnings) console.warn(`  ⚠ ${w}`);
 }

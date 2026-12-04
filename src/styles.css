@@ -128,6 +128,10 @@ tbody tr:hover td { background: rgba(129,140,248,.06); }
 .seen.hi { color: var(--profit); border-color: rgba(52,211,153,.35); background: rgba(52,211,153,.07); }
 .seen.mid { color: var(--exalted); border-color: rgba(251,191,36,.3); }
 .seen.lo { color: var(--loss); border-color: rgba(251,113,133,.3); }
+.worst { font-size: 10.5px; font-weight: 600; margin-top: 2px; white-space: nowrap; }
+.worst.hi { color: var(--profit); }
+.worst.lo { color: var(--loss); opacity: .85; }
+.worst.na { color: var(--muted, #8b93a7); }
 /* data age in the ticker */
 .age-stale { color: var(--loss); }
 .age-old { color: var(--exalted); }

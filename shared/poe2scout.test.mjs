@@ -5,19 +5,30 @@ import { fetchSnapshot, classifyLeague, chooseLeague, getJSON } from './poe2scou
 const cur = (ApiId, Text, CategoryApiId = 'currency') => ({
   ApiId, Text, CategoryApiId, ItemId: ApiId.length, IconUrl: `https://web.poecdn.com//gen/image/x/${ApiId}.png`,
 });
-const side = (RelativePrice, VolumeTraded = 100, StockValue = 1000) => ({
+const side = (RelativePrice, VolumeTraded, StockValue = 1000) => ({
   RelativePrice: String(RelativePrice), VolumeTraded, StockValue: String(StockValue), ValueTraded: '0', HighestStock: 1,
 });
-// RelativePrice ~ value in exalted. divine = 400 ex, chaos = 30 ex.
-// Omen: ex book 1000 ex; divine book 2.75 div (=1100 ex); chaos book 35 cha (=1050 ex).
+// poe2scout's overall value (ex) per currency. Omen's 1050 deliberately differs from its in-book
+// prices — that's what exposed the old "RelativePrice ratio" bug (it squared every gap).
+const GLOBAL = { exalted: 1, divine: 400, chaos: 30, omen: 1050, vaal: 5 };
+// One hour of an A|B book: aVol units of A traded against bVol units of B. Like the real API,
+// a side's RelativePrice = (counter units received per unit) × the counter's overall value.
+const book = (a, b, aVol, bVol, { aStock = 1000, bStock = 1000 } = {}) => ({
+  CurrencyOne: a, CurrencyTwo: b,
+  CurrencyOneData: side(aVol ? (bVol / aVol) * GLOBAL[b.ApiId] : 0, aVol, aStock),
+  CurrencyTwoData: side(bVol ? (aVol / bVol) * GLOBAL[a.ApiId] : 0, bVol, bStock),
+});
+const DIV = cur('divine', 'Divine Orb'), EX = cur('exalted', 'Exalted Orb'), CHA = cur('chaos', 'Chaos Orb');
+const OMEN = cur('omen', 'Omen of Light', 'ritual');
+// divine = 400 ex, chaos = 30 ex. Omen: ex book 1000 ex; divine book 2.75 div (=1100 ex);
+// chaos book 35 cha (=1050 ex).
 const PAIRS = [
-  { CurrencyOne: cur('divine', 'Divine Orb'), CurrencyTwo: cur('exalted', 'Exalted Orb'), CurrencyOneData: side(400), CurrencyTwoData: side(1) },
-  { CurrencyOne: cur('chaos', 'Chaos Orb'), CurrencyTwo: cur('exalted', 'Exalted Orb'), CurrencyOneData: side(30), CurrencyTwoData: side(1) },
-  { CurrencyOne: cur('omen', 'Omen of Light', 'ritual'), CurrencyTwo: cur('exalted', 'Exalted Orb'), CurrencyOneData: side(1000, 50), CurrencyTwoData: side(1, 9000, 5e5) },
-  { CurrencyOne: cur('divine', 'Divine Orb'), CurrencyTwo: cur('omen', 'Omen of Light', 'ritual'), CurrencyOneData: side(400, 800, 7e5), CurrencyTwoData: side(1100, 20) },
-  { CurrencyOne: cur('omen', 'Omen of Light', 'ritual'), CurrencyTwo: cur('chaos', 'Chaos Orb'), CurrencyOneData: side(1050, 30), CurrencyTwoData: side(30, 700, 2e4) },
-  // item/item pair: must be ignored
-  { CurrencyOne: cur('omen', 'Omen of Light', 'ritual'), CurrencyTwo: cur('vaal', 'Vaal Orb'), CurrencyOneData: side(1000), CurrencyTwoData: side(5) },
+  book(DIV, EX, 100, 40000),
+  book(CHA, EX, 300, 9000),
+  book(OMEN, EX, 50, 50000, { bStock: 5e5 }),
+  book(DIV, OMEN, 55, 20, { aStock: 7e5 }),
+  book(OMEN, CHA, 30, 1050, { bStock: 2e4 }),
+  book(OMEN, cur('vaal', 'Vaal Orb'), 10, 2000), // item/item pair: must be ignored
 ];
 const LEAGUES = [
   { Value: 'Old League', ShortName: 'old', IsCurrent: true, DivinePrice: 300, ChaosDivinePrice: 10 },
@@ -30,14 +41,42 @@ const SNAP = {
   'New League': { Epoch: 7200, Volume: 9e7 },
   'HC New League': { Epoch: 7200, Volume: 1e5 },
 };
-const jsonRes = (body) => new Response(JSON.stringify(body), { status: 200, headers: { 'content-type': 'application/json; charset=utf-8' } });
+const jsonRes = (body, status = 200) => new Response(JSON.stringify(body), { status, headers: { 'content-type': 'application/json; charset=utf-8' } });
 
-function fakeApi({ html = false } = {}) {
+// GGG's digest of the same hour (7200) for "New League": the same books as PAIRS (units and
+// highest stock — `side()` reports HighestStock 1), plus the hour's price ranges.
+const G = (s) => `Metadata/Items/Currency/${s}`;
+const GID = { exalted: G('CurrencyAddModToRare'), divine: G('CurrencyModValues'), chaos: G('CurrencyRerollRare'), omen: G('OmenOfLight') };
+const gMarket = (a, b, aUnits, bUnits, lo, hi) => {
+  const two = (x, y) => ({ [GID[a]]: x, [GID[b]]: y });
+  return {
+    league: 'New League', market_id: `${GID[a]}|${GID[b]}`, market_pair: [GID[a], GID[b]],
+    volume_traded: two(aUnits, bUnits), lowest_stock: two(1, 1), highest_stock: two(1, 1),
+    lowest_ratio: two(...lo), highest_ratio: two(...hi),
+  };
+};
+const GGG_HOUR = {
+  next_change_id: 10800,
+  markets: [
+    gMarket('divine', 'exalted', 100, 40000, [1, 390], [1, 410]),
+    gMarket('chaos', 'exalted', 300, 9000, [1, 29], [1, 31]),
+    gMarket('omen', 'exalted', 50, 50000, [1, 950], [1, 1060]),
+    gMarket('divine', 'omen', 55, 20, [5, 2], [3, 1]),
+    gMarket('omen', 'chaos', 30, 1050, [1, 33], [1, 36]),
+    { ...gMarket('omen', 'exalted', 9, 9, [1, 1], [1, 1]), league: 'Other League' }, // filtered out
+  ],
+};
+
+function fakeApi({ html = false, ggg = 'ok' } = {}) {
   const calls = [];
   const fn = vi.fn(async (url) => {
     calls.push(url);
     if (html) return new Response('<!DOCTYPE html><html></html>', { status: 200, headers: { 'content-type': 'text/html' } });
     const u = new URL(url);
+    if (u.hostname === 'web.poecdn.com') {
+      if (ggg === 'down') return jsonRes({}, 503);
+      return u.pathname === '/api/currency-exchange/poe2/7200' ? jsonRes(GGG_HOUR) : jsonRes({ next_change_id: 10800, markets: [] }, 404);
+    }
     const path = decodeURIComponent(u.pathname);
     if (path === '/poe2/Leagues') return jsonRes(LEAGUES);
     const m = path.match(/^\/poe2\/Leagues\/([^/]+)\/(.+)$/);
@@ -93,12 +132,46 @@ describe('fetchSnapshot (mocked poe2scout)', () => {
     const o = s.items[0];
     expect(o).toMatchObject({ id: 'omen', name: 'Omen of Light', cat: 'ritual', ex: 1000, div: 2.75, cha: 35 });
     expect(o.vol).toBe(20); // thinnest book (divine: 20 units/h)
-    expect(o.liq.div).toEqual({ s: 7e5, v: 800 }); // receive side = the divine side of that book
+    expect(o.liq.div).toEqual({ s: 7e5, v: 55 }); // receive side = the divine side of that book
     expect(o.icon).toBe('/gen/image/x/omen.png');
     expect(o.spark).toEqual([900, 1000]); // chronological, null bucket dropped
     expect(s.rateHist.div['6h']).toEqual([360, 400]);
     expect(s.leagues.map((l) => l.name)).toEqual(['Old League', 'HC New League', 'New League', 'Standard']);
     expect(s.warnings).toEqual([]);
+  });
+
+  it('prices books from traded volumes, so a cross-book gap is not squared', async () => {
+    fakeApi();
+    const o = (await fetchSnapshot({ retries: 0 })).items[0];
+    // Real gap: divine book 2.75 div × 400 = 1100 ex vs ex book 1000 ex -> +10 %.
+    // The old RelativePrice-ratio maths gave ex = 1000²/1050 ≈ 952 and div ≈ 2.88 (1100²/1050/400),
+    // i.e. +21 % = 1.1² — it squared every cross-book ratio.
+    expect(o.ex).toBe(1000);
+    expect((o.div * 400) / o.ex - 1).toBeCloseTo(0.1, 10);
+  });
+
+  it('attaches GGG\'s hourly price range to each matched item (withGgg)', async () => {
+    const calls = fakeApi();
+    const s = await fetchSnapshot({ withGgg: true, retries: 0 });
+    expect(calls).toContain('https://web.poecdn.com/api/currency-exchange/poe2/7200'); // same hour as poe2scout
+    expect(s.items[0].band).toEqual({ ex: [950, 1060, 50], div: [2.5, 3, 20], cha: [33, 36, 30] });
+    expect(s.ggg).toEqual({ hour: 7200, markets: 5, mapped: 1, items: 1, rates: { div: [390, 410, 100], cha: [29, 31, 300] } });
+    expect(s.warnings).toEqual([]);
+  });
+
+  it('keeps the snapshot when the GGG feed is down (warning, no ranges)', async () => {
+    fakeApi({ ggg: 'down' });
+    const s = await fetchSnapshot({ withGgg: true, retries: 0 });
+    expect(s.items[0].band).toBeUndefined();
+    expect(s.ggg).toBeNull();
+    expect(s.warnings[0]).toMatch(/GGG Currency Exchange feed unavailable/);
+  });
+
+  it('does not touch GGG unless asked (the Worker)', async () => {
+    const calls = fakeApi();
+    const s = await fetchSnapshot({ retries: 0 });
+    expect(calls.some((c) => c.includes('poecdn'))).toBe(false);
+    expect('ggg' in s).toBe(false);
   });
 
   it('honours a pinned league and the hardcore switch', async () => {

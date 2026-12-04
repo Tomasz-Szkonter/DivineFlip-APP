@@ -24,6 +24,11 @@
 //   - rateHist   : { div:{ '6h':[...], '1d':[...], '7d':[...] }, cha:{...} } value-in-ex series
 //                  per window (oldest -> newest), only when withSpark
 //   - epoch      : ExchangeSnapshot.Epoch (unix s) — the hour the market data describes
+//   - band       : (withGgg) per book [lowest, highest, units] price of the item in that currency
+//                  during the hour, from GGG's own feed (shared/ggg.mjs) — worst-case margins
+//   - ggg        : (withGgg) { hour, markets, mapped, items, rates:{ div, cha } } or null
+
+import { fetchGggHour, gggBands, GGG_API } from './ggg.mjs';
 
 export const DEFAULT_API_BASE = 'https://api.poe2scout.com';
 export const DEFAULT_REALM = 'poe2';
@@ -149,8 +154,11 @@ async function resolveLeague(base, realm, leagues, { league, hardcore = false, w
 // Book helpers
 // ---------------------------------------------------------------------------------------------
 
-// Within a pair each side carries a `RelativePrice` (≈ its value in the league's base currency);
-// the exchange rate is the ratio: 1 target = (target.RelativePrice / counter.RelativePrice) counter.
+// The in-book price is the hour's volume-weighted average: counter units traded / target units
+// traded. That is exactly GGG's own hourly digest (poe2scout relays it; every book matched on
+// 2026-12-04). Do NOT divide the two RelativePrices: each side's RelativePrice is "counter units
+// received per unit × the counter's OVERALL value in ex", so their ratio squares any cross-book
+// gap (a real +10 % edge read as +21 %, a real +50 % as +125 %).
 // Returns the rate (target priced in the counter currency), the target's traded volume, and
 // the COUNTER side's liquidity (`recv`) — the side you'd sell INTO (StockValue + VolumeTraded).
 function pairRate(pair, targetApiId) {
@@ -158,12 +166,12 @@ function pairRate(pair, targetApiId) {
   const tData = oneIsTarget ? pair.CurrencyOneData : pair.CurrencyTwoData;
   const cData = oneIsTarget ? pair.CurrencyTwoData : pair.CurrencyOneData;
   if (!tData || !cData) return null;
-  const t = num(tData.RelativePrice);
-  const c = num(cData.RelativePrice);
-  if (!t || !c) return null;
+  const tVol = num(tData.VolumeTraded) ?? 0;
+  const cVol = num(cData.VolumeTraded) ?? 0;
+  if (!(tVol > 0 && cVol > 0)) return null; // no trade this hour -> no price
   return {
-    rate: t / c,
-    vol: num(tData.VolumeTraded) ?? 0,
+    rate: cVol / tVol,
+    vol: tVol,
     recv: {
       // num("0E-8") -> 0, so a one-sided (zero-stock) book is captured correctly.
       stock: num(cData.StockValue) ?? 0,
@@ -280,6 +288,9 @@ async function fetchRateHist(base, realm, leagueName, { http, warnings }) {
  * @param {number}   [opts.retries]    retries per request on transient failures (default 2)
  * @param {number}   [opts.minItems]   throw if fewer tradeable items than this (default 1) so an
  *                                     empty/half-populated league never overwrites good data
+ * @param {boolean}  [opts.withGgg]    also fetch GGG's digest of the same hour for per-book price
+ *                                     ranges (~1.5 MB; pipeline only — too heavy for the Worker)
+ * @param {string}   [opts.gggApi]     GGG Currency Exchange API base (default GGG_API)
  */
 export async function fetchSnapshot({
   apiBase = DEFAULT_API_BASE,
@@ -291,6 +302,8 @@ export async function fetchSnapshot({
   withSpark = false,
   retries = 2,
   minItems = 1,
+  withGgg = false,
+  gggApi = GGG_API,
 } = {}) {
   const base = apiBase.replace(/\/+$/, '');
   const http = { retries };
@@ -414,7 +427,12 @@ export async function fetchSnapshot({
     );
   }
 
-  // 6. Sparklines + base-currency rate history (best-effort, in parallel).
+  // 6. GGG's digest of the same hour -> per-book price ranges (best-effort, runs alongside 7).
+  const gggP = withGgg && epoch
+    ? gggEnrich({ epoch, realm, league: leagueName, pairs, items, warnings, api: gggApi, retries })
+    : Promise.resolve(null);
+
+  // 7. Sparklines + base-currency rate history (best-effort, in parallel).
   let rateHist = null;
   if (withSpark) {
     const cats = [...new Set(items.map((it) => it.cat).filter(Boolean))];
@@ -428,6 +446,8 @@ export async function fetchSnapshot({
     }
     rateHist = rh;
   }
+
+  const ggg = await gggP;
 
   // Order by liquidity (vol * ex) so the file is sensibly sorted; the UI re-ranks.
   items.sort((a, b) => b.vol * b.ex - a.vol * a.ex);
@@ -444,9 +464,42 @@ export async function fetchSnapshot({
     chaosPrice: round(chaosPrice),
     epoch,
     rateHist,
+    ...(withGgg ? { ggg } : {}),
     updated: new Date().toISOString(),
     source,
     warnings,
     items,
   };
+}
+
+// Attach GGG's hourly price range (`band`) to every item we can match, for the SAME hour as the
+// poe2scout reading (poe2scout relays GGG's digests, so the hour always lines up). Never throws:
+// a GGG problem costs the ranges for one run, not the snapshot.
+async function gggEnrich({ epoch, realm, league, pairs, items, warnings, api, retries }) {
+  const hh = new Date(epoch * 1000).toISOString().slice(11, 16);
+  try {
+    const g = await fetchGggHour(epoch, { realm, api, retries: Math.min(retries, 1) });
+    if (!g.markets) {
+      warnings.push(`GGG hasn't published the ${hh} UTC hour yet — no price ranges this run.`);
+      return null;
+    }
+    const markets = g.markets.filter((m) => m && m.league === league);
+    if (!markets.length) {
+      warnings.push(`GGG's ${hh} UTC digest has no "${league}" markets — no price ranges this run.`);
+      return null;
+    }
+    const { bands, rates, mapped } = gggBands({ pairs, markets });
+    let withBand = 0;
+    for (const it of items) {
+      const b = bands.get(it.id);
+      if (b) {
+        it.band = b;
+        withBand++;
+      }
+    }
+    return { hour: epoch, markets: markets.length, mapped, items: withBand, rates };
+  } catch (e) {
+    warnings.push(`GGG Currency Exchange feed unavailable (${e.message}) — no price ranges this run.`);
+    return null;
+  }
 }

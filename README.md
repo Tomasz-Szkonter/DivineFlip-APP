@@ -24,6 +24,13 @@ each flip with how often the same-direction gap recurred (e.g. **5/6** = in 5 of
 readings). Top Flips hide edges seen in fewer than half of the recent readings, and the smart score
 favours persistent ones.
 
+**Worst case from GGG's own data (kills averaging artifacts).** GGG publishes an official hourly
+Currency Exchange digest with the *lowest and highest* price traded on every book. The pipeline
+attaches that range to each item, and every flip gets a **worst-case margin**: buy at the hour's
+highest price on the buy book, sell at its lowest on the sell book. Positive on ≥ 5 units per book
+= **robust** (the gap held for every trade that hour); the table shows it under the margin and
+**Robust only** filters for it.
+
 **Two-way liquidity (kills false positives).** A fat price gap is worthless if the market you'd sell
 *into* has no stock — you could buy but never sell back. Each book also carries its **receive-side**
 liquidity, so every flip is flagged **two-way ✓ / one-way ✗**, and the headline **Top Flips** only
@@ -68,14 +75,22 @@ the Worker, so the logic never diverges.
              "div": { "s": 9974430, "v": 87890 },   //   s = StockValue, v = VolumeTraded (per hour)
              "cha": { "s": 737690, "v": 117875 } },
     "spark": [840, 737, 858, 1175, 1473, 1409, 1337], // ~7-day daily EX price, chronological
-    "seen": [5, 6, "ex>div"]                    // persistence (committed pipeline only)
-  } ] }
+    "seen": [5, 6, "ex>div"],                   // persistence (committed pipeline only)
+    "band": { "ex": [1105, 1240, 2489], "div": [6.7, 7.1, 1993] }  // GGG hourly [low, high, units] per book
+  } ],
+  "ggg": { "hour": 1796382000, "markets": 994, "mapped": 497, "items": 236,
+           "rates": { "div": [360, 465, 188], "cha": [27, 42, 551] } }  // committed pipeline only
+}
 ```
 `div`/`cha` = the item's independent Divine/Chaos-market price, or `null` → no book on that market.
 `chaosPrice` = ex per chaos (from the direct `chaos/exalted` book). `liq[cur]` is the counter-currency
 ("receive") side of each book, used for the two-way-liquidity guard. The schema is an additive superset —
 older consumers that only read `ex`/`div`/`vol` keep working. (v2's `vph` was removed: poe2scout's
 `VolumeTraded` is already per hour, so the delta it was derived from was meaningless.)
+
+Book prices are the hour's **volume ratio** (counter units ÷ item units traded). Until 2026-12-04 they
+were computed as a ratio of poe2scout's `RelativePrice`s, which **squared every cross-book gap**
+(a real +10 % showed as +21 %) — see [API_NOTES.md](API_NOTES.md#price-semantics-corrected-2026-12-04).
 
 ## Develop
 
@@ -89,7 +104,7 @@ npm run fetch-data     # regenerate public/data/snapshot.json (+ edge history) f
 
 `fetch-data` env overrides: `LEAGUE="Conquerors of Wraeclast"` (pin a league; default = auto-detect
 the active one), `HARDCORE=1`, `POE2SCOUT_API=https://…` (if poe2scout moves again),
-`POE2SCOUT_REALM=poe2`.
+`POE2SCOUT_REALM=poe2`, `GGG=0` (skip GGG's price ranges), `GGG_API=https://…` (if GGG moves the feed).
 
 `public/data/snapshot.json` ships as live data refreshed by `npm run fetch-data` / the Action.
 `public/data/snapshot.sample.json` is a tiny deterministic seed (the Omen example); copy it over
@@ -153,7 +168,8 @@ src/main.jsx  src/App.jsx       React app (ticker, hero ranking, calculator, set
 src/styles.css                 dark theme (ported from the prototype)
 src/lib/arb.js  arb.test.js    core arbitrage math (+ edge persistence) + vitest tests
 shared/poe2scout.mjs           API client + normalization — shared by the Node script AND the Worker
-shared/poe2scout.test.mjs      client tests against a mocked poe2scout
+shared/ggg.mjs                 GGG Currency Exchange feed: hourly price ranges, poe2scout id matching
+shared/*.test.mjs              client tests against a mocked poe2scout / GGG feed
 scripts/fetch-data.mjs         Node fetch -> public/data/snapshot.json + data/edge-history.json
 worker/worker.js  wrangler.toml Cloudflare "Live now" proxy (edge-cached)
 public/data/snapshot.json      committed live snapshot (auto-refreshed, deployed)
