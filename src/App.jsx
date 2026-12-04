@@ -2,7 +2,7 @@ import React, { useEffect, useMemo, useRef, useState } from 'react';
 import { bestLoop, valuesInEx, buildOpportunities, rankOpportunities, topFlips, lotSize } from './lib/arb.js';
 
 const LS = 'divineflip.react.v1';
-const SETTINGS_VERSION = 2;
+const SETTINGS_VERSION = 3;
 const ENV_LIVE_URL = import.meta.env.VITE_LIVE_URL || '';
 const SNAPSHOT_URL = `${import.meta.env.BASE_URL}data/snapshot.json`;
 const ICON_HOST = 'https://web.poecdn.com/';
@@ -24,7 +24,7 @@ const DEFAULTS = {
   sortKey: 'score', sortDir: 'desc', search: '', buyCur: 'any', sellCur: 'any', showImplied: false,
   persistentOnly: false,
   // league '' = auto: follow whatever league is active (survives league launches like 1.0).
-  league: '', cats: null, liveUrl: ENV_LIVE_URL, v: SETTINGS_VERSION,
+  league: '', hiddenCats: [], liveUrl: ENV_LIVE_URL, v: SETTINGS_VERSION,
 };
 
 const num = (v) => { const n = parseFloat(v); return Number.isFinite(n) ? n : 0; };
@@ -49,7 +49,12 @@ function loadSettings() {
       }
       // v1 silently pinned the first league it ever saw (e.g. "Runes of Aldur"), which would keep
       // "Live now" on a dead league after a launch. Reset to auto once.
-      if (!(merged.v >= 2)) { merged.league = ''; merged.v = SETTINGS_VERSION; }
+      if (!(merged.v >= 2)) merged.league = '';
+      // v<3 stored the categories that were ON, so any category that appeared later (new league
+      // content, e.g. 1.0) was silently hidden. v3 stores the ones switched OFF. Reset once.
+      if (!(merged.v >= 3) || !Array.isArray(merged.hiddenCats)) merged.hiddenCats = [];
+      delete merged.cats;
+      merged.v = SETTINGS_VERSION;
       return merged;
     }
   } catch { /* ignore */ }
@@ -219,17 +224,22 @@ export default function App() {
       if (!res.ok) {
         // The Worker returns { error } on 502 — surface its reason (e.g. "API base URL moved").
         const body = await res.json().catch(() => null);
-        throw new Error(`HTTP ${res.status}${body && body.error ? ` — ${body.error}` : ''}`);
+        const err = new Error(body && body.error ? body.error : `HTTP ${res.status}`);
+        err.explained = !!(body && body.error); // the Worker ran and said why (e.g. no data for a league)
+        throw err;
       }
       applySnapshot(await res.json(), live);
       return true;
     } catch (e) {
       const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
       const have = prevSnapRef.current;
+      const shown = `Showing the committed snapshot (${esc(have?.league || '')}`
+        + `${dataAge(have) ? `, market data ${dataAge(have).label}` : ''})`;
       setStatus(live && have
         ? {
-          msg: `Live Worker unavailable (${esc(e.message)}). Showing the committed snapshot`
-            + `${dataAge(have) ? ` (market data ${dataAge(have).label})` : ''} — redeploy the Worker if this persists.`,
+          msg: e.explained
+            ? `Live fetch failed: ${esc(e.message)} ${shown}.`
+            : `Live Worker unavailable (${esc(e.message)}). ${shown} — redeploy the Worker if this persists.`,
           kind: 'warn',
         }
         : {
@@ -283,13 +293,13 @@ export default function App() {
     return [...set].sort();
   }, [snapshot]);
 
-  const catActive = (c) => settings.cats == null || settings.cats.includes(c);
+  // Store the categories switched OFF, so a category that appears later is shown by default.
+  const catActive = (c) => !settings.hiddenCats.includes(c);
   const toggleCat = (c) =>
-    setSettings((s) => {
-      const base = s.cats == null ? allCats : s.cats;
-      const next = base.includes(c) ? base.filter((x) => x !== c) : [...base, c];
-      return { ...s, cats: next };
-    });
+    setSettings((s) => ({
+      ...s,
+      hiddenCats: s.hiddenCats.includes(c) ? s.hiddenCats.filter((x) => x !== c) : [...s.hiddenCats, c],
+    }));
 
   // Headline TOP FLIPS — a global ranking, independent of the table controls
   // below (so typing a search query never empties it).
@@ -314,8 +324,37 @@ export default function App() {
 
   const view = useMemo(
     () => rankOpportunities(opps.filter(passesFilters), settings.sortKey, { limit: 60, dir: settings.sortDir }),
-    [opps, settings.cats, settings.showImplied, settings.minMargin, settings.buyCur, settings.sellCur, settings.search, settings.sortKey, settings.sortDir, settings.persistentOnly], // eslint-disable-line
+    [opps, settings.hiddenCats, settings.showImplied, settings.minMargin, settings.buyCur, settings.sellCur, settings.search, settings.sortKey, settings.sortDir, settings.persistentOnly], // eslint-disable-line
   );
+
+  // Empty table → say which filter emptied it (each count = rows that filter alone hides).
+  const emptyReasons = () => {
+    if (!snapshot) return [];
+    const edges = opps.filter((o) => o.hasEdge);
+    const mv = num(settings.minVol), mm = num(settings.minMargin);
+    const q = settings.search.trim().toLowerCase();
+    const out = [];
+    const add = (label, n) => { if (n > 0) out.push(`${label} hides ${n}`); };
+    if (settings.league) out.push(`league is set to “${settings.league}” (${snapshot.items.length} items on poe2scout)`);
+    add(`min volume/h ${fmt(mv, 0)}`, snapshot.items.filter((i) => num(i.vol) < mv).length);
+    add(`min margin ${fmt(mm)}%`, edges.filter((o) => o.marginPct < mm).length);
+    add('switched-off categories', edges.filter((o) => !catActive(o.cat)).length);
+    if (settings.persistentOnly) add('“Persistent only”', edges.filter((o) => !(o.persist != null && o.persist >= 0.5)).length);
+    if (settings.buyCur !== 'any') add(`Buy: ${CUR[settings.buyCur].label}`, edges.filter((o) => o.buyCur !== settings.buyCur).length);
+    if (settings.sellCur !== 'any') add(`Sell: ${CUR[settings.sellCur].label}`, edges.filter((o) => o.sellCur !== settings.sellCur).length);
+    if (q) add(`search “${settings.search.trim()}”`, edges.filter((o) => !o.name.toLowerCase().includes(q)).length);
+    return out;
+  };
+  const FILTER_KEYS = ['minMargin', 'minVol', 'search', 'buyCur', 'sellCur', 'showImplied', 'persistentOnly', 'hiddenCats', 'league'];
+  const resetFilters = () => {
+    const wasPinned = !!settings.league;
+    setSettings((s) => ({ ...s, ...Object.fromEntries(FILTER_KEYS.map((k) => [k, DEFAULTS[k]])) }));
+    if (wasPinned && effectiveLiveUrl) loadFrom(liveUrlFor(''), true); // back to the active league
+  };
+  const pickLeague = (league) => {
+    setField('league', league);
+    if (effectiveLiveUrl) loadFrom(liveUrlFor(league), true); // show the effect now, not next visit
+  };
 
   const sortBy = (key) =>
     setSettings((s) => ({ ...s, sortKey: key, sortDir: s.sortKey === key && s.sortDir === 'desc' ? 'asc' : 'desc' }));
@@ -568,8 +607,18 @@ export default function App() {
               <table><tbody><tr><td className="empty">Pulling snapshot…</td></tr></tbody></table>
             ) : view.length === 0 ? (
               <table><tbody><tr><td className="empty">
-                No flips match your filters. Lower the min-margin / min-volume sliders, clear the search, or toggle{' '}
-                <b style={{ color: 'var(--purple)' }}>Show implied</b> for high-volume targets.
+                {(() => {
+                  const why = emptyReasons();
+                  return (
+                    <>
+                      <div>No flips match your filters{why.length ? <>: {why.join(' · ')}</> : null}.</div>
+                      <button className="btn sec" style={{ marginTop: 10, width: 'auto', padding: '8px 18px' }} onClick={resetFilters}>Reset filters</button>
+                      <div className="muted" style={{ marginTop: 8, fontSize: 12 }}>
+                        Or toggle <b style={{ color: 'var(--purple)' }}>Show implied</b> for high-volume targets.
+                      </div>
+                    </>
+                  );
+                })()}
               </td></tr></tbody></table>
             ) : (
               <table className="fliptable">
@@ -706,7 +755,7 @@ export default function App() {
             <div className="card">
               <div className="ch"><h2>Scan settings</h2></div>
               <label>League (Live Worker query · committed snapshot is always the active league)</label>
-              <select value={settings.league} onChange={(e) => setField('league', e.target.value)}>
+              <select value={settings.league} onChange={(e) => pickLeague(e.target.value)}>
                 <option value="">Auto — active league{snapshot?.league ? ` (${snapshot.league})` : ''}</option>
                 {leagueOptions.map((l) => <option key={l} value={l}>{l}</option>)}
               </select>
