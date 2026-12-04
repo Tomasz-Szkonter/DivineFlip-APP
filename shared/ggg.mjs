@@ -102,9 +102,10 @@ export function priceRange(market, item, counter) {
 }
 
 /**
- * Map poe2scout ApiIds to GGG metadata ids for the SAME hour. GGG publishes no names, and icon
- * art paths don't match metadata ids (Greater/Perfect orbs share art), so we join on the
- * market itself: for every item|base book, the GGG market with the same base currency, the same
+ * FALLBACK mapping of poe2scout ApiIds to GGG metadata ids for the SAME hour — normally not
+ * needed, because poe2scout reports each currency's `BaseItemTypeId` (= GGG's id). GGG publishes
+ * no names, and icon art paths don't match metadata ids (Greater/Perfect orbs share art), so
+ * without that field we join on the market itself: for every item|base book, the GGG market with the same base currency, the same
  * units traded on both sides and the same highest stock on both sides. Candidates are
  * intersected across the item's books, then ids already claimed by another item are removed.
  * (2026-12-04: 491 of 507 items unique, 0 conflicts; the rest had no trades that hour.)
@@ -170,29 +171,73 @@ export function matchScoutToGgg(pairs, markets) {
 }
 
 /**
- * Per-item hourly price ranges from GGG for one league + hour.
- * @returns {{ bands: Map<string,object>, rates: {div:?Array, cha:?Array}, mapped: number }}
+ * Per-item hourly price ranges from GGG for one league + hour, VERIFIED book by book: a range is
+ * only taken when GGG's units traded on both sides equal poe2scout's for that book — proof that
+ * both describe the same book in the same hour (a wrong hour matches almost nothing).
+ *
+ * Item ids: poe2scout's `BaseItemTypeId` IS GGG's metadata id; `matchScoutToGgg` is only the
+ * fallback for items that lack it.
+ *
+ * @returns {{ bands: Map<string,object>, rates: {div:?Array, cha:?Array}, mapped: number,
+ *             checked: number, verified: number }}
  *   bands: ApiId -> { ex|div|cha: [lowest, highest, units] } (price of the item in that currency)
- *   rates: the divine / chaos price range in exalted
+ *   rates: the divine / chaos price range in exalted; checked / verified: traded books compared
  */
 export function gggBands({ pairs, markets }) {
-  const ids = matchScoutToGgg(pairs, markets);
   const byPair = new Map();
   for (const m of markets) if (m && Array.isArray(m.market_pair)) byPair.set([...m.market_pair].sort().join('|'), m);
   const market = (a, b) => byPair.get([a, b].sort().join('|'));
-  const bands = new Map();
-  for (const [api, meta] of ids) {
-    const band = {};
-    for (const [k, baseId] of Object.entries(GGG_BASE_IDS)) {
-      const m = market(meta, baseId);
-      const r = m && priceRange(m, meta, baseId);
-      if (r) band[k] = r;
-    }
-    if (Object.keys(band).length) bands.set(api, band);
-  }
-  const rate = (cur) => {
-    const m = market(GGG_BASE_IDS[cur], GGG_BASE_IDS.ex);
-    return (m && priceRange(m, GGG_BASE_IDS[cur], GGG_BASE_IDS.ex)) || null;
+  let fallback = null;
+  const metaOf = (cur) => {
+    if (cur.BaseItemTypeId) return cur.BaseItemTypeId;
+    if (!fallback) fallback = matchScoutToGgg(pairs, markets);
+    return fallback.get(cur.ApiId) || null;
   };
-  return { bands, rates: { div: rate('div'), cha: rate('cha') }, mapped: ids.size };
+  // GGG book for item `meta` vs base `baseMeta`, if its units match poe2scout's (iData / bData).
+  const verifiedMarket = (meta, baseMeta, iData, bData) => {
+    const m = market(meta, baseMeta);
+    if (!m) return null;
+    const ok = n(m.volume_traded?.[meta]) === n(iData.VolumeTraded) && n(m.volume_traded?.[baseMeta]) === n(bData.VolumeTraded);
+    return ok ? m : null;
+  };
+
+  const bands = new Map();
+  const rates = { div: null, cha: null };
+  let checked = 0;
+  let verified = 0;
+  for (const p of pairs) {
+    if (!p || !p.CurrencyOne || !p.CurrencyTwo || !p.CurrencyOneData || !p.CurrencyTwoData) continue;
+    const sides = [
+      [p.CurrencyOne, p.CurrencyOneData],
+      [p.CurrencyTwo, p.CurrencyTwoData],
+    ];
+    const keys = sides.map(([c]) => SCOUT_BASE[c.ApiId]);
+    if (keys[0] && keys[1]) {
+      // divine|exalted or chaos|exalted -> the base rate ranges.
+      const xi = keys.findIndex((k) => k !== 'ex');
+      if (xi < 0 || !keys.includes('ex')) continue;
+      const cur = keys[xi];
+      const m = verifiedMarket(GGG_BASE_IDS[cur], GGG_BASE_IDS.ex, sides[xi][1], sides[1 - xi][1]);
+      if (m) rates[cur] = priceRange(m, GGG_BASE_IDS[cur], GGG_BASE_IDS.ex);
+      continue;
+    }
+    const bi = keys.findIndex(Boolean);
+    if (bi < 0) continue; // item/item book: not used
+    const [ic, id] = sides[1 - bi];
+    const bd = sides[bi][1];
+    if (!(n(id.VolumeTraded) > 0 && n(bd.VolumeTraded) > 0)) continue; // no trade -> no range
+    const meta = metaOf(ic);
+    if (!meta) continue;
+    checked++;
+    const k = keys[bi];
+    const m = verifiedMarket(meta, GGG_BASE_IDS[k], id, bd);
+    if (!m) continue;
+    verified++;
+    const r = priceRange(m, meta, GGG_BASE_IDS[k]);
+    if (!r) continue;
+    const band = bands.get(ic.ApiId) || {};
+    band[k] = r;
+    bands.set(ic.ApiId, band);
+  }
+  return { bands, rates, mapped: bands.size, checked, verified };
 }

@@ -147,7 +147,26 @@ async function resolveLeague(base, realm, leagues, { league, hardcore = false, w
     }),
   );
   const best = chooseLeague(probes);
-  return { pick: best.league, snap: best.epoch != null ? { Epoch: best.epoch } : null };
+  return { pick: best.league, snap: best.epoch != null ? { epoch: best.epoch, volume: best.volume } : null };
+}
+
+/**
+ * Which hour do these pairs describe? poe2scout swaps in a new hour some time after it ends, so an
+ * epoch read before / alongside the pairs can be an hour off (2026-12-04: 15:00 pairs were labelled
+ * 14:00, which also broke the GGG match). The pairs' `Volume`s sum EXACTLY to their hour's market
+ * Volume, so match the sum against the league probe, else against the recent hourly history
+ * (fetched AFTER the pairs, so it already lists their hour).
+ */
+async function pairsHour({ base, realm, L, pairs, probed, http, warnings }) {
+  const total = pairs.reduce((a, p) => a + (num(p && p.Volume) ?? 0), 0);
+  const same = (v) => v != null && total > 0 && Math.abs(v - total) <= total * 1e-6;
+  if (probed && same(probed.volume)) return probed.epoch;
+  const hist = await getJSON(`${base}/${realm}/Leagues/${L}/SnapshotHistory?limit=4`, http).catch(() => null);
+  const rows = Array.isArray(hist && hist.Data) ? hist.Data : [];
+  const hit = rows.find((r) => same(num(r.Volume)));
+  if (hit) return num(hit.Epoch);
+  if (total > 0) warnings.push("Couldn't confirm which hour poe2scout's data describes — the market-data age may be an hour off.");
+  return probed ? probed.epoch : rows.length ? num(rows[0].Epoch) : null;
 }
 
 // ---------------------------------------------------------------------------------------------
@@ -323,16 +342,10 @@ export async function fetchSnapshot({
   const headlineDivine = num(pick.DivinePrice);
   const chaosPerDiv = num(pick.ChaosDivinePrice); // chaos per divine
 
-  // 2. Per-pair independent order books (one call, no pagination) + the snapshot's hour.
-  const [pairs, exSnap] = await Promise.all([
-    getJSON(`${base}/${realm}/Leagues/${L}/SnapshotPairs`, http),
-    probedSnap
-      ? Promise.resolve(probedSnap)
-      : getJSON(`${base}/${realm}/Leagues/${L}/ExchangeSnapshot`, http).catch(() => null),
-  ]);
+  // 2. Per-pair independent order books (one call, no pagination), then the hour they describe.
+  const pairs = await getJSON(`${base}/${realm}/Leagues/${L}/SnapshotPairs`, http);
   if (!Array.isArray(pairs)) throw new Error('SnapshotPairs did not return an array');
-  const exSnapRow = Array.isArray(exSnap) ? exSnap[0] : exSnap;
-  const epoch = num(exSnapRow && exSnapRow.Epoch);
+  const epoch = await pairsHour({ base, realm, L, pairs, probed: probedSnap, http, warnings });
 
   // 3. Cross rates from the direct books = the rate you'd actually transact the final
   //    convert-back leg at. Fall back to the league headline / ChaosDivinePrice.
@@ -488,7 +501,13 @@ async function gggEnrich({ epoch, realm, league, pairs, items, warnings, api, re
       warnings.push(`GGG's ${hh} UTC digest has no "${league}" markets — no price ranges this run.`);
       return null;
     }
-    const { bands, rates, mapped } = gggBands({ pairs, markets });
+    const { bands, rates, mapped, checked, verified } = gggBands({ pairs, markets });
+    // Books are verified one by one (GGG units == poe2scout units). If most don't agree, the two
+    // sources describe different hours: attach nothing rather than a few coincidental matches.
+    if (checked && verified / checked < 0.5) {
+      warnings.push(`GGG's ${hh} UTC digest doesn't match poe2scout's numbers (${verified}/${checked} books) — no price ranges this run.`);
+      return { hour: epoch, markets: markets.length, mapped: 0, items: 0, checked, verified, rates: null };
+    }
     let withBand = 0;
     for (const it of items) {
       const b = bands.get(it.id);
@@ -497,7 +516,7 @@ async function gggEnrich({ epoch, realm, league, pairs, items, warnings, api, re
         withBand++;
       }
     }
-    return { hour: epoch, markets: markets.length, mapped, items: withBand, rates };
+    return { hour: epoch, markets: markets.length, mapped, items: withBand, checked, verified, rates };
   } catch (e) {
     warnings.push(`GGG Currency Exchange feed unavailable (${e.message}) — no price ranges this run.`);
     return null;

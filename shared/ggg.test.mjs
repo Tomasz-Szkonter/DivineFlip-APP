@@ -20,9 +20,10 @@ const gggMarket = (s, league = 'L') => {
     lowest_ratio: two(...s.lo), highest_ratio: two(...s.hi),
   };
 };
-const scoutPair = (s) => {
-  const item = [{ ApiId: s.api }, { VolumeTraded: s.units, HighestStock: s.stock }];
-  const base = [{ ApiId: SCOUT_ID[s.base] }, { VolumeTraded: s.baseUnits, HighestStock: s.baseStock }];
+// poe2scout reports GGG's id as `BaseItemTypeId`; withMeta: false simulates it missing.
+const scoutPair = (s, { withMeta = true } = {}) => {
+  const item = [{ ApiId: s.api, ...(withMeta ? { BaseItemTypeId: s.meta } : {}) }, { VolumeTraded: s.units, HighestStock: s.stock }];
+  const base = [{ ApiId: SCOUT_ID[s.base], BaseItemTypeId: s.base }, { VolumeTraded: s.baseUnits, HighestStock: s.baseStock }];
   const [a, b] = s.flip ? [base, item] : [item, base];
   return { CurrencyOne: a[0], CurrencyOneData: a[1], CurrencyTwo: b[0], CurrencyTwoData: b[1] };
 };
@@ -69,12 +70,26 @@ describe('matchScoutToGgg', () => {
 });
 
 describe('gggBands', () => {
-  it('returns per-book ranges for matched items and the base rates', () => {
-    const books = [OMEN_EX, OMEN_DIV, DIV_EX];
-    const g = gggBands({ pairs: books.map(scoutPair), markets: books.map((b) => gggMarket(b)) });
+  const books = [OMEN_EX, OMEN_DIV, DIV_EX];
+
+  it('returns per-book ranges for items (by BaseItemTypeId) and the base rates', () => {
+    const g = gggBands({ pairs: books.map((b) => scoutPair(b)), markets: books.map((b) => gggMarket(b)) });
     expect(g.bands.get('omen')).toEqual({ ex: [900, 1100, 50], div: [2.5, 3, 20] });
     expect(g.rates.div).toEqual([380, 420, 100]);
     expect(g.rates.cha).toBeNull();
+    expect(g).toMatchObject({ mapped: 1, checked: 2, verified: 2 });
+  });
+
+  it('falls back to matching on units + stock when BaseItemTypeId is missing', () => {
+    const g = gggBands({ pairs: books.map((b) => scoutPair(b, { withMeta: false })), markets: books.map((b) => gggMarket(b)) });
+    expect(g.bands.get('omen')).toEqual({ ex: [900, 1100, 50], div: [2.5, 3, 20] });
+  });
+
+  it('takes no range from a book whose units differ (another hour)', () => {
+    const otherHour = [{ ...OMEN_EX, units: 51 }, { ...OMEN_DIV, baseUnits: 60 }, DIV_EX].map((b) => gggMarket(b));
+    const g = gggBands({ pairs: books.map((b) => scoutPair(b)), markets: otherHour });
+    expect(g.bands.size).toBe(0);
+    expect(g).toMatchObject({ checked: 2, verified: 0 });
   });
 });
 

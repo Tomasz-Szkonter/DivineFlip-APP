@@ -2,8 +2,12 @@ import { describe, it, expect, vi, afterEach } from 'vitest';
 import { fetchSnapshot, classifyLeague, chooseLeague, getJSON } from './poe2scout.mjs';
 
 // ---- a tiny fake poe2scout --------------------------------------------------------------------
+// GGG metadata ids — poe2scout reports them per currency as `BaseItemTypeId`.
+const G = (s) => `Metadata/Items/Currency/${s}`;
+const GID = { exalted: G('CurrencyAddModToRare'), divine: G('CurrencyModValues'), chaos: G('CurrencyRerollRare'), omen: G('OmenOfLight') };
 const cur = (ApiId, Text, CategoryApiId = 'currency') => ({
   ApiId, Text, CategoryApiId, ItemId: ApiId.length, IconUrl: `https://web.poecdn.com//gen/image/x/${ApiId}.png`,
+  ...(GID[ApiId] ? { BaseItemTypeId: GID[ApiId] } : {}),
 });
 const side = (RelativePrice, VolumeTraded, StockValue = 1000) => ({
   RelativePrice: String(RelativePrice), VolumeTraded, StockValue: String(StockValue), ValueTraded: '0', HighestStock: 1,
@@ -13,8 +17,9 @@ const side = (RelativePrice, VolumeTraded, StockValue = 1000) => ({
 const GLOBAL = { exalted: 1, divine: 400, chaos: 30, omen: 1050, vaal: 5 };
 // One hour of an A|B book: aVol units of A traded against bVol units of B. Like the real API,
 // a side's RelativePrice = (counter units received per unit) × the counter's overall value.
+// `Volume` (the pair's traded value) is 1 per pair here: PAIRS sum to 6 = the 7200 hour's Volume.
 const book = (a, b, aVol, bVol, { aStock = 1000, bStock = 1000 } = {}) => ({
-  CurrencyOne: a, CurrencyTwo: b,
+  Volume: 1, CurrencyOne: a, CurrencyTwo: b,
   CurrencyOneData: side(aVol ? (bVol / aVol) * GLOBAL[b.ApiId] : 0, aVol, aStock),
   CurrencyTwoData: side(bVol ? (aVol / bVol) * GLOBAL[a.ApiId] : 0, bVol, bStock),
 });
@@ -43,10 +48,12 @@ const SNAP = {
 };
 const jsonRes = (body, status = 200) => new Response(JSON.stringify(body), { status, headers: { 'content-type': 'application/json; charset=utf-8' } });
 
-// GGG's digest of the same hour (7200) for "New League": the same books as PAIRS (units and
-// highest stock — `side()` reports HighestStock 1), plus the hour's price ranges.
-const G = (s) => `Metadata/Items/Currency/${s}`;
-const GID = { exalted: G('CurrencyAddModToRare'), divine: G('CurrencyModValues'), chaos: G('CurrencyRerollRare'), omen: G('OmenOfLight') };
+// poe2scout's hourly market history, newest first. The 10800 hour already exists, but PAIRS still
+// describe 7200 (Volume 6) — the race that mislabelled 15:00 data as 14:00 on 2026-12-04.
+const HIST = { Data: [{ Epoch: 10800, Volume: 1234 }, { Epoch: 7200, Volume: 6 }], Meta: { HasMore: true } };
+
+// GGG's digest of the same hour (7200) for "New League": the same books as PAIRS (units traded
+// on both sides), plus the hour's price ranges.
 const gMarket = (a, b, aUnits, bUnits, lo, hi) => {
   const two = (x, y) => ({ [GID[a]]: x, [GID[b]]: y });
   return {
@@ -67,7 +74,7 @@ const GGG_HOUR = {
   ],
 };
 
-function fakeApi({ html = false, ggg = 'ok' } = {}) {
+function fakeApi({ html = false, ggg = 'ok', hist = HIST } = {}) {
   const calls = [];
   const fn = vi.fn(async (url) => {
     calls.push(url);
@@ -83,6 +90,7 @@ function fakeApi({ html = false, ggg = 'ok' } = {}) {
     if (!m) return new Response('nope', { status: 404 });
     const [, league, rest] = m;
     if (rest === 'ExchangeSnapshot') return jsonRes(SNAP[league] || { Epoch: 0, Volume: 0 });
+    if (rest === 'SnapshotHistory') return jsonRes(hist);
     if (rest === 'SnapshotPairs') return jsonRes(league === 'Old League' ? [] : PAIRS);
     if (rest === 'Currencies/ByCategory') {
       const cat = u.searchParams.get('category');
@@ -155,8 +163,28 @@ describe('fetchSnapshot (mocked poe2scout)', () => {
     const s = await fetchSnapshot({ withGgg: true, retries: 0 });
     expect(calls).toContain('https://web.poecdn.com/api/currency-exchange/poe2/7200'); // same hour as poe2scout
     expect(s.items[0].band).toEqual({ ex: [950, 1060, 50], div: [2.5, 3, 20], cha: [33, 36, 30] });
-    expect(s.ggg).toEqual({ hour: 7200, markets: 5, mapped: 1, items: 1, rates: { div: [390, 410, 100], cha: [29, 31, 300] } });
+    expect(s.ggg).toEqual({
+      hour: 7200, markets: 5, mapped: 1, items: 1, checked: 3, verified: 3,
+      rates: { div: [390, 410, 100], cha: [29, 31, 300] },
+    });
     expect(s.warnings).toEqual([]);
+  });
+
+  it('labels the pairs with the hour their volume belongs to, not the newest hour', async () => {
+    // League probe says 7200 / 9e7 and the history's newest hour is 10800 — but PAIRS sum to 6,
+    // which only the 7200 hour has.
+    const calls = fakeApi();
+    const s = await fetchSnapshot({ withGgg: true, retries: 0 });
+    expect(s.epoch).toBe(7200);
+    expect(calls.some((c) => c.includes('/SnapshotHistory'))).toBe(true);
+    expect(calls).not.toContain('https://web.poecdn.com/api/currency-exchange/poe2/10800');
+  });
+
+  it('warns when the hour of the pairs cannot be confirmed', async () => {
+    fakeApi({ hist: { Data: [{ Epoch: 10800, Volume: 1 }] } });
+    const s = await fetchSnapshot({ retries: 0 });
+    expect(s.epoch).toBe(7200); // falls back to the league probe
+    expect(s.warnings[0]).toMatch(/Couldn't confirm which hour/);
   });
 
   it('keeps the snapshot when the GGG feed is down (warning, no ranges)', async () => {

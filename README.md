@@ -78,8 +78,8 @@ the Worker, so the logic never diverges.
     "seen": [5, 6, "ex>div"],                   // persistence (committed pipeline only)
     "band": { "ex": [1105, 1240, 2489], "div": [6.7, 7.1, 1993] }  // GGG hourly [low, high, units] per book
   } ],
-  "ggg": { "hour": 1796382000, "markets": 994, "mapped": 497, "items": 236,
-           "rates": { "div": [360, 465, 188], "cha": [27, 42, 551] } }  // committed pipeline only
+  "ggg": { "hour": 1796396400, "markets": 1094, "mapped": 447, "items": 236, "checked": 806, "verified": 806,
+           "rates": { "div": [350, 462, 370], "cha": [22, 48, 572] } }  // committed pipeline only
 }
 ```
 `div`/`cha` = the item's independent Divine/Chaos-market price, or `null` → no book on that market.

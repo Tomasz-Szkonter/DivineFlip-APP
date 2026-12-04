@@ -50,6 +50,7 @@ All pair books in one call (no pagination; ~960 pairs late-league, ~2 150 mid-le
 ```json
 { "CurrencyExchangeSnapshotId": 457528, "Volume": 51617.04, "BaseCurrencyApiId": "exalted",
   "CurrencyOne": { "ApiId": "vaal", "ItemId": 288, "CurrencyItemId": 11, "Text": "Vaal Orb",
+                   "BaseItemTypeId": "Metadata/Items/Currency/CurrencyCorrupt",   // = GGG's id
                    "CategoryApiId": "currency", "IconUrl": "https://web.poecdn.com//gen/image/…png" },
   "CurrencyTwo": { "ApiId": "chaos", "...": "..." },
   "CurrencyOneData": { "RelativePrice": 6.29, "ValueTraded": 2523.1, "VolumeTraded": 401,
@@ -70,8 +71,13 @@ All pair books in one call (no pagination; ~960 pairs late-league, ~2 150 mid-le
   in late-league data. Hence the **edge-persistence** feature (below) and GGG's price ranges.
 - **poe2scout relays GGG's own hourly digests**: on 2026-12-04 every one of 1,019 pairs matched the
   GGG Currency Exchange feed's `volume_traded` for the same hour to the unit (see "GGG feed" below).
-- The newest reading can be **re-published** with refined numbers under the same `Epoch`
-  (divine 407.9 → 463.7 within the 11:00 reading on 2026-12-04). Treat the latest hour as provisional.
+- ⚠ **The hour can race.** poe2scout swaps in a new hour some time after it ends, and
+  `SnapshotPairs`, `ExchangeSnapshot` and `SnapshotHistory` don't switch at the same instant: on
+  2026-12-04 a run got the 15:00 pairs while the epoch still said 14:00 (an earlier "same epoch,
+  refined numbers" sighting — divine 407.9 → 463.7 — was most likely the same race). So
+  `fetchSnapshot` labels the pairs by **matching the sum of their `Volume`s** to the league probe or,
+  failing that, to `SnapshotHistory?limit=4` fetched *after* the pairs (`pairsHour`), and warns if
+  nothing matches.
 - `HighestStock` = max units listed on that side during the hour; `StockValue` ≈ HighestStock ×
   price (in exalted).
 
@@ -107,7 +113,7 @@ All pair books in one call (no pagination; ~960 pairs late-league, ~2 150 mid-le
 | `spark` | `Currencies/ByCategory` `PriceLogs[].Price`, 7 daily points, chronological, nulls dropped |
 | `seen` *(committed only)* | `[hits, readings, "buy>sell"]` from `data/edge-history.json` (see below) |
 | `band` *(committed only)* | `{ ex\|div\|cha: [lowest, highest, units] }` the item's price range in that book during the hour, from the GGG feed (see "GGG feed") |
-| top-level `ggg` *(committed only)* | `{ hour, markets, mapped, items, rates: { div, cha } }` — the GGG hour used, how many items matched, and divine/chaos ranges in ex; `null` when GGG was unavailable |
+| top-level `ggg` *(committed only)* | `{ hour, markets, mapped, items, checked, verified, rates: { div, cha } }` — the GGG hour used, items with a range, traded books compared / verified equal to poe2scout, and divine/chaos ranges in ex; `null` when GGG was unavailable |
 | top-level `divinePrice` / `chaosPrice` | direct `divine/exalted`, `chaos/exalted` book ratios |
 | top-level `epoch` | `ExchangeSnapshot.Epoch` — the hour the reading describes; UI shows its age |
 | top-level `rateHist` | `{ div:{ '6h','1d','7d' }, cha:{…} }` value-in-ex series (see ByCategory) |
@@ -159,10 +165,13 @@ in 3.29, Jul 2026). Verified 2026-12-04:
 - **Ratios** (undocumented, verified): `{ A: a, B: b }` = a rate of *a A : b B*. `lowest_ratio` /
   `highest_ratio` are the min / max of (`market_pair[0]` per `market_pair[1]`) traded in the hour; the
   hour's average (volume ratio) lies inside them on all 809 traded markets checked.
-- **Matching to poe2scout:** poe2scout relays these digests, so each item|base book is found by its
-  signature — same base, same units on both sides, same highest stock on both sides — intersected
-  across the item's books (`matchScoutToGgg`). 491 of 507 items matched uniquely, 0 conflicts; the
-  rest had no trades that hour. Icon art paths are **not** usable (Greater/Perfect orbs share art).
+- **Matching to poe2scout:** each poe2scout currency carries `BaseItemTypeId`, which *is* GGG's
+  metadata id. Every book is then **verified**: its range is used only if GGG's units traded on both
+  sides equal poe2scout's — proof of the same book in the same hour (15:00 on 2026-12-04: 806 / 806
+  books verified). If fewer than half verify, the hours differ and no ranges are attached. Fallback
+  when `BaseItemTypeId` is missing: join on the book's signature — same base, same units and same
+  highest stock on both sides, intersected across the item's books (`matchScoutToGgg`: 491 / 507
+  unique, 0 conflicts). Icon art paths are **not** usable (Greater/Perfect orbs share art).
 - **Use in DivineFlip:** `band` per item (price range per book) → `worstCase()` in `src/lib/arb.js`:
   buy at the hour's highest price on the buy book, sell at its lowest on the sell book, convert at
   the hourly average. > 0 on ≥ 5 units per book = **robust** (the gap held for every trade that
