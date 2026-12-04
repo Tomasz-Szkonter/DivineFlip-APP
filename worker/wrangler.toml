@@ -4,6 +4,12 @@
 
 name = "divineflip-proxy"
 main = "worker.js"
-compatibility_date = "2025-01-01"
+compatibility_date = "2025-11-01"
 
 # worker.js imports ../shared/poe2scout.mjs; wrangler bundles it automatically.
+
+[vars]
+# poe2scout moved its API from https://poe2scout.com/api to this host in Sep 2026. If it moves
+# again, change it here (or in the Cloudflare dashboard) — no code change needed.
+POE2SCOUT_API = "https://api.poe2scout.com"
+POE2SCOUT_REALM = "poe2"

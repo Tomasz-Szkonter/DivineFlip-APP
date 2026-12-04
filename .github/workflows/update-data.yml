@@ -2,12 +2,19 @@ name: Update snapshot
 
 on:
   schedule:
-    # every 30 minutes (scheduled runs on public repos can be delayed a few minutes)
-    - cron: '*/30 * * * *'
+    # poe2scout publishes one market reading per hour; two runs an hour catch it despite GitHub's
+    # scheduling delays. Off the top of the hour, when GitHub's scheduler is most congested.
+    - cron: '7,37 * * * *'
   workflow_dispatch:
+    inputs:
+      league:
+        description: 'Pin a league (blank = auto-detect the active league)'
+        required: false
+        default: ''
 
 permissions:
   contents: write
+  issues: write
 
 concurrency:
   group: update-data
@@ -16,25 +23,83 @@ concurrency:
 jobs:
   update:
     runs-on: ubuntu-latest
+    timeout-minutes: 10
+    outputs:
+      changed: ${{ steps.commit.outputs.changed }}
     steps:
       - uses: actions/checkout@v4
 
       - uses: actions/setup-node@v4
         with:
-          node-version: 20
+          node-version: 24
 
-      # fetch-data.mjs + shared/poe2scout.mjs use only Node built-ins, so no install needed.
+      # fetch-data.mjs, shared/poe2scout.mjs and src/lib/arb.js use only Node built-ins: no install.
       - name: Fetch live snapshot
         run: node scripts/fetch-data.mjs
+        env:
+          # Optional repo variables (Settings -> Secrets and variables -> Actions -> Variables):
+          #   LEAGUE         pin a league instead of auto-detecting the active one
+          #   POE2SCOUT_API  override the API base if poe2scout moves it again
+          LEAGUE: ${{ inputs.league || vars.LEAGUE }}
+          POE2SCOUT_API: ${{ vars.POE2SCOUT_API }}
 
       - name: Commit snapshot if changed
+        id: commit
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"
-          git add public/data/snapshot.json
+          git add public/data/snapshot.json data/edge-history.json
           if git diff --staged --quiet; then
             echo "No changes to snapshot."
+            echo "changed=false" >> "$GITHUB_OUTPUT"
           else
             git commit -m "data: refresh snapshot [skip ci]"
+            # A code push may have landed while we fetched; the bot only touches data files,
+            # so rebasing onto it is conflict-free.
+            git pull --rebase origin "$GITHUB_REF_NAME"
             git push
+            echo "changed=true" >> "$GITHUB_OUTPUT"
           fi
+
+      # One issue (=> one email) when the pipeline starts failing; closed automatically on recovery.
+      # Without this the Sep-2026 poe2scout API move failed silently for ~3 months until GitHub
+      # disabled the schedule for inactivity.
+      - name: Open an alert issue on failure
+        if: failure()
+        continue-on-error: true
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+          RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+        run: |
+          TITLE="Data pipeline is failing"
+          OPEN=$(gh issue list --state open --search "\"$TITLE\" in:title" --json number --jq '.[0].number // empty')
+          if [ -z "$OPEN" ]; then
+            gh issue create --title "$TITLE" --body "The scheduled snapshot fetch failed: $RUN_URL
+
+          Open the **Fetch live snapshot** step log for the reason. Common causes: poe2scout moved or
+          changed its API (set the \`POE2SCOUT_API\` repo variable), or the league has no data yet.
+          This issue closes itself after the next successful run."
+          fi
+
+      - name: Close the alert issue after recovery
+        if: success()
+        continue-on-error: true
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+          RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+        run: |
+          OPEN=$(gh issue list --state open --search "\"Data pipeline is failing\" in:title" --json number --jq '.[0].number // empty')
+          if [ -n "$OPEN" ]; then gh issue close "$OPEN" --comment "Recovered in $RUN_URL"; fi
+
+  # Pushes made with the workflow's GITHUB_TOKEN never trigger other workflows, so the Pages site
+  # would keep serving the snapshot from the last manual deploy. Redeploy here when data changed.
+  deploy:
+    needs: update
+    if: needs.update.outputs.changed == 'true'
+    uses: ./.github/workflows/deploy.yml
+    permissions:
+      contents: read
+      pages: write
+      id-token: write

@@ -2,10 +2,13 @@ import React, { useEffect, useMemo, useRef, useState } from 'react';
 import { bestLoop, valuesInEx, buildOpportunities, rankOpportunities, topFlips, lotSize } from './lib/arb.js';
 
 const LS = 'divineflip.react.v1';
+const SETTINGS_VERSION = 2;
 const ENV_LIVE_URL = import.meta.env.VITE_LIVE_URL || '';
 const SNAPSHOT_URL = `${import.meta.env.BASE_URL}data/snapshot.json`;
-// Seed options for the Live-Worker league query (the page itself can't hit /Leagues — CORS).
-const KNOWN_LEAGUES = ['Runes of Aldur', 'HC Runes of Aldur', 'Fate of the Vaal', 'Standard', 'Hardcore'];
+const ICON_HOST = 'https://web.poecdn.com/';
+// Market data older than this (by its poe2scout hour) is flagged in the ticker.
+const AGE_OLD_H = 2;
+const AGE_STALE_H = 6;
 
 // The three base currencies. label = abbreviation, cls = themed color class, name = full name.
 const CUR = {
@@ -19,7 +22,9 @@ const DEFAULTS = {
   capDiv: '30', capEx: '0', goldPerUnit: '350',
   cDiv: '198', cIE: '1380', cID: '7.2', cCha: '21.5', cICha: '', cUnits: '30',
   sortKey: 'score', sortDir: 'desc', search: '', buyCur: 'any', sellCur: 'any', showImplied: false,
-  league: '', cats: null, liveUrl: ENV_LIVE_URL,
+  persistentOnly: false,
+  // league '' = auto: follow whatever league is active (survives league launches like 1.0).
+  league: '', cats: null, liveUrl: ENV_LIVE_URL, v: SETTINGS_VERSION,
 };
 
 const num = (v) => { const n = parseFloat(v); return Number.isFinite(n) ? n : 0; };
@@ -42,6 +47,9 @@ function loadSettings() {
         else if (merged.direction === 'rev') { merged.buyCur = 'div'; merged.sellCur = 'ex'; }
         delete merged.direction;
       }
+      // v1 silently pinned the first league it ever saw (e.g. "Runes of Aldur"), which would keep
+      // "Live now" on a dead league after a launch. Reset to auto once.
+      if (!(merged.v >= 2)) { merged.league = ''; merged.v = SETTINGS_VERSION; }
       return merged;
     }
   } catch { /* ignore */ }
@@ -57,8 +65,42 @@ function looseItem(o) {
   const cha = o.cha != null ? num(o.cha) : null;
   const cat = (o.cat || o.CategoryApiId || o.category || 'currency').toString().toLowerCase();
   const vol = num(o.CurrentQuantity ?? o.vol ?? o.Quantity ?? 0);
-  // Pass through liq/spark/vph when pasting a full DivineFlip snapshot (else they're absent).
-  return { name, cat, ex, div, cha, vol, liq: o.liq, spark: o.spark, vph: o.vph };
+  // Pass through liq/spark/seen/icon when pasting a full DivineFlip snapshot (else they're absent).
+  return {
+    id: o.id || o.ApiId, name, cat, ex, div, cha, vol, liq: o.liq, spark: o.spark, seen: o.seen,
+    icon: o.icon || o.IconUrl,
+  };
+}
+
+const iconSrc = (icon) => (!icon ? null : /^https?:/i.test(icon) ? icon : ICON_HOST + icon.replace(/^\/+/, '/'));
+
+// Item icon from poecdn; hides itself if the image fails (offline / renamed asset).
+function ItemIcon({ icon }) {
+  const [bad, setBad] = useState(false);
+  const src = iconSrc(icon);
+  if (!src || bad) return null;
+  return <img className="icon" src={src} alt="" loading="lazy" decoding="async" onError={() => setBad(true)} />;
+}
+
+// "Seen 5/6" — the same-direction edge appeared in n of the last hourly readings.
+function SeenBadge({ o }) {
+  if (o.seenOf == null) return null;
+  const cls = o.persist >= 0.75 ? 'hi' : o.persist >= 0.5 ? 'mid' : 'lo';
+  return (
+    <span className={`seen ${cls}`}
+      title={`This ${o.buyCur.toUpperCase()}→${o.sellCur.toUpperCase()} edge showed up in ${o.seenN} of the last ${o.seenOf} hourly market readings. Prices are hourly averages, so a one-off gap is often noise; a persistent one is more likely real.`}>
+      {o.seenN}/{o.seenOf}
+    </span>
+  );
+}
+
+// Age of the market reading (poe2scout hour), not of our fetch.
+function dataAge(snapshot, now = Date.now()) {
+  const ep = snapshot && Number(snapshot.epoch);
+  if (!ep) return null;
+  const h = Math.max(0, (now / 1000 - ep) / 3600);
+  const label = h < 1 ? `${Math.round(h * 60)} min ago` : h < 48 ? `${h.toFixed(1)} h ago` : `${Math.round(h / 24)} days ago`;
+  return { h, label, cls: h >= AGE_STALE_H ? 'age-stale' : h >= AGE_OLD_H ? 'age-old' : '' };
 }
 
 const RefreshIcon = ({ spin }) => (
@@ -104,28 +146,28 @@ export default function App() {
 
   const setField = (k, v) => setSettings((s) => ({ ...s, [k]: v }));
   const effectiveLiveUrl = (settings.liveUrl || '').trim() || ENV_LIVE_URL;
-  const prevSnapRef = useRef(null); // last applied snapshot — basis for client-side volume/h
+  const prevSnapRef = useRef(null); // last applied snapshot — source for carry-forward fields
+  const [, setTick] = useState(0); // re-render every minute so the data-age label stays honest
 
   // persist settings
   useEffect(() => {
     try { localStorage.setItem(LS, JSON.stringify(settings)); } catch { /* ignore */ }
   }, [settings]);
 
-  // Fill missing per-item volume/h from the delta vs the previously displayed snapshot.
-  // The committed snapshot ships baked vph; a live (worker) snapshot doesn't, so we derive
-  // a fresher value from the two readings the app already holds (Δvol / Δhours via epoch).
-  function fillVph(data) {
-    const prev = prevSnapRef.current;
-    if (!prev || prev.epoch == null || data.epoch == null || data.epoch <= prev.epoch) return;
-    const dtH = (data.epoch - prev.epoch) / 3600;
-    if (!(dtH > 0)) return;
-    const before = new Map(prev.items.map((i) => [i.name, i.vol]));
+  useEffect(() => {
+    const t = setInterval(() => setTick((n) => n + 1), 60000);
+    return () => clearInterval(t);
+  }, []);
+
+  // The Worker can't compute edge persistence (it has no history), so carry each item's `seen`
+  // forward from the committed snapshot of the SAME league. buildOpportunities ignores it if the
+  // loop direction has since flipped.
+  function carrySeen(data, prev) {
+    if (!prev || prev.league !== data.league) return;
+    const seen = new Map(prev.items.filter((i) => i.seen).map((i) => [i.id || i.name, i.seen]));
+    if (!seen.size) return;
     for (const it of data.items) {
-      if (it.vph != null) continue;
-      const b = before.get(it.name);
-      if (b == null) continue;
-      const delta = it.vol - b;
-      it.vph = delta > 0 ? Math.round(delta / dtH) : null;
+      if (!it.seen && seen.has(it.id || it.name)) it.seen = seen.get(it.id || it.name);
     }
   }
 
@@ -145,22 +187,27 @@ export default function App() {
       });
       return;
     }
-    // The Worker can lag the committed pipeline until it's redeployed (and never computes vph).
-    // Carry slow-moving rich fields forward so a live swap never silently drops a feature.
+    // The Worker can lag the committed pipeline until it's redeployed (and never computes
+    // persistence). Carry slow-moving rich fields forward so a live swap never drops a feature.
     const prev = prevSnapRef.current;
-    if (!data.rateHist && prev?.rateHist) data.rateHist = prev.rateHist;
-    fillVph(data);
+    if (!data.rateHist && prev?.rateHist && prev.league === data.league) data.rateHist = prev.rateHist;
+    carrySeen(data, prev);
     prevSnapRef.current = data;
     setSnapshot(data);
-    if (data.league) setSettings((s) => (s.league ? s : { ...s, league: data.league }));
     const real = data.items.filter((i) => i.div != null).length;
-    const stale = isFull(data)
+    const oldFmt = isFull(data)
       ? ''
       : ' ⚠ old-format data — redeploy the Worker / refresh the snapshot to enable Chaos + liquidity.';
+    const age = dataAge(data);
+    const ageWarn = age && age.h >= AGE_STALE_H
+      ? ` ⚠ This market reading is ${age.label} — the data pipeline may be down; prices are NOT current.`
+      : '';
+    const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+    const warns = Array.isArray(data.warnings) && data.warnings.length ? ` ⚠ ${data.warnings.map(esc).join(' ')}` : '';
     setStatus({
-      msg: `${live ? 'Live now' : 'Loaded'}: ${data.items.length} items · ${real} with real divine quotes · `
-        + `source "${data.source}" · ${data.league}.${stale} Confirm the in-game rate in the calculator before trading.`,
-      kind: stale ? 'warn' : 'ok',
+      msg: `${live ? 'Live now' : 'Loaded'}: ${data.items.length} items · ${real} with a Divine book · `
+        + `source "${esc(data.source)}" · ${esc(data.league)}.${oldFmt}${ageWarn}${warns} Confirm the in-game rate in the calculator before trading.`,
+      kind: oldFmt || ageWarn ? 'warn' : 'ok',
     });
   }
 
@@ -169,19 +216,35 @@ export default function App() {
     setStatus({ msg: live ? 'Fetching live market via Worker…' : 'Loading market snapshot…', kind: 'warn' });
     try {
       const res = await fetch(url, { headers: { accept: 'application/json' } });
-      if (!res.ok) throw new Error('HTTP ' + res.status);
+      if (!res.ok) {
+        // The Worker returns { error } on 502 — surface its reason (e.g. "API base URL moved").
+        const body = await res.json().catch(() => null);
+        throw new Error(`HTTP ${res.status}${body && body.error ? ` — ${body.error}` : ''}`);
+      }
       applySnapshot(await res.json(), live);
       return true;
     } catch (e) {
-      setStatus({
-        msg: `Couldn't load data (${e.message}). The calculator still works — open Diagnostics to paste JSON.`,
-        kind: 'err',
-      });
+      const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+      const have = prevSnapRef.current;
+      setStatus(live && have
+        ? {
+          msg: `Live Worker unavailable (${esc(e.message)}). Showing the committed snapshot`
+            + `${dataAge(have) ? ` (market data ${dataAge(have).label})` : ''} — redeploy the Worker if this persists.`,
+          kind: 'warn',
+        }
+        : {
+          msg: `Couldn't load data (${esc(e.message)}). The calculator still works — open Diagnostics to paste JSON.`,
+          kind: 'err',
+        });
       return false;
     } finally {
       setBusy(null);
     }
   }
+
+  // league '' = auto (the Worker picks the active league, same rule as the pipeline).
+  const liveUrlFor = (league) =>
+    league ? `${effectiveLiveUrl}${effectiveLiveUrl.includes('?') ? '&' : '?'}league=${encodeURIComponent(league)}` : effectiveLiveUrl;
 
   // Live-first on mount: paint the committed snapshot instantly, then swap to the live
   // Worker; if the Worker fails, the committed snapshot stays. "Live now" is the default.
@@ -190,8 +253,7 @@ export default function App() {
     (async () => {
       const ok = await loadFrom(`${SNAPSHOT_URL}?t=${Date.now()}`, false);
       if (cancelled || !effectiveLiveUrl) return;
-      const q = ''; // initial league not yet known; the snapshot's own league is fine
-      await loadFrom(effectiveLiveUrl + q, true).catch(() => ok);
+      await loadFrom(liveUrlFor(settings.league), true).catch(() => ok);
     })();
     return () => { cancelled = true; };
   }, []); // eslint-disable-line
@@ -199,8 +261,7 @@ export default function App() {
   const refresh = () => loadFrom(`${SNAPSHOT_URL}?t=${Date.now()}`, false);
   const liveNow = () => {
     if (!effectiveLiveUrl) return;
-    const q = settings.league ? `${effectiveLiveUrl.includes('?') ? '&' : '?'}league=${encodeURIComponent(settings.league)}` : '';
-    loadFrom(effectiveLiveUrl + q, true);
+    loadFrom(liveUrlFor(settings.league), true);
   };
 
   const d = snapshot ? num(snapshot.divinePrice) : 0;
@@ -243,6 +304,7 @@ export default function App() {
     // volume floor only — never on min-margin, or the toggle would be a no-op.
     if (!o.hasEdge) return settings.showImplied;
     if (o.marginPct < num(settings.minMargin)) return false;
+    if (settings.persistentOnly && !(o.persist != null && o.persist >= 0.5)) return false;
     if (settings.buyCur !== 'any' && o.buyCur !== settings.buyCur) return false;
     if (settings.sellCur !== 'any' && o.sellCur !== settings.sellCur) return false;
     const q = settings.search.trim().toLowerCase();
@@ -252,7 +314,7 @@ export default function App() {
 
   const view = useMemo(
     () => rankOpportunities(opps.filter(passesFilters), settings.sortKey, { limit: 60, dir: settings.sortDir }),
-    [opps, settings.cats, settings.showImplied, settings.minMargin, settings.buyCur, settings.sellCur, settings.search, settings.sortKey, settings.sortDir], // eslint-disable-line
+    [opps, settings.cats, settings.showImplied, settings.minMargin, settings.buyCur, settings.sellCur, settings.search, settings.sortKey, settings.sortDir, settings.persistentOnly], // eslint-disable-line
   );
 
   const sortBy = (key) =>
@@ -324,10 +386,16 @@ export default function App() {
     }
   };
 
-  const updatedLabel = snapshot?.updated
+  const age = dataAge(snapshot);
+  const fetchedLabel = snapshot?.updated
     ? new Date(snapshot.updated).toLocaleString([], { month: 'short', day: 'numeric', hour: '2-digit', minute: '2-digit' })
     : '—';
-  const leagueOptions = [...new Set([snapshot?.league, settings.league, ...KNOWN_LEAGUES].filter(Boolean))];
+  // Data-driven league list (the snapshot carries poe2scout's current + permanent leagues).
+  const leagueOptions = [...new Set([
+    ...((snapshot?.leagues || []).filter((l) => l.current).map((l) => l.name)),
+    snapshot?.league, settings.league,
+    ...((snapshot?.leagues || []).filter((l) => !l.current).map((l) => l.name)),
+  ].filter(Boolean))];
   const maxVol = Math.max(...view.map((r) => r.vol), 1);
 
   return (
@@ -346,7 +414,11 @@ export default function App() {
             {ch ? <Rate parts={[[fmt(ch), 'ex', 'exalted'], d ? [fmt(ch / d, 4), 'div', 'divine'] : null]} /> : '—'}
           </Stat>
           <Stat label="Items"><span className="num">{snapshot ? fmt(snapshot.items.length, 0) : '—'}</span></Stat>
-          <Stat label="Updated" small>{updatedLabel}</Stat>
+          <Stat label="Market data" small>
+            {age
+              ? <span className={age.cls} title={`poe2scout hourly reading of ${new Date(snapshot.epoch * 1000).toLocaleString()} · fetched ${fetchedLabel}`}>{age.label}</span>
+              : fetchedLabel}
+          </Stat>
           <button className="ghost" disabled={busy === 'refresh'} onClick={refresh} title="Reload the committed snapshot (same-origin)">
             <RefreshIcon spin={busy === 'refresh'} /> Refresh
           </button>
@@ -380,7 +452,7 @@ export default function App() {
               <h2>Top flips</h2>
               <span className="live">live</span>
               <span className="muted" style={{ fontSize: 12 }}>
-                highest smart score (margin × liquidity) · real edges only · click a card for the full breakdown
+                highest smart score (margin × liquidity × persistence) · real two-way edges only · click a card for the full breakdown
               </span>
               <button className="ghost guide-btn" style={{ marginLeft: 'auto' }} onClick={() => setGuideOpen(true)}>
                 <BookIcon /> How to read a flip
@@ -393,6 +465,7 @@ export default function App() {
                 return (
                   <div key={f.name} className={`flipcard sell-${f.sellCur}${open ? ' open' : ''}`} onClick={() => toggleFlip(f.name)} title="Click for the full breakdown">
                     <div className="fc-top">
+                      <ItemIcon icon={f.icon} />
                       <span className="iname">{f.name}</span>
                       <span className="cat">{f.cat || '—'}</span>
                       {f.spark && <Sparkline data={f.spark} w={64} h={20} />}
@@ -401,14 +474,14 @@ export default function App() {
                     <div className="fc-act">
                       Buy with <b className={buy.cls}>{buy.name}</b> → Sell for <b className={sell.cls}>{sell.name}</b>
                       <span className="twoway ok" title="Two-way liquid — the sell side has stock to fill">✓</span>
+                      <SeenBadge o={f} />
                     </div>
                     <div className="fc-big">
                       <span className="big profit">+{fmt(f.marginPct)}%</span>
                       <span className="fc-per num">{fmt(f.perUnit)} <span className="exalted">ex</span>/flip</span>
                     </div>
                     <div className="fc-real">
-                      ≈ <span className="num profit">{fmt(f.realisticTotal, 0)}</span> <span className="exalted">ex</span> if you clear ~{fmt(f.vol, 0)} units
-                      {f.vph != null && <> · <span className="num">{fmt(f.vph, 0)}</span>/h</>}
+                      ~<span className="num">{fmt(f.vol, 0)}</span> units/h traded · ceiling ≈ <span className="num profit">{fmt(f.realisticTotal, 0)}</span> <span className="exalted">ex</span>/h
                     </div>
                     <div className="fc-small">
                       <span className="num">{fmt(f.ppg * 1000)}</span> /1k gold · <span className="num">{fmt(num(settings.goldPerUnit), 0)}</span> gold/flip
@@ -470,12 +543,16 @@ export default function App() {
               <input type="range" min="0" max="10" step="0.5" value={num(settings.minMargin)} onChange={(e) => setField('minMargin', e.target.value)} />
             </div>
             <div className="slider">
-              <label>Min volume · <span className="num">{fmt(num(settings.minVol), 0)}</span></label>
+              <label>Min volume/h · <span className="num">{fmt(num(settings.minVol), 0)}</span></label>
               <input type="range" min="0" max="1000" step="10" value={num(settings.minVol)} onChange={(e) => setField('minVol', e.target.value)} />
             </div>
             <label className="implied-toggle">
               <input type="checkbox" checked={settings.showImplied} onChange={(e) => setField('showImplied', e.target.checked)} />
               Show implied
+            </label>
+            <label className="implied-toggle" title="Only edges that showed up (same direction) in at least half of the recent hourly readings">
+              <input type="checkbox" checked={settings.persistentOnly} onChange={(e) => setField('persistentOnly', e.target.checked)} />
+              Persistent only
             </label>
           </div>
           <div className="chips" style={{ marginBottom: 14 }}>
@@ -500,7 +577,7 @@ export default function App() {
                   <th>#</th><th>Item</th><th>Action</th>
                   {sortTh('Margin %', 'margin')}
                   {sortTh('Profit/flip', 'perUnit')}
-                  {sortTh('Volume', 'vol')}
+                  {sortTh('Vol/h', 'vol')}
                   <th aria-label="expand" />
                 </tr></thead>
                 <tbody>
@@ -512,6 +589,7 @@ export default function App() {
                         <tr className={open ? 'open' : ''} onClick={() => toggleRow(r.name)}>
                           <td className="rank">{i + 1}</td>
                           <td>
+                            <ItemIcon icon={r.icon} />
                             <span className="iname">{r.name}</span>
                             <span className="cat">{r.cat || '—'}</span>
                             {!r.hasEdge && <span className="pill">implied</span>}
@@ -521,12 +599,13 @@ export default function App() {
                             {r.hasEdge && (r.twoWay
                               ? <span className="twoway" title="Two-way liquid — the sell side has stock to fill">✓</span>
                               : <span className="oneway" title="One-way — the sell side has no stock; you may not be able to sell back">✗</span>)}
+                            {r.hasEdge && <SeenBadge o={r} />}
                           </td>
                           <td className={`num ${pc}`}>{fmt(r.marginPct)}%</td>
                           <td className={`num ${pc}`}>{fmt(r.perUnit)} <span className="exalted">ex</span></td>
                           <td className="num">
                             <div className="volcell">
-                              <span>{fmt(r.vol, 0)}{r.vph != null && <span className="vph"> · {fmt(r.vph, 0)}/h</span>}</span>
+                              <span>{fmt(r.vol, 0)}<span className="vph">/h</span></span>
                               <div className="bar"><i style={{ width: `${Math.max(4, (r.vol / maxVol) * 100)}%`, background: 'var(--purple)' }} /></div>
                             </div>
                           </td>
@@ -626,8 +705,9 @@ export default function App() {
 
             <div className="card">
               <div className="ch"><h2>Scan settings</h2></div>
-              <label>League (current snapshot · Live Worker query)</label>
+              <label>League (Live Worker query · committed snapshot is always the active league)</label>
               <select value={settings.league} onChange={(e) => setField('league', e.target.value)}>
+                <option value="">Auto — active league{snapshot?.league ? ` (${snapshot.league})` : ''}</option>
                 {leagueOptions.map((l) => <option key={l} value={l}>{l}</option>)}
               </select>
               <label>Live Worker URL (VITE_LIVE_URL override)</label>
@@ -643,11 +723,13 @@ export default function App() {
                 <summary>Diagnostics / manual paste</summary>
                 {snapshot && (
                   <pre style={{ marginTop: 8 }}>
-{`source:   ${snapshot.source}
+{`source:   ${snapshot.source}   schema: ${snapshot.schema ?? 'v2'}   realm: ${snapshot.realm ?? 'poe2'}
 league:   ${snapshot.league}
-divine:   ${snapshot.divinePrice} ex
-updated:  ${snapshot.updated}
-items:    ${snapshot.items.length}
+divine:   ${snapshot.divinePrice} ex   chaos: ${snapshot.chaosPrice} ex
+market:   ${snapshot.epoch ? new Date(snapshot.epoch * 1000).toISOString() : '—'}${age ? ` (${age.label})` : ''}
+fetched:  ${snapshot.updated}
+items:    ${snapshot.items.length}   with persistence: ${snapshot.items.filter((i) => i.seen).length}
+warnings: ${(snapshot.warnings || []).join(' | ') || 'none'}
 sample:   ${JSON.stringify(snapshot.items[0] || {}, null, 0)}`}
                   </pre>
                 )}
@@ -706,8 +788,11 @@ function Rate({ parts }) {
     </>
   );
 }
-// Timeframes sliced from the hourly rate history (oldest -> newest).
+// Rate-history windows. Schema v3 ships each window as its own series ({ '7d':[...], ... });
+// older snapshots shipped one hourly array that we slice (n = hours).
 const RATE_WINDOWS = [{ label: '7d', n: 168 }, { label: '1d', n: 24 }, { label: '6h', n: 6 }];
+const windowSeries = (hist, w) =>
+  Array.isArray(hist) ? hist.slice(-w.n) : (hist && Array.isArray(hist[w.label]) ? hist[w.label] : []);
 
 // One timeframe: label, % change over the window, and a mini price sparkline.
 function MiniChart({ label, data }) {
@@ -726,7 +811,7 @@ function MiniChart({ label, data }) {
 // Base-currency tile: value in exalted + 7d / 1d / 6h price-history graphs (hourly source).
 function RateTile({ cur, valEx, hist, note }) {
   const c = CUR[cur];
-  const has = Array.isArray(hist) && hist.length > 1;
+  const has = RATE_WINDOWS.some((w) => windowSeries(hist, w).length > 1);
   return (
     <div className={`rate-tile sell-${cur}`}>
       <div className="rt-head">
@@ -738,7 +823,7 @@ function RateTile({ cur, valEx, hist, note }) {
       {has ? (
         <div className="rt-charts">
           {RATE_WINDOWS.map((w) => {
-            const data = hist.slice(-w.n);
+            const data = windowSeries(hist, w);
             return data.length > 1 ? <MiniChart key={w.label} label={w.label} data={data} /> : null;
           })}
         </div>
@@ -792,13 +877,16 @@ function FlipDetail({ r, d, ch, goldPerUnit, onSend, onGuide }) {
           </KV>
         ))}
         <KV k="Profit / unit"><span className={`num ${pc}`}>{fmt(r.perUnit)} ex</span></KV>
-        <KV k={`Realistic total · clear ~${fmt(r.vol, 0)} units`}><span className={`num ${pc}`}>{fmt(r.realisticTotal, 0)} ex</span></KV>
+        <KV k={`Hourly ceiling · all ~${fmt(r.vol, 0)} units/h`}><span className={`num ${pc}`}>{fmt(r.realisticTotal, 0)} ex/h</span></KV>
         <KV k="Profit / 1000 gold"><span className={`num ${pc}`}>{fmt(r.ppg * 1000)} ex</span></KV>
-        <KV k="Est. gold to clear book"><span className="num">{fmt(goldPerUnit * r.vol, 0)} gold</span></KV>
-        <KV k="Volume / hour"><span className="num">{r.vph != null ? `${fmt(r.vph, 0)}/h` : '—'}</span></KV>
+        <KV k="Gold for 1 h of flow"><span className="num">{fmt(goldPerUnit * r.vol, 0)} gold</span></KV>
+        <KV k="Traded / hour (thinner book)"><span className="num">{fmt(r.vol, 0)}/h</span></KV>
         <KV k="Two-way liquidity">{r.twoWay
-          ? <span className="num profit">✓ {fmt(r.recvVol, 0)} vol</span>
+          ? <span className="num profit">✓ {fmt(r.recvVol, 0)}/h</span>
           : <span className="num loss">✗ one-way</span>}</KV>
+        <KV k="Persistence">{r.seenOf != null
+          ? <span className={`num ${r.persist >= 0.5 ? 'profit' : 'loss'}`}>{fmt(r.seenN, 0)} of last {fmt(r.seenOf, 0)} readings</span>
+          : <span className="num muted">— (needs ≥ 2 hourly readings)</span>}</KV>
         <KV k="Units @ your capital"><span className="num">{fmt(r.units, 0)}</span></KV>
         <KV k="Total @ your capital"><span className={`num ${pc}`}>{fmt(r.totalProfit, 0)} ex</span></KV>
       </div>
@@ -841,8 +929,8 @@ function FlipDetail({ r, d, ch, goldPerUnit, onSend, onGuide }) {
           </ol>
           <div className="pb-scale muted">
             At your capital: ~<span className="num">{fmt(r.units, 0)}</span> units (~<span className="num">{fmt(capLots, 0)}</span> lots) → ~<span className="num profit">{fmt(r.totalProfit, 0)}</span> ex
-            for ~<span className="num">{fmt(goldPerUnit * r.units, 0)}</span> gold. Clearing the whole ~{fmt(r.vol, 0)}-unit book ≈{' '}
-            <span className="num profit">{fmt(r.realisticTotal, 0)}</span> ex for ~<span className="num">{fmt(goldPerUnit * r.vol, 0)}</span> gold.
+            for ~<span className="num">{fmt(goldPerUnit * r.units, 0)}</span> gold. The whole market trades ~{fmt(r.vol, 0)} units/h on the thinner book — capturing
+            all of it would be ≈ <span className="num profit">{fmt(r.realisticTotal, 0)}</span> ex/h; you'll realistically get a fraction.
           </div>
         </div>
       )}
@@ -870,12 +958,15 @@ function FlipDetail({ r, d, ch, goldPerUnit, onSend, onGuide }) {
           </li>
           <li><b>Margin {fmt(r.marginPct)}%</b> — your pile of ex grows this much every time you complete one full loop (before gold fees).</li>
           <li><b>Profit/flip {fmt(r.perUnit)} ex</b> — what you net for pushing a single unit through the loop.</li>
-          <li><b>Volume {fmt(r.vol, 0)}{r.vph != null ? ` · ~${fmt(r.vph, 0)}/h` : ''}</b> — units recently traded on the thinner book{r.vph != null ? ', and the approximate trades per hour (from snapshot deltas)' : ''}. Higher = your buy/sell orders actually get filled; low volume = you may sit unfilled.</li>
-          <li><b>Realistic total {fmt(r.realisticTotal, 0)} ex</b> — profit <i>if</i> you flipped every one of the ~{fmt(r.vol, 0)} units on the book. You won't clear it all (prices move, orders run dry) — treat it as a ceiling, not a promise.</li>
+          <li><b>Volume {fmt(r.vol, 0)}/h</b> — units traded in the last hour on the thinner of the two books. Higher = your buy/sell orders actually get filled; low volume = you may sit unfilled.</li>
+          <li><b>Hourly ceiling {fmt(r.realisticTotal, 0)} ex/h</b> — profit <i>if</i> you captured every one of the ~{fmt(r.vol, 0)} units the market trades per hour. Other traders share that flow and prices move — treat it as a ceiling, not a promise.</li>
+          {r.seenOf != null && (
+            <li><b>Persistence {fmt(r.seenN, 0)}/{fmt(r.seenOf, 0)}</b> — the same {buy.label}→{sell.label} gap showed up in {fmt(r.seenN, 0)} of the last {fmt(r.seenOf, 0)} hourly readings. poe2scout prices are hourly averages per book, so a one-off gap is often noise; a recurring one is more likely a real, repeatable edge.</li>
+          )}
           <li><b>Profit / 1000 gold {fmt(r.ppg * 1000)} ex</b> — the exchange charges gold per trade; this is the ex you earn per 1,000 gold of fees. Higher = more gold-efficient.</li>
           <li><b>@ your capital</b> — with the orbs you entered in Settings → Your capital you can run ~<span className="num">{fmt(r.units, 0)}</span> loops now for ~<span className="num">{fmt(r.totalProfit, 0)}</span> ex. This is just a personal figure — it never affects the ranking.</li>
         </ul>
-        <p className="plain-warn">⚠ Markets move and the snapshot can be up to ~30 min old. Confirm both live rates in the calculator before you trade.</p>
+        <p className="plain-warn">⚠ These are hourly-average prices and the reading can be over an hour old. Confirm both live rates in the calculator before you trade.</p>
       </div>
 
       <div className="rd-actions">
@@ -893,13 +984,14 @@ function GuideDrawer({ open, onClose }) {
     ['Action', 'Buy Ex→Div'],
     ['Margin %', '17.02%'],
     ['Profit / flip', '200.8 ex'],
-    ['Volume', '1,471'],
+    ['Vol/h', '1,471'],
+    ['Persistence', '5 of last 6 readings'],
     ['Value via Exalted market', '1,179.83 ex'],
     ['Value via Divine market', '1,380.63 ex (6.888 div)'],
     ['Profit / unit', '200.8 ex'],
-    ['Realistic total · clear ~1,471 units', '295,379 ex'],
+    ['Hourly ceiling · all ~1,471 units/h', '295,379 ex/h'],
     ['Profit / 1000 gold', '573.72 ex'],
-    ['Est. gold to clear book', '514,850 gold'],
+    ['Gold for 1 h of flow', '514,850 gold'],
     ['Units @ your capital', '5'],
     ['Total @ your capital', '1,004 ex'],
   ];
@@ -945,17 +1037,18 @@ function GuideDrawer({ open, onClose }) {
             <li><b>Value via Divine market — 1,380.63 ex (6.888 div).</b> What one Omen is worth on the Divine book, shown in ex. This is your effective <b>sell price</b> after converting the Divine back to Exalted.</li>
             <li><b>Margin % — 17.02%.</b> The sell value is 17% above the buy cost, so your ex stack grows ~17% per completed loop (before gold).</li>
             <li><b>Profit / flip — 200.8 ex.</b> The ex you net on a single unit: 1,380.63 − 1,179.83.</li>
-            <li><b>Volume — 1,471.</b> How many units recently traded on the thinner book. High volume = your orders fill fast; thin volume = you may not get filled at the shown price.</li>
-            <li><b>Realistic total — 295,379 ex (clear ~1,471 units).</b> Profit if you flipped the <i>entire</i> book (200.8 × 1,471). A ceiling — in practice prices move and the book empties before you clear it.</li>
+            <li><b>Vol/h — 1,471.</b> Units traded in the last hour on the thinner book. High volume = your orders fill fast; thin volume = you may not get filled at the shown price.</li>
+            <li><b>Persistence — 5 of last 6 readings.</b> poe2scout publishes one hourly <i>average</i> per book, so a gap seen once can be timing noise. The same-direction gap recurring hour after hour is the signal you want. Top flips hide edges seen in fewer than half of the recent readings.</li>
+            <li><b>Hourly ceiling — 295,379 ex/h.</b> Profit if you captured the <i>entire</i> hourly flow (200.8 × 1,471). A ceiling — other traders share that flow and prices move as you trade.</li>
             <li><b>Profit / 1000 gold — 573.72 ex.</b> The exchange burns gold per trade. This is your ex earned per 1,000 gold of fees — a gold-efficiency score.</li>
-            <li><b>Est. gold to clear book — 514,850 gold.</b> The gold you'd spend in fees to flip all ~1,471 units. Make sure you actually have the gold.</li>
+            <li><b>Gold for 1 h of flow — 514,850 gold.</b> The gold you'd spend in fees to flip all ~1,471 units. Make sure you actually have the gold.</li>
             <li><b>Units / Total @ your capital — 5 · 1,004 ex.</b> Based on the orbs you typed into Settings → Your capital: how many loops you can afford <i>right now</i> and the ex that yields. Purely personal — it never changes the ranking.</li>
           </ul>
 
           <h3>4 · How to actually trade it</h3>
           <ol className="guide-list">
             <li>Open the in-game <b>Currency Exchange</b> and find the item.</li>
-            <li><b>Confirm both live rates yourself</b> and punch them into DivineFlip's calculator — markets move and the snapshot can be ~30 min old, so the live rate is the only source of truth.</li>
+            <li><b>Confirm both live rates yourself</b> and punch them into DivineFlip's calculator — the data are hourly averages and can be over an hour old, so the live rate is the only source of truth.</li>
             <li>If the edge still holds, run the loop in the shown direction: buy on the cheap book → sell on the rich book → convert back.</li>
             <li><b>Start small</b> to confirm your orders actually fill, then scale up while the gap and the volume hold.</li>
             <li>Re-check often. Arbitrage gaps close fast as others trade the same edge.</li>

@@ -4,6 +4,8 @@ on:
   push:
     branches: [main]
   workflow_dispatch:
+  # Called by update-data.yml after each data refresh (bot pushes can't trigger `push`).
+  workflow_call:
 
 permissions:
   contents: read
@@ -20,13 +22,19 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+        with:
+          # The branch TIP, not the triggering SHA: when called right after the data commit, the
+          # caller's SHA predates it.
+          ref: ${{ github.ref }}
 
       - uses: actions/setup-node@v4
         with:
-          node-version: 20
+          node-version: 24
           cache: npm
 
       - run: npm ci
+
+      - run: npm test
 
       - name: Build
         run: npm run build

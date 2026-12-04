@@ -5,25 +5,31 @@
 // (Cloudflare) so the data logic never diverges. Uses the global `fetch` available in
 // Node 18+ and in Workers.
 //
-// See API_NOTES.md for the confirmed endpoint shapes. The key fact:
-// `SnapshotPairs` exposes an INDEPENDENT order book per currency pair, so an item's
-// exalted-market price, divine-market price and chaos-market price are observed
-// separately. The drift between them is the triangular arbitrage edge
-// (Exalted <-> item <-> Divine <-> Chaos).
+// See API_NOTES.md for the confirmed endpoint shapes. The key facts:
+//  - `SnapshotPairs` exposes an INDEPENDENT order book per currency pair, so an item's
+//    exalted-market, divine-market and chaos-market prices are observed separately. The drift
+//    between them is the triangular arbitrage edge (Exalted <-> item <-> Divine <-> Chaos).
+//  - Each SnapshotPairs reading is ONE HOUR's trading digest (the pairs' Volume sums exactly to
+//    that hour's market Volume). So `VolumeTraded` is units traded in that hour — already a
+//    per-hour rate, NOT a cumulative counter — and `RelativePrice` is the hour's average.
 //
-// Snapshot schema (additive superset — older consumers keep working):
-//   { league, divinePrice, chaosPrice, epoch, updated, source, items:[{
-//       name, cat, ex, div, cha, vol, liq:{ ex|div|cha:{s,v} }, spark:[...] }] }
+// Snapshot schema v3 (additive superset — older consumers keep working):
+//   { schema, realm, league, leagues, divinePrice, chaosPrice, epoch, updated, source, warnings,
+//     rateHist, items:[{ id, name, cat, icon, ex, div, cha, vol, liq:{ ex|div|cha:{s,v} }, spark }] }
 //   - ex/div/cha : item price in exalted / divine / chaos (div/cha null when no book)
-//   - vol        : min VolumeTraded across the books this item HAS (item side)
-//   - liq[cur]   : the RECEIVE-side (counter-currency) liquidity of that book — what you
-//                  sell INTO. s = StockValue, v = VolumeTraded. The two-way-liquidity guard.
+//   - vol        : units traded in the last hour on the THINNEST book this item has (item side)
+//   - liq[cur]   : the RECEIVE-side (counter-currency) liquidity of that book — what you sell
+//                  INTO. s = StockValue, v = VolumeTraded (per hour). The two-way guard.
 //   - spark      : ~7 daily normalized exalted prices (chronological), only when withSpark
-//   - chaosPrice : ex per chaos (chaos/exalted book; fallback divinePrice / ChaosDivinePrice)
-//   - epoch      : ExchangeSnapshot.Epoch (unix s) — basis for volume/h deltas
+//   - rateHist   : { div:{ '6h':[...], '1d':[...], '7d':[...] }, cha:{...} } value-in-ex series
+//                  per window (oldest -> newest), only when withSpark
+//   - epoch      : ExchangeSnapshot.Epoch (unix s) — the hour the market data describes
 
-const DEFAULT_API_BASE = 'https://poe2scout.com/api';
-const DEFAULT_REALM = 'poe2';
+export const DEFAULT_API_BASE = 'https://api.poe2scout.com';
+export const DEFAULT_REALM = 'poe2';
+export const SCHEMA_VERSION = 3;
+const ICON_HOST = 'https://web.poecdn.com/';
+const BASE_IDS = ['exalted', 'divine', 'chaos'];
 
 const num = (v) => {
   const n = typeof v === 'number' ? v : parseFloat(v);
@@ -34,20 +40,124 @@ const num = (v) => {
 // cleanly while stripping floating-point noise.
 const round = (n) => (n == null || !Number.isFinite(n) ? null : Number(n.toPrecision(6)));
 
-async function getJSON(url) {
-  const res = await fetch(url, { headers: { accept: 'application/json' } });
-  if (!res.ok) throw new Error(`HTTP ${res.status} for ${url}`);
-  return res.json();
+const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
+
+/**
+ * GET + parse JSON with a timeout, retry-with-backoff on transient failures (network, timeout,
+ * 429, 5xx) and a loud, non-retried error when the server answers with a web page instead of
+ * JSON — which is exactly how the Sep-2026 poe2scout move (poe2scout.com/api -> api.poe2scout.com)
+ * broke the pipeline silently for three months.
+ */
+export async function getJSON(url, { timeoutMs = 20000, retries = 2 } = {}) {
+  let lastErr;
+  for (let attempt = 0; attempt <= retries; attempt++) {
+    const ctrl = new AbortController();
+    const timer = setTimeout(() => ctrl.abort(), timeoutMs);
+    let permanent = false;
+    try {
+      const res = await fetch(url, { headers: { accept: 'application/json' }, signal: ctrl.signal });
+      const type = res.headers.get('content-type') || '';
+      if (!res.ok) {
+        const body = await res.text().catch(() => '');
+        permanent = !(res.status === 429 || res.status >= 500);
+        throw new Error(`HTTP ${res.status} for ${url}${body ? ` — ${body.slice(0, 160)}` : ''}`);
+      }
+      if (!type.includes('json')) {
+        permanent = true;
+        throw new Error(
+          `Expected JSON but got "${type || 'unknown'}" from ${url} — has the poe2scout API base ` +
+            'URL moved? Check https://poe2scout.com for the API link and set POE2SCOUT_API.',
+        );
+      }
+      return await res.json();
+    } catch (e) {
+      lastErr = e && e.name === 'AbortError' ? new Error(`Timeout after ${timeoutMs} ms for ${url}`) : e;
+      if (permanent || attempt === retries) break;
+      await sleep(600 * 2 ** attempt + Math.floor(Math.random() * 250));
+    } finally {
+      clearTimeout(timer);
+    }
+  }
+  throw lastErr;
 }
 
-// Within a pair each side carries a `RelativePrice` on the book's own scale; the
-// exchange rate is the ratio: 1 target = (target.RelativePrice / counter.RelativePrice) counter.
+// ---------------------------------------------------------------------------------------------
+// League selection
+// ---------------------------------------------------------------------------------------------
+
+/** Tag a poe2scout league row: hardcore? permanent (Standard / Hardcore)? */
+export function classifyLeague(l) {
+  const name = String((l && l.Value) || '');
+  const short = String((l && l.ShortName) || '');
+  const permanent = /^(standard|hardcore)$/i.test(name.trim());
+  const hc = /^hc\b/i.test(name) || /hardcore/i.test(name) || /hc$/i.test(short);
+  return { name, short, current: !!(l && l.IsCurrent), hc, permanent };
+}
+
+/**
+ * Pick the league to scan from probe results `[{ league, epoch, volume }]`. poe2scout can flag
+ * SEVERAL leagues `IsCurrent` at once (an event or an old league running alongside the new one),
+ * so "first IsCurrent" is not reliable. Rule: among leagues whose market snapshot is fresh
+ * (within 3 h of the newest one), take the one with the most traded volume — the economy people
+ * are actually playing. Falls back to the first probe when nothing has data.
+ */
+export function chooseLeague(probes) {
+  if (!probes.length) return null;
+  const epochs = probes.map((p) => p.epoch).filter((e) => e != null);
+  if (!epochs.length) return probes[0];
+  const newest = Math.max(...epochs);
+  const fresh = probes.filter((p) => p.epoch != null && newest - p.epoch <= 3 * 3600);
+  return fresh.reduce((best, p) => ((p.volume ?? -1) > (best.volume ?? -1) ? p : best), fresh[0]);
+}
+
+async function resolveLeague(base, realm, leagues, { league, hardcore = false, warnings, http }) {
+  if (league) {
+    const want = league.trim().toLowerCase();
+    const hit = leagues.find(
+      (l) => String(l.Value).toLowerCase() === want || String(l.ShortName || '').toLowerCase() === want,
+    );
+    if (hit) return { pick: hit, snap: null };
+    warnings.push(`League "${league}" not found on poe2scout — auto-selected the active league instead.`);
+  }
+  let cands = leagues.filter((l) => {
+    const c = classifyLeague(l);
+    return c.current && !c.permanent && c.hc === !!hardcore;
+  });
+  if (!cands.length) cands = leagues.filter((l) => l.IsCurrent);
+  if (!cands.length) cands = leagues.slice(0, 1);
+  if (cands.length === 1) return { pick: cands[0], snap: null };
+
+  const probes = await Promise.all(
+    cands.map(async (l) => {
+      try {
+        const s = await getJSON(
+          `${base}/${realm}/Leagues/${encodeURIComponent(l.Value)}/ExchangeSnapshot`,
+          { ...http, retries: 0 },
+        );
+        const e = Array.isArray(s) ? s[0] : s;
+        return { league: l, epoch: num(e && e.Epoch), volume: num(e && e.Volume) };
+      } catch {
+        return { league: l, epoch: null, volume: null };
+      }
+    }),
+  );
+  const best = chooseLeague(probes);
+  return { pick: best.league, snap: best.epoch != null ? { Epoch: best.epoch } : null };
+}
+
+// ---------------------------------------------------------------------------------------------
+// Book helpers
+// ---------------------------------------------------------------------------------------------
+
+// Within a pair each side carries a `RelativePrice` (≈ its value in the league's base currency);
+// the exchange rate is the ratio: 1 target = (target.RelativePrice / counter.RelativePrice) counter.
 // Returns the rate (target priced in the counter currency), the target's traded volume, and
 // the COUNTER side's liquidity (`recv`) — the side you'd sell INTO (StockValue + VolumeTraded).
 function pairRate(pair, targetApiId) {
   const oneIsTarget = pair.CurrencyOne.ApiId === targetApiId;
   const tData = oneIsTarget ? pair.CurrencyOneData : pair.CurrencyTwoData;
   const cData = oneIsTarget ? pair.CurrencyTwoData : pair.CurrencyOneData;
+  if (!tData || !cData) return null;
   const t = num(tData.RelativePrice);
   const c = num(cData.RelativePrice);
   if (!t || !c) return null;
@@ -62,120 +172,161 @@ function pairRate(pair, targetApiId) {
   };
 }
 
-// Best-effort: fetch each category's normalized PriceLogs (~7 daily points) and return an
-// apiId -> [price, ...] map (chronological) plus the base-currency ItemIds (needed for the
-// hourly rate history). Used for the free sparklines. Never throws: a failed category is
-// skipped so the snapshot still ships.
-async function fetchSparks(base, realm, leagueName, cats) {
+// Shorten a poecdn icon URL to its path (the UI re-adds the host). Keeps the snapshot lean.
+function iconPath(url) {
+  if (!url || typeof url !== 'string') return undefined;
+  return url.startsWith(ICON_HOST) ? url.slice(ICON_HOST.length) : url;
+}
+
+// Run async `fn` over `list` with at most `limit` in flight (keeps the Worker under its
+// subrequest/concurrency limits and is polite to poe2scout).
+async function mapLimit(list, limit, fn) {
+  const out = new Array(list.length);
+  let i = 0;
+  const workers = Array.from({ length: Math.min(limit, list.length) }, async () => {
+    while (i < list.length) {
+      const idx = i++;
+      out[idx] = await fn(list[idx], idx);
+    }
+  });
+  await Promise.all(workers);
+  return out;
+}
+
+// PriceLogs come newest-first and the newest bucket can be `null` (the hour still in progress):
+// reverse to chronological and keep finite prices only.
+const logSeries = (logs) =>
+  (Array.isArray(logs) ? logs : [])
+    .map((p) => round(num(p && p.Price)))
+    .filter((p) => p != null && p > 0)
+    .reverse();
+
+// Best-effort per-item 7-day sparkline from each category's normalized PriceLogs. Never throws:
+// a failed category is skipped (and noted) so the snapshot still ships.
+async function fetchSparks(base, realm, leagueName, cats, { http, warnings }) {
   const map = new Map();
-  const curIds = {}; // apiId -> ItemId (for divine/exalted/chaos)
-  for (const cat of cats) {
+  await mapLimit(cats, 4, async (cat) => {
     try {
       let page = 1;
       let pages = 1;
       do {
         const url =
           `${base}/${realm}/Leagues/${encodeURIComponent(leagueName)}/Currencies/ByCategory` +
-          `?Category=${encodeURIComponent(cat)}&page=${page}&perPage=200`;
-        const data = await getJSON(url);
+          `?category=${encodeURIComponent(cat)}&page=${page}&perPage=200`;
+        const data = await getJSON(url, http);
         pages = num(data.Pages) ?? 1;
         for (const it of data.Items || []) {
           if (!it || !it.ApiId) continue;
-          if (it.ItemId != null && ['divine', 'exalted', 'chaos'].includes(it.ApiId)) {
-            curIds[it.ApiId] = it.ItemId;
-          }
-          if (!Array.isArray(it.PriceLogs)) continue;
-          // PriceLogs come newest-first; reverse to chronological and keep finite prices.
-          const series = it.PriceLogs.map((p) => round(num(p && p.Price)))
-            .filter((p) => p != null)
-            .reverse();
+          const series = logSeries(it.PriceLogs);
           if (series.length) map.set(it.ApiId, series);
         }
         page += 1;
-      } while (page <= pages);
+      } while (page <= pages && page <= 10);
     } catch {
-      /* skip this category, keep the rest */
+      warnings.push(`Sparklines unavailable for category "${cat}".`);
     }
-  }
-  return { sparks: map, curIds };
+  });
+  return map;
 }
 
-// Best-effort hourly value-in-exalted history for the base currencies (Divine, Chaos), from
-// the per-pair History endpoint (newest-first → reversed to chronological). `hours` points ≈
-// that many hours back. The UI slices this into 7d / 1d / 6h windows. Never throws.
-async function fetchRateHist(base, realm, leagueName, curIds, hours = 168) {
-  const ex = curIds.exalted;
-  if (ex == null) return null;
-  const out = {};
-  for (const [key, apiId] of [['div', 'divine'], ['cha', 'chaos']]) {
-    const id = curIds[apiId];
-    if (id == null) continue;
-    try {
-      const url =
-        `${base}/${realm}/Leagues/${encodeURIComponent(leagueName)}/Currencies/Pairs/` +
-        `${id}/${ex}/History?Limit=${hours}`;
-      const data = await getJSON(url);
-      const series = (data.History || [])
-        .slice()
-        .reverse() // oldest -> newest
-        .map((h) => {
-          const o = num(h?.Data?.CurrencyOneData?.RelativePrice); // the target currency
-          const t = num(h?.Data?.CurrencyTwoData?.RelativePrice); // exalted
-          return o && t ? round(o / t) : null;
-        })
-        .filter((v) => v != null);
-      if (series.length > 1) out[key] = series;
-    } catch {
-      /* skip this currency, keep the rest */
-    }
-  }
+// Base-currency (Divine, Chaos) value-in-exalted history for the 6h / 1d / 7d rate graphs.
+// poe2scout's per-pair History endpoint returns empty arrays since the 2026 API rewrite, but the
+// `currency` category's PriceLogs accept a resolution (frequencyHours) with 7–8 data points, so
+// one call per window gives a clean series. Never throws.
+const RATE_WINDOWS = [
+  ['6h', 1], // 8 hourly points  (newest = hour in progress, usually null)
+  ['1d', 4], // 8 x 4h points    ≈ 24-28 h
+  ['7d', 24], // 8 daily points
+];
+async function fetchRateHist(base, realm, leagueName, { http, warnings }) {
+  const out = { div: {}, cha: {} };
+  await Promise.all(
+    RATE_WINDOWS.map(async ([label, hours]) => {
+      try {
+        const url =
+          `${base}/${realm}/Leagues/${encodeURIComponent(leagueName)}/Currencies/ByCategory` +
+          `?category=currency&perPage=200&dataPoints=8&frequencyHours=${hours}`;
+        const data = await getJSON(url, http);
+        for (const it of data.Items || []) {
+          const key = it.ApiId === 'divine' ? 'div' : it.ApiId === 'chaos' ? 'cha' : null;
+          if (!key) continue;
+          const s = logSeries(it.PriceLogs);
+          if (s.length > 1) out[key][label] = s;
+        }
+      } catch {
+        warnings.push(`Rate history (${label}) unavailable.`);
+      }
+    }),
+  );
+  for (const k of Object.keys(out)) if (!Object.keys(out[k]).length) delete out[k];
   return Object.keys(out).length ? out : null;
 }
+
+// ---------------------------------------------------------------------------------------------
+// Main entry
+// ---------------------------------------------------------------------------------------------
 
 /**
  * Fetch and normalize a market snapshot.
  *
  * @param {object}   [opts]
- * @param {string}   [opts.apiBase]    poe2scout API base, default https://poe2scout.com/api
+ * @param {string}   [opts.apiBase]    poe2scout API base, default https://api.poe2scout.com
  * @param {string}   [opts.realm]      realm id, default "poe2"
- * @param {string}   [opts.league]     league Value or ShortName; default = current (IsCurrent)
+ * @param {string}   [opts.league]     league Value or ShortName; default = the active league
+ * @param {boolean}  [opts.hardcore]   auto-select the hardcore league instead of softcore
  * @param {string[]} [opts.categories] optional CategoryApiId allowlist (lowercase)
  * @param {string}   [opts.source]     stamped onto the result ("github-action" | "worker" | ...)
- * @param {boolean}  [opts.withSpark]  also fetch per-category PriceLogs for the 7-day sparkline
- * @returns {Promise<{league:string,divinePrice:number,chaosPrice:?number,epoch:?number,updated:string,source:string,items:Array}>}
+ * @param {boolean}  [opts.withSpark]  also fetch PriceLogs for sparklines + base-currency rate history
+ * @param {number}   [opts.retries]    retries per request on transient failures (default 2)
+ * @param {number}   [opts.minItems]   throw if fewer tradeable items than this (default 1) so an
+ *                                     empty/half-populated league never overwrites good data
  */
 export async function fetchSnapshot({
   apiBase = DEFAULT_API_BASE,
   realm = DEFAULT_REALM,
   league,
+  hardcore = false,
   categories,
   source = 'unknown',
   withSpark = false,
+  retries = 2,
+  minItems = 1,
 } = {}) {
   const base = apiBase.replace(/\/+$/, '');
+  const http = { retries };
+  const warnings = [];
 
-  // 1. Leagues -> pick the current (or requested) league and its headline rates.
-  const leagues = await getJSON(`${base}/${realm}/Leagues`);
-  const pick =
-    (league && leagues.find((l) => l.Value === league || l.ShortName === league)) ||
-    leagues.find((l) => l.IsCurrent) ||
-    leagues[0];
-  if (!pick) throw new Error('No leagues returned from poe2scout');
+  // 1. Leagues -> pick the requested or the active league and its headline rates.
+  const leagues = await getJSON(`${base}/${realm}/Leagues`, http);
+  if (!Array.isArray(leagues) || !leagues.length) throw new Error('No leagues returned from poe2scout');
+  const { pick, snap: probedSnap } = await resolveLeague(base, realm, leagues, {
+    league,
+    hardcore,
+    warnings,
+    http,
+  });
   const leagueName = pick.Value;
+  const L = encodeURIComponent(leagueName);
   const headlineDivine = num(pick.DivinePrice);
-  const chaosPerDiv = num(pick.ChaosDivinePrice); // chaos per divine (~8.79)
+  const chaosPerDiv = num(pick.ChaosDivinePrice); // chaos per divine
 
-  // 2. Per-pair independent order books (one call, no pagination).
-  const pairs = await getJSON(
-    `${base}/${realm}/Leagues/${encodeURIComponent(leagueName)}/SnapshotPairs`,
-  );
+  // 2. Per-pair independent order books (one call, no pagination) + the snapshot's hour.
+  const [pairs, exSnap] = await Promise.all([
+    getJSON(`${base}/${realm}/Leagues/${L}/SnapshotPairs`, http),
+    probedSnap
+      ? Promise.resolve(probedSnap)
+      : getJSON(`${base}/${realm}/Leagues/${L}/ExchangeSnapshot`, http).catch(() => null),
+  ]);
   if (!Array.isArray(pairs)) throw new Error('SnapshotPairs did not return an array');
+  const exSnapRow = Array.isArray(exSnap) ? exSnap[0] : exSnap;
+  const epoch = num(exSnapRow && exSnapRow.Epoch);
 
   // 3. Cross rates from the direct books = the rate you'd actually transact the final
   //    convert-back leg at. Fall back to the league headline / ChaosDivinePrice.
   let bookDivine = null;
   let bookChaos = null;
   for (const p of pairs) {
+    if (!p || !p.CurrencyOne || !p.CurrencyTwo) continue;
     const ids = [p.CurrencyOne.ApiId, p.CurrencyTwo.ApiId];
     if (bookDivine == null && ids.includes('divine') && ids.includes('exalted')) {
       const r = pairRate(p, 'divine'); // divine priced in exalted
@@ -189,143 +340,113 @@ export async function fetchSnapshot({
   }
   const divinePrice = bookDivine ?? headlineDivine;
   const chaosPrice = bookChaos ?? (divinePrice && chaosPerDiv ? divinePrice / chaosPerDiv : null);
+  if (bookDivine == null) warnings.push('No divine/exalted book this hour — using the league headline Divine price.');
 
   // 4. Walk pairs; collect each item's exalted / divine / chaos book price, its volume, and
   //    each book's RECEIVE-side liquidity (the counter-currency side you sell into).
   const catFilter = categories && categories.length ? new Set(categories) : null;
-  const acc = new Map(); // apiId -> { name, cat, ex, exVol, exRecv, divInDiv, divVol, divRecv, chaInCha, chaVol, chaRecv }
+  const acc = new Map(); // apiId -> accumulator
   const note = (cur) => {
     let e = acc.get(cur.ApiId);
     if (!e) {
       e = {
         name: cur.Text || cur.ApiId,
         cat: (cur.CategoryApiId || '').toLowerCase(),
-        ex: null,
-        exVol: 0,
-        exRecv: null,
-        divInDiv: null,
-        divVol: 0,
-        divRecv: null,
-        chaInCha: null,
-        chaVol: 0,
-        chaRecv: null,
+        icon: iconPath(cur.IconUrl),
+        books: {}, // ex|div|cha -> { price, vol, recv }
       };
       acc.set(cur.ApiId, e);
     }
     return e;
   };
-
+  const KEY = { exalted: 'ex', divine: 'div', chaos: 'cha' };
   for (const p of pairs) {
-    const ids = [p.CurrencyOne.ApiId, p.CurrencyTwo.ApiId];
-    if (ids.includes('exalted')) {
-      const target = p.CurrencyOne.ApiId === 'exalted' ? p.CurrencyTwo : p.CurrencyOne;
-      if (target.ApiId !== 'divine' && target.ApiId !== 'chaos') {
-        const r = pairRate(p, target.ApiId); // item priced in exalted
-        if (r) {
-          const e = note(target);
-          e.ex = r.rate;
-          e.exVol = r.vol;
-          e.exRecv = r.recv;
-        }
-      }
-    }
-    if (ids.includes('divine')) {
-      const target = p.CurrencyOne.ApiId === 'divine' ? p.CurrencyTwo : p.CurrencyOne;
-      if (target.ApiId !== 'exalted' && target.ApiId !== 'chaos') {
-        const r = pairRate(p, target.ApiId); // item priced in divines
-        if (r) {
-          const e = note(target);
-          e.divInDiv = r.rate;
-          e.divVol = r.vol;
-          e.divRecv = r.recv;
-        }
-      }
-    }
-    if (ids.includes('chaos')) {
-      const target = p.CurrencyOne.ApiId === 'chaos' ? p.CurrencyTwo : p.CurrencyOne;
-      if (target.ApiId !== 'exalted' && target.ApiId !== 'divine') {
-        const r = pairRate(p, target.ApiId); // item priced in chaos
-        if (r) {
-          const e = note(target);
-          e.chaInCha = r.rate;
-          e.chaVol = r.vol;
-          e.chaRecv = r.recv;
-        }
-      }
+    if (!p || !p.CurrencyOne || !p.CurrencyTwo) continue;
+    const a = p.CurrencyOne.ApiId;
+    const b = p.CurrencyTwo.ApiId;
+    // Exactly one side must be a base currency and the other a tradeable item.
+    for (const [baseId, target] of [
+      [a, p.CurrencyTwo],
+      [b, p.CurrencyOne],
+    ]) {
+      if (!KEY[baseId] || BASE_IDS.includes(target.ApiId)) continue;
+      const r = pairRate(p, target.ApiId); // item priced in that base currency
+      if (!r) continue;
+      note(target).books[KEY[baseId]] = { price: r.rate, vol: r.vol, recv: r.recv };
     }
   }
 
-  // 5. Optional snapshot timestamp (for volume/h deltas) + per-category sparklines.
-  let epoch = null;
-  try {
-    const ex = await getJSON(
-      `${base}/${realm}/Leagues/${encodeURIComponent(leagueName)}/ExchangeSnapshot`,
-    );
-    const e = Array.isArray(ex) ? ex[0] : ex;
-    epoch = num(e && e.Epoch);
-  } catch {
-    /* epoch is optional; volume/h just stays null this run */
-  }
-
-  // 6. Emit normalized items. `ex` is required (the exalted anchor leg); `div`/`cha` are the
+  // 5. Emit normalized items. `ex` is required (the exalted anchor leg); `div`/`cha` are the
   //    independent divine/chaos quotes when the item has that book, else null. `vol` is the
-  //    thinner book among the books the item actually has.
+  //    thinner book (units / hour) among the books the item actually has.
   const items = [];
-  const emitted = []; // [apiId, item] so we can attach sparks by apiId after the fact
   for (const [apiId, e] of acc) {
-    if (apiId === 'divine' || apiId === 'exalted' || apiId === 'chaos') continue;
-    if (!(e.ex > 0)) continue;
+    const ex = e.books.ex;
+    if (!ex || !(ex.price > 0)) continue;
     if (catFilter && !catFilter.has(e.cat)) continue;
-    const hasDiv = e.divInDiv != null && e.divInDiv > 0;
-    const hasCha = e.chaInCha != null && e.chaInCha > 0;
-
-    const vols = [e.exVol];
-    if (hasDiv) vols.push(e.divVol);
-    if (hasCha) vols.push(e.chaVol);
-
     const liq = {};
-    if (e.exRecv) liq.ex = { s: round(e.exRecv.stock), v: Math.round(e.exRecv.vol) };
-    if (hasDiv && e.divRecv) liq.div = { s: round(e.divRecv.stock), v: Math.round(e.divRecv.vol) };
-    if (hasCha && e.chaRecv) liq.cha = { s: round(e.chaRecv.stock), v: Math.round(e.chaRecv.vol) };
-
+    const vols = [];
+    const price = { ex: null, div: null, cha: null };
+    for (const k of ['ex', 'div', 'cha']) {
+      const bk = e.books[k];
+      if (!bk || !(bk.price > 0)) continue;
+      price[k] = round(bk.price);
+      vols.push(bk.vol);
+      liq[k] = { s: round(bk.recv.stock), v: Math.round(bk.recv.vol) };
+    }
     const item = {
+      id: apiId,
       name: e.name,
       cat: e.cat || 'currency',
-      ex: round(e.ex),
-      div: hasDiv ? round(e.divInDiv) : null,
-      cha: hasCha ? round(e.chaInCha) : null,
+      ex: price.ex,
+      div: price.div,
+      cha: price.cha,
       vol: Math.round(Math.min(...vols)),
       liq,
     };
+    if (e.icon) item.icon = e.icon;
     items.push(item);
-    emitted.push([apiId, item]);
+  }
+  if (items.length < minItems) {
+    throw new Error(
+      `Only ${items.length} tradeable items for league "${leagueName}" (need >= ${minItems}) — ` +
+        'poe2scout may not have collected data for it yet. Keeping the previous snapshot.',
+    );
   }
 
-  // 7. Free per-item 7-day sparkline from PriceLogs (best-effort), attached by apiId. The same
-  //    fetch yields the base-currency ItemIds, used to pull each currency's HOURLY value-in-ex
-  //    history (rateHist) for the per-currency multi-timeframe (7d / 1d / 6h) graphs.
+  // 6. Sparklines + base-currency rate history (best-effort, in parallel).
   let rateHist = null;
   if (withSpark) {
-    const cats = [...new Set(emitted.map(([, it]) => it.cat).filter(Boolean))];
-    const { sparks, curIds } = await fetchSparks(base, realm, leagueName, cats);
-    for (const [apiId, item] of emitted) {
-      const s = sparks.get(apiId);
-      if (s && s.length) item.spark = s;
+    const cats = [...new Set(items.map((it) => it.cat).filter(Boolean))];
+    const [sparks, rh] = await Promise.all([
+      fetchSparks(base, realm, leagueName, cats, { http, warnings }),
+      fetchRateHist(base, realm, leagueName, { http, warnings }),
+    ]);
+    for (const item of items) {
+      const s = sparks.get(item.id);
+      if (s && s.length > 1) item.spark = s;
     }
-    rateHist = await fetchRateHist(base, realm, leagueName, curIds);
+    rateHist = rh;
   }
 
-  // Order by liquidity (hunt = vol * ex) so the file is sensibly sorted; the UI re-ranks.
+  // Order by liquidity (vol * ex) so the file is sensibly sorted; the UI re-ranks.
   items.sort((a, b) => b.vol * b.ex - a.vol * a.ex);
 
   return {
+    schema: SCHEMA_VERSION,
+    realm,
     league: leagueName,
+    leagues: leagues
+      .map(classifyLeague)
+      .filter((c) => c.current || c.permanent)
+      .map(({ name, short, current, hc }) => ({ name, short, current, hc })),
     divinePrice: round(divinePrice),
     chaosPrice: round(chaosPrice),
     epoch,
-    rateHist, // { div:[...hourly ex values, oldest->newest], cha:[...] } | null — per-currency history
+    rateHist,
     updated: new Date().toISOString(),
     source,
+    warnings,
     items,
   };
 }

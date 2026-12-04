@@ -18,6 +18,12 @@ poe2scout's `SnapshotPairs` endpoint exposes those independent per-pair rates, s
 **real** edges (not just normalized ~0% implied gaps). See [API_NOTES.md](API_NOTES.md) for the full,
 verified data mapping. Rows without a real cross-market edge are labelled **`implied`**.
 
+**Edge persistence (kills averaging noise).** poe2scout publishes one *hourly average* per book, so a
+gap seen once is often just timing noise. The pipeline keeps a rolling history of edges and badges
+each flip with how often the same-direction gap recurred (e.g. **5/6** = in 5 of the last 6 hourly
+readings). Top Flips hide edges seen in fewer than half of the recent readings, and the smart score
+favours persistent ones.
+
 **Two-way liquidity (kills false positives).** A fat price gap is worthless if the market you'd sell
 *into* has no stock — you could buy but never sell back. Each book also carries its **receive-side**
 liquidity, so every flip is flagged **two-way ✓ / one-way ✗**, and the headline **Top Flips** only
@@ -26,49 +32,64 @@ live in-game rate (in the calculator) is always the final source of truth.
 
 ## How the data gets to the browser (CORS is the whole problem)
 
-`poe2scout.com` sends **no `Access-Control-Allow-Origin`** header, so a browser can't call it directly.
-Two paths both produce the *same* normalized JSON, so the app is source-agnostic:
+The poe2scout API lives at **`https://api.poe2scout.com`** (it moved from `poe2scout.com/api` in
+Sep 2026 — see [API_NOTES.md](API_NOTES.md)). One scan fans out to ~25 requests and a 1.3 MB pairs
+payload, so we normalize it **once** server-side instead of in every visitor's browser. Two paths
+produce the *same* normalized JSON, so the app is source-agnostic:
 
-1. **Baseline snapshot (default, free, no CORS):** a GitHub Action runs `scripts/fetch-data.mjs`
-   every 30 min and commits `public/data/snapshot.json`. The page loads it **same-origin**.
+1. **Baseline snapshot (default, free):** the **Update snapshot** Action runs `scripts/fetch-data.mjs`
+   twice an hour, commits `public/data/snapshot.json` + `data/edge-history.json`, and **redeploys
+   Pages** when the data changed (bot pushes can't trigger the normal deploy, so it calls
+   `deploy.yml` itself). The page loads the snapshot **same-origin**. If a fetch fails, the Action
+   opens a **"Data pipeline is failing"** issue (one email) and closes it on recovery.
 2. **"Live now" (on-demand):** a Cloudflare Worker (`worker/`) fetches poe2scout server-side and
-   returns the same JSON with `Access-Control-Allow-Origin: *`. Configure via `VITE_LIVE_URL`
-   (or the field in Settings). Unset → the button is disabled with a tooltip.
+   returns the same JSON with `Access-Control-Allow-Origin: *`, edge-cached for 5 min. Configure via
+   `VITE_LIVE_URL` (or the field in Settings). Unset → the button is disabled with a tooltip.
 
 `shared/poe2scout.mjs` holds the one normalization function imported by **both** the Node script and
 the Worker, so the logic never diverges.
 
-### Normalized JSON the UI consumes
+### Normalized JSON the UI consumes (schema v3)
 
 ```jsonc
-{ "league": "Runes of Aldur", "divinePrice": 200.4, "chaosPrice": 21.96,
-  "epoch": 1781791200, "updated": "2026-06-18T12:00:00Z",
-  "source": "github-action | worker | sample",
+{ "schema": 3, "realm": "poe2", "league": "Forbidden Rites",
+  "leagues": [{ "name": "Forbidden Rites", "short": "forbiddenrites", "current": true, "hc": false }],
+  "divinePrice": 463.7, "chaosPrice": 30.98,
+  "epoch": 1796382000,                          // the poe2scout HOUR this reading describes
+  "updated": "2026-12-04T13:05:00Z", "source": "github-action | worker | sample",
+  "warnings": [],                               // non-fatal problems, shown in the banner
+  "rateHist": { "div": { "6h": [..], "1d": [..], "7d": [..] }, "cha": { .. } },  // value in ex
   "items": [ {
-    "name": "Omen of Light", "cat": "ritual",
+    "id": "omen-of-light", "name": "Omen of Light", "cat": "ritual",
+    "icon": "/gen/image/…/Omen.png",            // poecdn path (host re-added by the UI)
     "ex": 1183.6, "div": 6.92, "cha": 58.16,   // item price in EX / DIV / CHA (div/cha null if no book)
-    "vol": 1993,                                // min VolumeTraded across the books the item has
-    "vph": 540,                                 // trades/hour (snapshot deltas; committed pipeline only)
+    "vol": 1993,                                // units traded in the last HOUR on the thinnest book
     "liq": { "ex": { "s": 182589, "v": 2489057 },   // per-book RECEIVE-side liquidity (sell-into side)
-             "div": { "s": 9974430, "v": 87890 },   //   s = StockValue, v = VolumeTraded
+             "div": { "s": 9974430, "v": 87890 },   //   s = StockValue, v = VolumeTraded (per hour)
              "cha": { "s": 737690, "v": 117875 } },
-    "spark": [840, 737, 858, 1175, 1473, 1409, 1337]  // ~7-day daily EX price (PriceLogs), chronological
+    "spark": [840, 737, 858, 1175, 1473, 1409, 1337], // ~7-day daily EX price, chronological
+    "seen": [5, 6, "ex>div"]                    // persistence (committed pipeline only)
   } ] }
 ```
 `div`/`cha` = the item's independent Divine/Chaos-market price, or `null` → no book on that market.
 `chaosPrice` = ex per chaos (from the direct `chaos/exalted` book). `liq[cur]` is the counter-currency
 ("receive") side of each book, used for the two-way-liquidity guard. The schema is an additive superset —
-older consumers that only read `ex`/`div`/`vol` keep working.
+older consumers that only read `ex`/`div`/`vol` keep working. (v2's `vph` was removed: poe2scout's
+`VolumeTraded` is already per hour, so the delta it was derived from was meaningless.)
 
 ## Develop
 
 ```bash
 npm install
 npm run dev            # http://localhost:5173
-npm test               # vitest: Omen example = 3.30%, forward = true
+npm test               # vitest: arbitrage math + the poe2scout client against a mocked API
 npm run build          # -> dist/  (base './' so it works on a Pages subpath)
-npm run fetch-data     # regenerate public/data/snapshot.json from the live API
+npm run fetch-data     # regenerate public/data/snapshot.json (+ edge history) from the live API
 ```
+
+`fetch-data` env overrides: `LEAGUE="Conquerors of Wraeclast"` (pin a league; default = auto-detect
+the active one), `HARDCORE=1`, `POE2SCOUT_API=https://…` (if poe2scout moves again),
+`POE2SCOUT_REALM=poe2`.
 
 `public/data/snapshot.json` ships as live data refreshed by `npm run fetch-data` / the Action.
 `public/data/snapshot.sample.json` is a tiny deterministic seed (the Omen example); copy it over
@@ -87,8 +108,14 @@ GGG never published the formula (it scales with units traded and item rarity). I
 2. **Settings → Pages → Build and deployment → Source: GitHub Actions.**
 3. Push to `main` (or run the **Deploy to GitHub Pages** workflow). App goes live at
    `https://<user>.github.io/<repo>/`.
-4. The **Update snapshot** workflow runs every 30 min (and on demand) committing fresh data.
-   Scheduled runs on public repos can be delayed a few minutes.
+4. The **Update snapshot** workflow runs at :07 and :37 (and on demand, optionally with a league),
+   commits fresh data and redeploys Pages. Scheduled runs on public repos can be delayed, sometimes
+   by hours under load — the "Live now" Worker covers freshness.
+5. ⚠ GitHub **disables scheduled workflows after 60 days without repository activity**. If the
+   Actions tab shows *Update snapshot* as disabled, click **Enable workflow**. (Healthy data commits
+   count as activity; a long outage doesn't.)
+6. Optional repo **Variables**: `LEAGUE` (pin a league), `POE2SCOUT_API` (API base override),
+   `VITE_LIVE_URL` (Worker URL baked into the build).
 
 ### 2. Cloudflare Worker (the "Live now" button — optional)
 ```bash
@@ -103,19 +130,36 @@ Then make the app use it, either:
   (Settings → Secrets and variables → Actions → **Variables**) and redeploy. For local dev, copy
   `.env.example` to `.env` and set `VITE_LIVE_URL`.
 
+The Worker reads `POE2SCOUT_API` / `POE2SCOUT_REALM` from `wrangler.toml` `[vars]` (or the dashboard),
+accepts `?league=<name|short>` and `?hc=1`, and edge-caches each response for 5 minutes. **Redeploy it
+whenever `shared/poe2scout.mjs` changes** — it bundles a copy at deploy time.
+
+## League-launch runbook (e.g. PoE2 1.0 — *Conquerors of Wraeclast*, 2026-12-11)
+
+1. Nothing to change in code: the pipeline and Worker auto-pick the busiest *current* softcore league,
+   so they switch as soon as poe2scout lists the new league and it out-trades the old one.
+2. Until poe2scout has data for the new league, fetches for it fail on purpose (fewer than 10 items) and
+   the last good snapshot stays up. To force the switch early: run **Update snapshot** manually with
+   the league name, or set the `LEAGUE` repo variable (remove it later so auto-detect resumes).
+3. Persistence restarts with each league (needs ≥ 2 hourly readings, ≥ 3 to filter Top Flips).
+4. Early-league economies move fast: expect big, short-lived edges. Trust persistent ones and always
+   confirm rates in-game.
+
 ## Project layout
 
 ```
 index.html                     Vite entry (mounts src/main.jsx)
 src/main.jsx  src/App.jsx       React app (ticker, hero ranking, calculator, settings, diagnostics)
 src/styles.css                 dark theme (ported from the prototype)
-src/lib/arb.js  arb.test.js    core arbitrage math + vitest tests
-shared/poe2scout.mjs           normalization — shared by the Node script AND the Worker
-scripts/fetch-data.mjs         Node fetch -> public/data/snapshot.json
-worker/worker.js  wrangler.toml Cloudflare "Live now" proxy
-public/data/snapshot.json      committed live snapshot (auto-refreshed)
+src/lib/arb.js  arb.test.js    core arbitrage math (+ edge persistence) + vitest tests
+shared/poe2scout.mjs           API client + normalization — shared by the Node script AND the Worker
+shared/poe2scout.test.mjs      client tests against a mocked poe2scout
+scripts/fetch-data.mjs         Node fetch -> public/data/snapshot.json + data/edge-history.json
+worker/worker.js  wrangler.toml Cloudflare "Live now" proxy (edge-cached)
+public/data/snapshot.json      committed live snapshot (auto-refreshed, deployed)
+data/edge-history.json         rolling hourly edge history for persistence (committed, not deployed)
 public/data/snapshot.sample.json  deterministic seed (Omen example)
-.github/workflows/             update-data.yml (cron) + deploy.yml (Pages)
+.github/workflows/             update-data.yml (cron + alert issue + redeploy) + deploy.yml (Pages)
 prototype.html                 the original single-file prototype (kept for reference)
 ```
 

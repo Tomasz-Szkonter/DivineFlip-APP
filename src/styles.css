@@ -119,6 +119,18 @@ tbody tr:hover td { background: rgba(129,140,248,.06); }
 .twoway, .oneway { font-size: 11px; font-weight: 800; margin-left: 6px; }
 .twoway { color: var(--profit); } .oneway { color: var(--loss); }
 .vph { color: var(--faint); font-size: 11px; }
+/* item icon (poecdn) */
+.icon { width: 22px; height: 22px; object-fit: contain; vertical-align: middle; margin-right: 7px; flex: none; }
+.flipcard .icon { width: 26px; height: 26px; }
+/* edge persistence: same-direction edge in n of the last readings */
+.seen { display: inline-block; font-size: 10px; font-weight: 700; border-radius: 5px; padding: 1px 6px; margin-left: 6px;
+  font-family: var(--mono); border: 1px solid var(--border); color: var(--faint); }
+.seen.hi { color: var(--profit); border-color: rgba(52,211,153,.35); background: rgba(52,211,153,.07); }
+.seen.mid { color: var(--exalted); border-color: rgba(251,191,36,.3); }
+.seen.lo { color: var(--loss); border-color: rgba(251,113,133,.3); }
+/* data age in the ticker */
+.age-stale { color: var(--loss); }
+.age-old { color: var(--exalted); }
 .pill { display: inline-block; font-size: 10px; border-radius: 5px; padding: 1px 6px; border: 1px solid var(--border); color: var(--faint); margin-left: 6px; }
 .empty { padding: 38px 16px; text-align: center; color: var(--muted); font-size: 13.5px; line-height: 1.7; }
 .bar { height: 5px; border-radius: 3px; background: var(--surface3); overflow: hidden; min-width: 54px; }

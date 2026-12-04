@@ -146,9 +146,67 @@ export function lotSize(buyNative, sellNative, { maxLot = 50, tol = 0.01 } = {})
  * buried by a mega-volume item while thin books are still demoted.
  * NOTE: log10(1 + vol) only spans ~1.7 (vol 50) to ~5.0 (vol ~90k), so the
  * volume penalty is gentle — treat the weighting as tunable.
+ *
+ * `persist` (0..1, optional) is the share of recent hourly readings that showed the same edge.
+ * poe2scout prices are HOURLY AVERAGES per book, so a one-hour gap is often timing noise; an edge
+ * that keeps reappearing is structural. When known, it scales the score by 0.4..1.0.
  */
-export function scoreOf(marginPct, vol) {
-  return marginPct * Math.log10(1 + (vol || 0));
+export function scoreOf(marginPct, vol, persist = null) {
+  const base = marginPct * Math.log10(1 + (vol || 0));
+  return persist == null ? base : base * (0.4 + 0.6 * persist);
+}
+
+/** Direction key of a loop, e.g. "ex>div". */
+export const dirKey = (o) => `${o.buyCur}>${o.sellCur}`;
+
+/**
+ * Compact record of one hourly reading's real edges, for the rolling persistence history:
+ * `{ [itemId]: ["ex>div", marginPct] }` — only genuine, two-way, positive edges are kept.
+ */
+export function edgeRecord(opps) {
+  const rec = {};
+  for (const o of opps) {
+    if (!o.hasEdge || !o.twoWay || !(o.marginPct > 0)) continue;
+    rec[o.id || o.name] = [dirKey(o), Math.round(o.marginPct * 10) / 10];
+  }
+  return rec;
+}
+
+/**
+ * Append a reading to the rolling edge history (pure). Same epoch => replaces the last reading
+ * (the cron runs more often than poe2scout's hourly snapshot); league change => starts over.
+ * Keeps at most `maxEntries` readings, none older than `maxAgeH` hours before the newest.
+ *
+ * @param {{league?:string, entries?:Array<{epoch:number, e:object}>}|null} hist
+ * @param {{league:string, epoch:number, e:object}} reading
+ */
+export function pushEdgeHistory(hist, reading, { maxEntries = 12, maxAgeH = 24 } = {}) {
+  const sameLeague = hist && hist.league === reading.league && Array.isArray(hist.entries);
+  let entries = sameLeague ? hist.entries.filter((x) => x && x.epoch != null) : [];
+  if (reading.epoch == null) return { league: reading.league, entries };
+  entries = entries.filter((x) => x.epoch < reading.epoch);
+  entries.push({ epoch: reading.epoch, e: reading.e || {} });
+  const cutoff = reading.epoch - maxAgeH * 3600;
+  entries = entries.filter((x) => x.epoch >= cutoff).slice(-maxEntries);
+  return { league: reading.league, entries };
+}
+
+/**
+ * How persistent is an edge? Counts the readings (current included) in which `id` showed an edge
+ * in the SAME direction. Returns `{ n, of, avg }` (avg = mean margin over the hits).
+ */
+export function persistenceOf(entries, id, dir) {
+  let n = 0;
+  let sum = 0;
+  for (const x of entries || []) {
+    const hit = x.e && x.e[id];
+    if (hit && hit[0] === dir) {
+      n += 1;
+      sum += hit[1];
+    }
+  }
+  const of = (entries || []).length;
+  return { n, of, avg: n ? sum / n : 0 };
 }
 
 /**
@@ -194,18 +252,29 @@ export function buildOpportunities(
       const buyValEx = loop ? loop.buyValEx : r.ex;
       const sellValEx = loop ? loop.sellValEx : r.ex;
 
+      // `vol` = units traded in the last HOUR on the thinner book (poe2scout readings are hourly
+      // digests, not cumulative counters).
       const vol = r.vol || 0;
       const unitPrice = buyValEx > 0 ? buyValEx : r.ex;
-      // Loops you can fund, then capped by book depth — you can't flip more units than the
-      // thinner book actually holds (kills the "67k loops on a 57-unit book" fantasy). When
-      // volume is unknown (0) fall back to the affordable count.
+      // Loops you can fund, then capped by the hourly flow — you can't flip more units in an
+      // hour than the thinner book trades in an hour (kills the "67k loops on a 57-unit book"
+      // fantasy). When volume is unknown (0) fall back to the affordable count.
       const affordable = unitPrice > 0 ? Math.floor(capInEx / unitPrice) : 0;
       const units = vol > 0 ? Math.min(affordable, vol) : affordable;
+      // Persistence (pipeline-computed): seen = [hits, readings, "buy>sell"]. Only trusted when it
+      // describes the SAME direction this loop runs now (a carried-forward value may be stale).
+      const seenOk =
+        !!loop &&
+        Array.isArray(r.seen) &&
+        r.seen[1] >= 2 &&
+        (r.seen[2] == null || r.seen[2] === `${loop.buyCur}>${loop.sellCur}`);
+      const persist = seenOk ? r.seen[0] / r.seen[1] : null;
       return {
+        id: r.id || r.name,
         name: r.name,
         cat: r.cat,
+        icon: r.icon || null,
         vol,
-        vph: r.vph != null ? r.vph : null,
         spark: r.spark || null,
         ex: r.ex,
         div: pItemDiv,
@@ -232,8 +301,12 @@ export function buildOpportunities(
         // item with a chaos book but no divine book still counts as a real edge.
         hasEdge: !!loop,
         hunt: vol * r.ex,
-        // Smart score (margin x liquidity) and a volume-capped "realistic" total.
-        score: scoreOf(marginPct, vol),
+        persist,
+        seenN: seenOk ? r.seen[0] : null,
+        seenOf: seenOk ? r.seen[1] : null,
+        // Smart score (margin x liquidity x persistence) and the hourly-flow profit ceiling
+        // (= perUnit x units traded per hour; you'll only ever capture a share of it).
+        score: scoreOf(marginPct, vol, persist),
         realisticTotal: perUnit * vol,
       };
     })
@@ -282,8 +355,13 @@ export function rankOpportunities(
  * 300–2000% "edges" you can't actually capture. The full table still shows everything, badged.
  *   - minRecvVol  receive-side VolumeTraded floor for the headline (default 500)
  *   - maxMargin   realistic margin ceiling; above this it's almost always stale/illiquid (default 80%)
+ *   - minPersist  once >= 3 hourly readings exist, the edge must have shown up (same direction) in
+ *                 at least this share of them — one-hour blips are usually averaging noise (0.5)
  */
-export function topFlips(opps, { minVol = 50, n = 5, maxMargin = 80, minRecvVol = 500 } = {}) {
+export function topFlips(
+  opps,
+  { minVol = 50, n = 5, maxMargin = 80, minRecvVol = 500, minPersist = 0.5 } = {},
+) {
   const pool = opps.filter(
     (o) =>
       o.hasEdge &&
@@ -291,7 +369,8 @@ export function topFlips(opps, { minVol = 50, n = 5, maxMargin = 80, minRecvVol 
       o.recvVol >= minRecvVol &&
       o.vol >= minVol &&
       o.marginPct > 0 &&
-      o.marginPct <= maxMargin,
+      o.marginPct <= maxMargin &&
+      !(o.seenOf >= 3 && o.persist < minPersist),
   );
   return rankOpportunities(pool, 'score', { limit: n });
 }

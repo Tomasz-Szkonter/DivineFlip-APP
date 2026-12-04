@@ -8,6 +8,9 @@ import {
   scoreOf,
   topFlips,
   lotSize,
+  edgeRecord,
+  pushEdgeHistory,
+  persistenceOf,
 } from './arb.js';
 
 // A two-way-liquid book on every market, so liquidity never gates these fixtures unless we
@@ -291,5 +294,71 @@ describe('units cap — never flip more than the book holds', () => {
     const item = { name: 'X', cat: 'c', ex: 100, div: null, cha: 6, vol: 1000, liq };
     const opps = buildOpportunities([item], 200, { minVol: 0, chaosPrice: 20, capInEx: 1000 });
     expect(opps[0].units).toBe(10);
+  });
+});
+
+describe('edge persistence — hourly-average noise filter', () => {
+  const LIQ2 = { ex: { s: 1e6, v: 1e6 }, div: { s: 1e6, v: 1e6 } };
+  // d = 200: ex 1000, div 5.5 (-> 1100 ex) => buy EX, sell DIV, +10%
+  const edgeItem = { id: 'omen', name: 'Omen', cat: 'ritual', ex: 1000, div: 5.5, cha: null, vol: 1000, liq: LIQ2 };
+
+  it('scoreOf scales by 0.4..1.0 with persistence and is unchanged without it', () => {
+    expect(scoreOf(10, 99)).toBeCloseTo(20, 6);
+    expect(scoreOf(10, 99, 1)).toBeCloseTo(20, 6);
+    expect(scoreOf(10, 99, 0)).toBeCloseTo(8, 6);
+    expect(scoreOf(10, 99, 0.5)).toBeCloseTo(14, 6);
+  });
+
+  it('edgeRecord keeps only real, two-way, positive edges keyed by id', () => {
+    const oneWay = { ...edgeItem, id: 'oneway', liq: { ex: LIQ2.ex, div: { s: 0, v: 0 } } };
+    const implied = { id: 'impl', name: 'Implied', cat: 'c', ex: 200, div: null, cha: null, vol: 50, liq: LIQ2 };
+    const rec = edgeRecord(buildOpportunities([edgeItem, oneWay, implied], 200));
+    expect(Object.keys(rec)).toEqual(['omen']);
+    expect(rec.omen).toEqual(['ex>div', 10]);
+  });
+
+  it('pushEdgeHistory replaces a repeated epoch, resets on league change and trims the window', () => {
+    let h = pushEdgeHistory(null, { league: 'A', epoch: 3600, e: { x: ['ex>div', 1] } });
+    h = pushEdgeHistory(h, { league: 'A', epoch: 3600, e: { x: ['ex>div', 2] } }); // same hour
+    expect(h.entries).toHaveLength(1);
+    expect(h.entries[0].e.x[1]).toBe(2);
+    for (let i = 2; i <= 20; i++) h = pushEdgeHistory(h, { league: 'A', epoch: i * 3600, e: {} });
+    expect(h.entries).toHaveLength(12); // maxEntries
+    expect(h.entries[11].epoch).toBe(20 * 3600);
+    const sparse = pushEdgeHistory(h, { league: 'A', epoch: 60 * 3600, e: {} }); // >24h gap
+    expect(sparse.entries).toHaveLength(1);
+    const other = pushEdgeHistory(h, { league: 'B', epoch: 21 * 3600, e: {} });
+    expect(other.league).toBe('B');
+    expect(other.entries).toHaveLength(1);
+  });
+
+  it('persistenceOf counts only same-direction hits', () => {
+    const entries = [
+      { epoch: 1, e: { x: ['ex>div', 4] } },
+      { epoch: 2, e: { x: ['div>ex', 3] } },
+      { epoch: 3, e: {} },
+      { epoch: 4, e: { x: ['ex>div', 6] } },
+    ];
+    expect(persistenceOf(entries, 'x', 'ex>div')).toEqual({ n: 2, of: 4, avg: 5 });
+    expect(persistenceOf(entries, 'missing', 'ex>div')).toEqual({ n: 0, of: 4, avg: 0 });
+  });
+
+  it('buildOpportunities trusts `seen` only for the loop direction it describes', () => {
+    const same = buildOpportunities([{ ...edgeItem, seen: [3, 4, 'ex>div'] }], 200)[0];
+    expect(same.persist).toBeCloseTo(0.75, 6);
+    expect(same.seenN).toBe(3);
+    expect(same.score).toBeCloseTo(scoreOf(same.marginPct, same.vol, 0.75), 6);
+    const flipped = buildOpportunities([{ ...edgeItem, seen: [3, 4, 'div>ex'] }], 200)[0];
+    expect(flipped.persist).toBe(null);
+    expect(flipped.seenOf).toBe(null);
+  });
+
+  it('topFlips drops blips once there is enough history, but not at league start', () => {
+    const blip = buildOpportunities([{ ...edgeItem, seen: [1, 6, 'ex>div'] }], 200);
+    expect(topFlips(blip, { minVol: 0 })).toHaveLength(0);
+    const steady = buildOpportunities([{ ...edgeItem, seen: [5, 6, 'ex>div'] }], 200);
+    expect(topFlips(steady, { minVol: 0 })).toHaveLength(1);
+    const young = buildOpportunities([{ ...edgeItem, seen: [1, 2, 'ex>div'] }], 200); // < 3 readings
+    expect(topFlips(young, { minVol: 0 })).toHaveLength(1);
   });
 });
