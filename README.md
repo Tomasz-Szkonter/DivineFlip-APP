@@ -31,6 +31,14 @@ highest price on the buy book, sell at its lowest on the sell book. Positive on 
 = **robust** (the gap held for every trade that hour); the table shows it under the margin and
 **Robust only** filters for it.
 
+**Top Flips = robust flips with real money behind them.** The headline only shows two-way flips that
+held all hour, aren't proven one-offs (persistence) and moved at least **1 Divine of value per hour
+through both books** of the loop (adjustable in Scan settings; set in Divine so it scales with the
+economy — Exalted prices collapse at a league start). They're ranked by worst-case margin × value
+traded × persistence, and the big number on each card is the worst case. Without GGG ranges (e.g.
+Live data newer than the last pipeline run) it falls back to the older average-price rules
+(receive volume ≥ 500/h, margin ≤ 80 %) and says so.
+
 **Two-way liquidity (kills false positives).** A fat price gap is worthless if the market you'd sell
 *into* has no stock — you could buy but never sell back. Each book also carries its **receive-side**
 liquidity, so every flip is flagged **two-way ✓ / one-way ✗**, and the headline **Top Flips** only

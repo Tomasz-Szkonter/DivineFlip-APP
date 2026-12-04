@@ -13,6 +13,7 @@ import {
   persistenceOf,
   worstCase,
   ROBUST_MIN_UNITS,
+  robustFlips,
 } from './arb.js';
 
 // A two-way-liquid book on every market, so liquidity never gates these fixtures unless we
@@ -399,5 +400,33 @@ describe('worst case — GGG hourly price range', () => {
     const [o] = buildOpportunities([{ ...base, band: { ex: [95, 104, 40], div: [0.28, 0.31, 20] } }], 400);
     expect(o).toMatchObject({ buyCur: 'ex', sellCur: 'div', robust: true, buyBand: [95, 104, 40], sellBand: [0.28, 0.31, 20] });
     expect(o.worstPct).toBeGreaterThan(0);
+  });
+});
+
+describe('robust top flips — GGG worst case as the headline', () => {
+  // d = 400 ex. ex book 100 ex, div book 0.3 div (= 120 ex): +20 % average.
+  const mk = (name, band, extra = {}) => ({ name, cat: 'x', ex: 100, div: 0.3, cha: null, vol: 50, liq: LIQ, band, ...extra });
+  const held = { ex: [95, 104, 40], div: [0.28, 0.31, 20] }; // worst +7.7 %
+  const overlap = { ex: [60, 140, 40], div: [0.2, 0.4, 20] };
+
+  it('measures the value moving through the thinner book of the loop', () => {
+    const [o] = buildOpportunities([mk('A', held)], 400);
+    expect(o.flowEx).toBeCloseTo(Math.min(40 * 100, 20 * 120), 10); // 2400 ex/h, the div book
+    expect(o.robustScore).toBeGreaterThan(0);
+  });
+
+  it('keeps only edges that held all hour with enough value traded', () => {
+    const opps = buildOpportunities([mk('held', held), mk('overlap', overlap), mk('no range', undefined)], 400);
+    expect(robustFlips(opps).map((o) => o.name)).toEqual(['held']);
+    expect(robustFlips(opps, { minFlowEx: 2401 })).toEqual([]); // 2400 ex/h is not enough
+  });
+
+  it('drops proven one-offs and ranks by worst case, not the average', () => {
+    const opps = buildOpportunities([
+      mk('steady', held, { seen: [3, 4, 'ex>div'] }),
+      mk('blip', held, { seen: [1, 4, 'ex>div'] }), // seen in 1 of 4 readings
+      mk('wide avg, thin worst', { ex: [50, 110, 40], div: [0.28, 0.5, 20] }, { div: 0.45 }), // avg +80 %, worst +1.8 %
+    ], 400);
+    expect(robustFlips(opps).map((o) => o.name)).toEqual(['steady', 'wide avg, thin worst']);
   });
 });

@@ -298,6 +298,11 @@ export function buildOpportunities(
         (r.seen[2] == null || r.seen[2] === `${loop.buyCur}>${loop.sellCur}`);
       const persist = seenOk ? r.seen[0] / r.seen[1] : null;
       const wc = worstCase(r, loop, { divinePrice: d || 0, chaosPrice });
+      // GGG per-book ranges of THIS loop, and the value (ex) that moved through the thinner of its
+      // two books this hour (units on that book × its average price). null without GGG ranges.
+      const buyBand = loop && r.band ? r.band[loop.buyCur] || null : null;
+      const sellBand = loop && r.band ? r.band[loop.sellCur] || null : null;
+      const flowEx = buyBand && sellBand ? Math.min(buyBand[2] * loop.buyValEx, sellBand[2] * loop.sellValEx) : null;
       return {
         id: r.id || r.name,
         name: r.name,
@@ -337,8 +342,11 @@ export function buildOpportunities(
         // the two books' ranges in their own currency for the detail view.
         worstPct: wc.worstPct,
         robust: wc.robust,
-        buyBand: loop && r.band ? r.band[loop.buyCur] || null : null,
-        sellBand: loop && r.band ? r.band[loop.sellCur] || null : null,
+        buyBand,
+        sellBand,
+        flowEx,
+        // Headline ranking for robust edges: the smart score on the WORST-case margin and value flow.
+        robustScore: wc.robust ? scoreOf(wc.worstPct, flowEx, persist) : 0,
         // Smart score (margin x liquidity x persistence) and the hourly-flow profit ceiling
         // (= perUnit x units traded per hour; you'll only ever capture a share of it).
         score: scoreOf(marginPct, vol, persist),
@@ -383,7 +391,33 @@ export function rankOpportunities(
 }
 
 /**
- * The headline "TOP FLIPS": real, two-way-liquid edges, ranked by smart score. The headline
+ * The headline "TOP FLIPS" when GGG's hourly price ranges are available (the default since
+ * 2026-12-04). Instead of capping the AVERAGE margin (thin books fake 300–30,000 % averages), it
+ * requires the edge to have held for every trade of the hour:
+ *   - robust      worst case (buy at the hour's highest, sell at its lowest) > 0 on >= 5 units/book
+ *   - minFlowEx   value moving through the THINNER of the loop's two books per hour, in ex — pass
+ *                 N × divinePrice so the bar scales with the economy (league starts are cheap)
+ *   - minPersist  as in topFlips: once >= 3 hourly readings exist, seen in >= this share of them
+ * Ranked by robustScore = worst-case margin × log(value flow) × persistence.
+ */
+export function robustFlips(opps, { minFlowEx = 0, n = 5, minPersist = 0.5 } = {}) {
+  return opps
+    .filter(
+      (o) =>
+        o.hasEdge &&
+        o.twoWay &&
+        o.robust === true &&
+        o.flowEx != null &&
+        o.flowEx >= minFlowEx &&
+        !(o.seenOf >= 3 && o.persist < minPersist),
+    )
+    .sort((a, b) => b.robustScore - a.robustScore)
+    .slice(0, n);
+}
+
+/**
+ * Fallback headline when there are NO GGG price ranges (e.g. Live data newer than the last
+ * pipeline run): real, two-way-liquid edges, ranked by smart score. The headline
  * bar is deliberately STRICTER than the per-row `twoWay` badge (which only asks "can the loop
  * close at all"): a real flip needs the SELL side to be genuinely liquid (`recvVol >= minRecvVol`)
  * and a believable margin (`<= maxMargin`). Live data shows thin/stale books otherwise fabricate

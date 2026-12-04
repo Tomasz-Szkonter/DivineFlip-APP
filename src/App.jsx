@@ -1,5 +1,5 @@
 import React, { useEffect, useMemo, useRef, useState } from 'react';
-import { bestLoop, valuesInEx, buildOpportunities, rankOpportunities, topFlips, lotSize } from './lib/arb.js';
+import { bestLoop, valuesInEx, buildOpportunities, rankOpportunities, topFlips, robustFlips, lotSize } from './lib/arb.js';
 
 const LS = 'divineflip.react.v1';
 const SETTINGS_VERSION = 3;
@@ -23,6 +23,7 @@ const DEFAULTS = {
   cDiv: '198', cIE: '1380', cID: '7.2', cCha: '21.5', cICha: '', cUnits: '30',
   sortKey: 'score', sortDir: 'desc', search: '', buyCur: 'any', sellCur: 'any', showImplied: false,
   persistentOnly: false, robustOnly: false,
+  topMinFlowDiv: '1', // Top flips: min value (in Divine) traded per hour through both books
   // league '' = auto: follow whatever league is active (survives league launches like 1.0).
   league: '', hiddenCats: [], liveUrl: ENV_LIVE_URL, v: SETTINGS_VERSION,
 };
@@ -319,12 +320,14 @@ export default function App() {
     if (!snapshot) return [];
     const capInEx = num(settings.capEx) + num(settings.capDiv) * d;
     return buildOpportunities(snapshot.items, d, {
-      minVol: num(settings.minVol),
+      // No volume floor here: the table applies "Min volume/h" itself, and the headline has its
+      // own liquidity rule (value traded per hour), so a table slider never hides a top flip.
+      minVol: 0,
       goldPerUnit: num(settings.goldPerUnit),
       capInEx,
       chaosPrice: ch,
     });
-  }, [snapshot, d, ch, settings.capEx, settings.capDiv, settings.minVol, settings.goldPerUnit]);
+  }, [snapshot, d, ch, settings.capEx, settings.capDiv, settings.goldPerUnit]);
 
   const allCats = useMemo(() => {
     const set = new Set((snapshot?.items || []).map((i) => i.cat).filter(Boolean));
@@ -341,12 +344,20 @@ export default function App() {
 
   // Headline TOP FLIPS — a global ranking, independent of the table controls
   // below (so typing a search query never empties it).
+  // With GGG's hourly price ranges: edges that held all hour, with >= N Divine/h of value through
+  // both books (scales with the economy). Without them (Live data newer than the last pipeline
+  // run, GGG down): the older average-price rules.
+  const hasRanges = useMemo(() => opps.some((o) => o.worstPct != null), [opps]);
+  const minFlowDiv = num(settings.topMinFlowDiv);
   const flips = useMemo(
-    () => topFlips(opps, { minVol: num(settings.minVol), n: 5 }),
-    [opps, settings.minVol],
+    () => (hasRanges
+      ? robustFlips(opps, { minFlowEx: minFlowDiv * d, n: 5 })
+      : topFlips(opps, { minVol: num(settings.minVol), n: 5 })),
+    [opps, hasRanges, minFlowDiv, d, settings.minVol],
   );
 
   const passesFilters = (o) => {
+    if ((o.vol || 0) < num(settings.minVol)) return false;
     if (!catActive(o.cat)) return false;
     // Rows without a real cross-market edge (~0% by construction) are gated on the toggle +
     // volume floor only — never on min-margin, or the toggle would be a no-op.
@@ -363,7 +374,7 @@ export default function App() {
 
   const view = useMemo(
     () => rankOpportunities(opps.filter(passesFilters), settings.sortKey, { limit: 60, dir: settings.sortDir }),
-    [opps, settings.hiddenCats, settings.showImplied, settings.minMargin, settings.buyCur, settings.sellCur, settings.search, settings.sortKey, settings.sortDir, settings.persistentOnly, settings.robustOnly], // eslint-disable-line
+    [opps, settings.minVol, settings.hiddenCats, settings.showImplied, settings.minMargin, settings.buyCur, settings.sellCur, settings.search, settings.sortKey, settings.sortDir, settings.persistentOnly, settings.robustOnly], // eslint-disable-line
   );
 
   // Empty table → say which filter emptied it (each count = rows that filter alone hides).
@@ -530,18 +541,26 @@ export default function App() {
         )}
 
         {/* TOP FLIPS: headline cards */}
-        {snapshot && flips.length > 0 && (
+        {snapshot && (flips.length > 0 || hasRanges) && (
           <section className="topflips-section">
             <div className="ch" style={{ marginBottom: 12 }}>
               <h2>Top flips</h2>
               <span className="live">live</span>
               <span className="muted" style={{ fontSize: 12 }}>
-                highest smart score (margin × liquidity × persistence) · real two-way edges only · click a card for the full breakdown
+                {hasRanges
+                  ? <>held for every trade this hour (GGG) · ≥ {fmt(minFlowDiv)} div/h traded through both books · ranked by worst-case margin × value traded × persistence · click a card for the breakdown</>
+                  : <>no GGG price ranges for this hour — ranked on hourly averages (margin × liquidity × persistence) · click a card for the breakdown</>}
               </span>
               <button className="ghost guide-btn" style={{ marginLeft: 'auto' }} onClick={() => setGuideOpen(true)}>
                 <BookIcon /> How to read a flip
               </button>
             </div>
+            {flips.length === 0 && (
+              <p className="muted" style={{ margin: '0 0 6px', fontSize: 13 }}>
+                No flip held for every trade this hour with ≥ {fmt(minFlowDiv)} div of value traded through both books.
+                Lower the bar in Scan settings → <i>Top flips: min traded / h</i>, or browse the table below.
+              </p>
+            )}
             <div className="topflips">
               {flips.map((f) => {
                 const open = openFlip === f.name;
@@ -561,11 +580,20 @@ export default function App() {
                       <SeenBadge o={f} />
                     </div>
                     <div className="fc-big">
-                      <span className="big profit">+{fmt(f.marginPct)}%</span>
+                      {f.robust
+                        ? <span className="big profit" title="Worst case this hour: bought at the highest price, sold at the lowest (GGG)">+{fmt(f.worstPct, 1)}%</span>
+                        : <span className="big profit">+{fmt(f.marginPct)}%</span>}
                       <span className="fc-per num">{fmt(f.perUnit)} <span className="exalted">ex</span>/flip</span>
                     </div>
+                    {f.robust && (
+                      <div className="fc-real">
+                        worst case · held all hour · average <span className="num">+{fmt(f.marginPct)}%</span>
+                      </div>
+                    )}
                     <div className="fc-real">
-                      ~<span className="num">{fmt(f.vol, 0)}</span> units/h traded · ceiling ≈ <span className="num profit">{fmt(f.realisticTotal, 0)}</span> <span className="exalted">ex</span>/h
+                      {f.flowEx != null
+                        ? <>≈ <span className="num">{fmt(f.flowEx / d, 2)}</span> <span className="divine">div</span>/h traded through both books · ceiling ≈ <span className="num profit">{fmt(f.realisticTotal, 0)}</span> <span className="exalted">ex</span>/h</>
+                        : <>~<span className="num">{fmt(f.vol, 0)}</span> units/h traded · ceiling ≈ <span className="num profit">{fmt(f.realisticTotal, 0)}</span> <span className="exalted">ex</span>/h</>}
                     </div>
                     <div className="fc-small">
                       <span className="num">{fmt(f.ppg * 1000)}</span> /1k gold · <span className="num">{fmt(num(settings.goldPerUnit), 0)}</span> gold/flip
@@ -817,6 +845,10 @@ export default function App() {
                 <Field label="Min % margin" value={settings.minMargin} onChange={(v) => setField('minMargin', v)} step="0.5" />
                 <Field label="Min volume" value={settings.minVol} onChange={(v) => setField('minVol', v)} step="10" />
               </div>
+              <Field
+                label="Top flips: min traded / h (div, through both books)"
+                value={settings.topMinFlowDiv} onChange={(v) => setField('topMinFlowDiv', v)} step="0.5"
+              />
               <p className="sub" style={{ margin: '10px 0 0' }}>
                 Search, direction, category and the min sliders live in the “Best flips to hunt” controls bar above.
               </p>
@@ -1167,7 +1199,7 @@ function GuideDrawer({ open, onClose }) {
             <li><b>Profit / flip — 200.8 ex.</b> The ex you net on a single unit: 1,380.63 − 1,179.83.</li>
             <li><b>Vol/h — 1,471.</b> Units traded in the last hour on the thinner book. High volume = your orders fill fast; thin volume = you may not get filled at the shown price.</li>
             <li><b>Persistence — 5 of last 6 readings.</b> poe2scout publishes one hourly <i>average</i> per book, so a gap seen once can be timing noise. The same-direction gap recurring hour after hour is the signal you want. Top flips hide edges seen in fewer than half of the recent readings.</li>
-            <li><b>Worst case this hour — +6.4% · held all hour.</b> From GGG's own Currency Exchange data, which records the lowest and highest price traded on every book each hour. The worst case buys at the hour's <i>highest</i> price on the buy book and sells at its <i>lowest</i> on the sell book. Positive on at least 5 units per book = the gap held for every trade that hour (<b>Robust only</b> shows just these). “Ranges overlap” = at the worst prices the loop loses — the average edge may not be there when you trade. Also shown under the margin in the table.</li>
+            <li><b>Worst case this hour — +6.4% · held all hour.</b> From GGG's own Currency Exchange data, which records the lowest and highest price traded on every book each hour. The worst case buys at the hour's <i>highest</i> price on the buy book and sells at its <i>lowest</i> on the sell book. Positive on at least 5 units per book = the gap held for every trade that hour (<b>Robust only</b> shows just these). <b>Top flips</b> only ever shows such flips with at least 1 Divine of value traded per hour through both books (adjustable in Scan settings), ranked by worst case × value traded × persistence — the big number on a card is the worst case. “Ranges overlap” = at the worst prices the loop loses — the average edge may not be there when you trade. Also shown under the margin in the table.</li>
             <li><b>Hourly ceiling — 295,379 ex/h.</b> Profit if you captured the <i>entire</i> hourly flow (200.8 × 1,471). A ceiling — other traders share that flow and prices move as you trade.</li>
             <li><b>Profit / 1000 gold — 573.72 ex.</b> The exchange burns gold per trade. This is your ex earned per 1,000 gold of fees — a gold-efficiency score.</li>
             <li><b>Gold for 1 h of flow — 514,850 gold.</b> The gold you'd spend in fees to flip all ~1,471 units. Make sure you actually have the gold.</li>
