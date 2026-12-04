@@ -140,6 +140,9 @@ function Sparkline({ data, w = 116, h = 30 }) {
 export default function App() {
   const [settings, setSettings] = useState(loadSettings);
   const [snapshot, setSnapshot] = useState(null);
+  // The league the pipeline / Worker auto-picks — NOT necessarily the one on screen, which can be a
+  // league the user chose in Scan settings. Labels the "Auto" option.
+  const [activeLeague, setActiveLeague] = useState('');
   const [status, setStatus] = useState({ msg: 'Loading live market…', kind: 'warn' });
   const [busy, setBusy] = useState(null); // 'refresh' | 'live' | null
   const [calUnits, setCalUnits] = useState('');
@@ -179,7 +182,7 @@ export default function App() {
   // A snapshot is "full schema" once it carries the multi-currency / liquidity fields.
   const isFull = (snap) => !!snap && snap.chaosPrice != null;
 
-  function applySnapshot(data, live) {
+  function applySnapshot(data, live, chosen = false) {
     if (!data || !Array.isArray(data.items)) throw new Error('missing items[]');
     // Don't let a stale Worker (old 2-currency schema, no chaos/liquidity) clobber a richer
     // committed snapshot — that would empty Top Flips and blank the Chaos rate.
@@ -211,7 +214,9 @@ export default function App() {
     const warns = Array.isArray(data.warnings) && data.warnings.length ? ` ⚠ ${data.warnings.map(esc).join(' ')}` : '';
     setStatus({
       msg: `${live ? 'Live now' : 'Loaded'}: ${data.items.length} items · ${real} with a Divine book · `
-        + `source "${esc(data.source)}" · ${esc(data.league)}.${oldFmt}${ageWarn}${warns} Confirm the in-game rate in the calculator before trading.`,
+        + `source "${esc(data.source)}" · ${esc(data.league)}`
+        + `${chosen ? ' (chosen in Scan settings — pick “Auto” there to follow the active league)' : ''}.`
+        + `${oldFmt}${ageWarn}${warns} Confirm the in-game rate in the calculator before trading.`,
       kind: oldFmt || ageWarn ? 'warn' : 'ok',
     });
   }
@@ -228,7 +233,11 @@ export default function App() {
         err.explained = !!(body && body.error); // the Worker ran and said why (e.g. no data for a league)
         throw err;
       }
-      applySnapshot(await res.json(), live);
+      const data = await res.json();
+      // A live request naming a league = the user's choice; everything else is the auto pick.
+      const chosen = live && /[?&]league=/.test(url);
+      applySnapshot(data, live, chosen);
+      if (!chosen && data && data.league) setActiveLeague(data.league);
       return true;
     } catch (e) {
       const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
@@ -442,7 +451,9 @@ export default function App() {
       <div className="topbar">
         <div className="logo"><span className="dot" /><span className="d">Divine</span><span className="f">Flip</span></div>
         <div className="ticker">
-          <Stat label="League" small>{snapshot ? snapshot.league : <span className="skel" />}</Stat>
+          <Stat label={settings.league && snapshot?.league === settings.league ? 'League · chosen' : 'League'} small>
+            {snapshot ? snapshot.league : <span className="skel" />}
+          </Stat>
           <Stat label="1 Divine">
             {snapshot ? <Rate parts={[[fmt(d, 0), 'ex', 'exalted'], ch ? [fmt(d / ch, 1), 'cha', 'chaos'] : null]} /> : <span className="skel" />}
           </Stat>
@@ -756,7 +767,7 @@ export default function App() {
               <div className="ch"><h2>Scan settings</h2></div>
               <label>League (Live Worker query · committed snapshot is always the active league)</label>
               <select value={settings.league} onChange={(e) => pickLeague(e.target.value)}>
-                <option value="">Auto — active league{snapshot?.league ? ` (${snapshot.league})` : ''}</option>
+                <option value="">Auto — active league{activeLeague ? ` (${activeLeague})` : ''}</option>
                 {leagueOptions.map((l) => <option key={l} value={l}>{l}</option>)}
               </select>
               <label>Live Worker URL (VITE_LIVE_URL override)</label>
