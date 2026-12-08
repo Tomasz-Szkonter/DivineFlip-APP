@@ -8,6 +8,6 @@ export default defineConfig({
   plugins: [react()],
   test: {
     environment: 'node',
-    include: ['src/**/*.test.{js,jsx}', 'shared/**/*.test.mjs'],
+    include: ['src/**/*.test.{js,jsx}', 'shared/**/*.test.mjs', 'worker/**/*.test.mjs'],
   },
 });

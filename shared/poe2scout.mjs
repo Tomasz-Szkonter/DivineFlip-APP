@@ -130,25 +130,53 @@ async function resolveLeague(base, realm, leagues, { league, hardcore = false, w
   });
   if (!cands.length) cands = leagues.filter((l) => l.IsCurrent);
   if (!cands.length) cands = leagues.slice(0, 1);
-  if (cands.length === 1) return { pick: cands[0], snap: null };
+  // The permanent league of the same mode (Standard / Hardcore) is probed too: when a league
+  // ends, its characters — and the economy — move there.
+  const perm = leagues.find((l) => {
+    const c = classifyLeague(l);
+    return c.permanent && c.hc === !!hardcore;
+  });
 
-  const probes = await Promise.all(
-    cands.map(async (l) => {
-      try {
-        const s = await getJSON(
-          `${base}/${realm}/Leagues/${encodeURIComponent(l.Value)}/ExchangeSnapshot`,
-          { ...http, retries: 0 },
-        );
-        const e = Array.isArray(s) ? s[0] : s;
-        return { league: l, epoch: num(e && e.Epoch), volume: num(e && e.Volume) };
-      } catch {
-        return { league: l, epoch: null, volume: null };
-      }
-    }),
-  );
+  const probe = async (l) => {
+    try {
+      const s = await getJSON(
+        `${base}/${realm}/Leagues/${encodeURIComponent(l.Value)}/ExchangeSnapshot`,
+        { ...http, retries: 0 },
+      );
+      const e = Array.isArray(s) ? s[0] : s;
+      return { league: l, epoch: num(e && e.Epoch), volume: num(e && e.Volume) };
+    } catch {
+      return { league: l, epoch: null, volume: null };
+    }
+  };
+  const [probes, permProbe] = await Promise.all([
+    Promise.all(cands.map(probe)),
+    perm && !cands.includes(perm) ? probe(perm) : Promise.resolve(null),
+  ]);
+
+  // A league is LIVE when it has traded recently: a reading with volume within LIVE_S of the
+  // newest reading anywhere. poe2scout keeps flagging ended leagues "current" (the Early Access
+  // leagues closed on 2026-12-07, four days before 1.0, and stayed IsCurrent) — so if no current
+  // league is live but the permanent one is, scan that until a new league starts trading.
+  const all = [...probes, permProbe].filter(Boolean);
+  const epochs = all.map((p) => p.epoch).filter((e) => e != null);
+  const newest = epochs.length ? Math.max(...epochs) : null;
+  const live = (p) => p.epoch != null && newest - p.epoch <= LIVE_S && (p.volume ?? 0) > 0;
+  if (permProbe && live(permProbe) && !probes.some(live)) {
+    const last = Math.max(...probes.map((p) => p.epoch ?? 0));
+    const ago = last ? `${Math.round((newest - last) / 3600)} h` : 'a long time';
+    warnings.push(
+      `No current league has traded for ${ago} (${cands.map((l) => l.Value).join(', ')} — ended?). ` +
+        `Showing ${perm.Value} until a new league starts trading.`,
+    );
+    return { pick: perm, snap: { epoch: permProbe.epoch, volume: permProbe.volume } };
+  }
   const best = chooseLeague(probes);
   return { pick: best.league, snap: best.epoch != null ? { epoch: best.epoch, volume: best.volume } : null };
 }
+
+/** How far behind the newest reading a league may be and still count as trading. */
+const LIVE_S = 3 * 3600;
 
 /**
  * Which hour do these pairs describe? poe2scout swaps in a new hour some time after it ends, so an

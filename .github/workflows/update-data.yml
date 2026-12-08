@@ -4,6 +4,8 @@ on:
   schedule:
     # poe2scout publishes one market reading per hour; two runs an hour catch it despite GitHub's
     # scheduling delays. Off the top of the hour, when GitHub's scheduler is most congested.
+    # GitHub may still skip these for hours: the Cloudflare Worker's cron (worker/backup-trigger.mjs)
+    # dispatches this workflow when the site falls behind (README -> "Backup trigger").
     - cron: '7,37 * * * *'
   workflow_dispatch:
     inputs:

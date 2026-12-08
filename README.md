@@ -132,8 +132,8 @@ GGG never published the formula (it scales with units traded and item rarity). I
 3. Push to `main` (or run the **Deploy to GitHub Pages** workflow). App goes live at
    `https://<user>.github.io/<repo>/`.
 4. The **Update snapshot** workflow runs at :07 and :37 (and on demand, optionally with a league),
-   commits fresh data and redeploys Pages. Scheduled runs on public repos can be delayed, sometimes
-   by hours under load — the "Live now" Worker covers freshness.
+   commits fresh data and redeploys Pages. Scheduled runs on public repos can be delayed or skipped,
+   sometimes for hours — set up the **backup trigger** (section 3).
 5. ⚠ GitHub **disables scheduled workflows after 60 days without repository activity**. If the
    Actions tab shows *Update snapshot* as disabled, click **Enable workflow**. (Healthy data commits
    count as activity; a long outage doesn't.)
@@ -155,17 +155,50 @@ Then make the app use it, either:
 
 The Worker reads `POE2SCOUT_API` / `POE2SCOUT_REALM` from `wrangler.toml` `[vars]` (or the dashboard),
 accepts `?league=<name|short>` and `?hc=1`, and edge-caches each response for 5 minutes. **Redeploy it
-whenever `shared/poe2scout.mjs` changes** — it bundles a copy at deploy time.
+whenever `shared/*.mjs` or `worker/*` changes** — it bundles a copy at deploy time.
+
+### 3. Backup trigger for the data updates (recommended)
+
+GitHub's schedule is unreliable (after re-enabling it on 2026-12-04 it didn't fire for hours). The
+same Worker runs a **Cloudflare Cron Trigger every 10 minutes** (`worker/backup-trigger.mjs`) that
+starts *Update snapshot* through the GitHub API — but only when the site is behind: poe2scout has a
+newer hour than the published snapshot, or the site hasn't updated for 75 minutes. It stays idle while
+a run is queued/running or one started in the last 25 minutes, so it never piles up runs, and it
+does nothing while GitHub's own schedule keeps up.
+
+1. **Create a token** on GitHub: *Settings → Developer settings → Personal access tokens →
+   Fine-grained tokens → Generate new token*. Repository access: **Only select repositories →
+   this repo**. Repository permissions: **Actions → Read and write** (nothing else). Pick an
+   expiration and note it — when the token expires the backup silently stops.
+2. **Store it in the Worker** (it's encrypted there; never commit it or paste it anywhere else):
+   ```bash
+   cd worker
+   npx wrangler secret put GH_TOKEN     # paste the token when asked
+   npx wrangler deploy                  # also activates the */10 cron in wrangler.toml
+   ```
+3. **Check it:** open `https://divineflip-proxy.<you>.workers.dev/backup-status` — a dry run showing
+   what the trigger would do right now (`"configured": true`, no `errors`). Live logs:
+   `npx wrangler tail` (look for `backup trigger: idle|DISPATCHED`).
+
+`GH_REPO`, `GH_WORKFLOW`, `GH_REF` and `SNAPSHOT_URL` live in `wrangler.toml` `[vars]` — change them if
+you fork or rename the repo.
 
 ## League-launch runbook (e.g. PoE2 1.0 — *Conquerors of Wraeclast*, 2026-12-11)
 
-1. Nothing to change in code: the pipeline and Worker auto-pick the busiest *current* softcore league,
-   so they switch as soon as poe2scout lists the new league and it out-trades the old one.
-2. Until poe2scout has data for the new league, fetches for it fail on purpose (fewer than 10 items) and
-   the last good snapshot stays up. To force the switch early: run **Update snapshot** manually with
-   the league name, or set the `LEAGUE` repo variable (remove it later so auto-detect resumes).
-3. Persistence restarts with each league (needs ≥ 2 hourly readings, ≥ 3 to filter Top Flips).
-4. Early-league economies move fast: expect big, short-lived edges. Trust persistent ones and always
+1. Nothing to change in code: the pipeline and Worker auto-pick the busiest *current* softcore league
+   that is still trading, so they switch as soon as poe2scout lists the new league and it out-trades
+   the old one.
+2. **When a league ends** before the next one starts (the Early Access leagues closed on 2026-12-07,
+   four days before 1.0, while poe2scout kept flagging them "current"), no current league has traded
+   for 3 h, so DivineFlip shows **Standard** (Hardcore in HC mode) with a banner warning, and switches
+   back automatically once the new league trades. Standard's economy is very different (≈ 2,200 ex per
+   divine on 2026-12-08) — big "edges" there need extra care.
+3. Until poe2scout has data for the new league, fetches for it fail on purpose (fewer than 10 items) and
+   the last good snapshot stays up — the Worker ("Live now") applies the same floor. To force the
+   switch early: run **Update snapshot** manually with the league name, or set the `LEAGUE` repo
+   variable (remove it later so auto-detect resumes).
+4. Persistence restarts with each league (needs ≥ 2 hourly readings, ≥ 3 to filter Top Flips).
+5. Early-league economies move fast: expect big, short-lived edges. Trust persistent ones and always
    confirm rates in-game.
 
 ## Project layout
@@ -179,7 +212,8 @@ shared/poe2scout.mjs           API client + normalization — shared by the Node
 shared/ggg.mjs                 GGG Currency Exchange feed: hourly price ranges, poe2scout id matching
 shared/*.test.mjs              client tests against a mocked poe2scout / GGG feed
 scripts/fetch-data.mjs         Node fetch -> public/data/snapshot.json + data/edge-history.json
-worker/worker.js  wrangler.toml Cloudflare "Live now" proxy (edge-cached)
+worker/worker.js  wrangler.toml Cloudflare "Live now" proxy (edge-cached) + cron backup trigger
+worker/backup-trigger.mjs      starts "Update snapshot" when GitHub's schedule lets the site fall behind
 public/data/snapshot.json      committed live snapshot (auto-refreshed, deployed)
 data/edge-history.json         rolling hourly edge history for persistence (committed, not deployed)
 public/data/snapshot.sample.json  deterministic seed (Omen example)

@@ -8,8 +8,22 @@ compatibility_date = "2025-11-01"
 
 # worker.js imports ../shared/poe2scout.mjs; wrangler bundles it automatically.
 
+# Backup trigger for the data pipeline (backup-trigger.mjs): every 10 minutes, start the
+# "Update snapshot" workflow if GitHub's own schedule has let the site fall behind.
+[triggers]
+crons = ["*/10 * * * *"]
+
 [vars]
 # poe2scout moved its API from https://poe2scout.com/api to this host in Sep 2026. If it moves
 # again, change it here (or in the Cloudflare dashboard) — no code change needed.
 POE2SCOUT_API = "https://api.poe2scout.com"
 POE2SCOUT_REALM = "poe2"
+
+# Backup trigger. Also needs the secret GH_TOKEN (never put it in this file):
+#   npx wrangler secret put GH_TOKEN
+# = a GitHub fine-grained token with access to ONLY this repository and the single permission
+#   "Actions: Read and write". Check the setup at https://<worker>/backup-status
+GH_REPO = "Tomasz-Szkonter/DivineFlip-APP"
+GH_WORKFLOW = "update-data.yml"
+GH_REF = "main"
+SNAPSHOT_URL = "https://tomasz-szkonter.github.io/DivineFlip-APP/data/snapshot.json"

@@ -74,7 +74,7 @@ const GGG_HOUR = {
   ],
 };
 
-function fakeApi({ html = false, ggg = 'ok', hist = HIST } = {}) {
+function fakeApi({ html = false, ggg = 'ok', hist = HIST, snap = SNAP } = {}) {
   const calls = [];
   const fn = vi.fn(async (url) => {
     calls.push(url);
@@ -89,7 +89,7 @@ function fakeApi({ html = false, ggg = 'ok', hist = HIST } = {}) {
     const m = path.match(/^\/poe2\/Leagues\/([^/]+)\/(.+)$/);
     if (!m) return new Response('nope', { status: 404 });
     const [, league, rest] = m;
-    if (rest === 'ExchangeSnapshot') return jsonRes(SNAP[league] || { Epoch: 0, Volume: 0 });
+    if (rest === 'ExchangeSnapshot') return jsonRes(snap[league] || { Epoch: 0, Volume: 0 });
     if (rest === 'SnapshotHistory') return jsonRes(hist);
     if (rest === 'SnapshotPairs') return jsonRes(league === 'Old League' ? [] : PAIRS);
     if (rest === 'Currencies/ByCategory') {
@@ -207,6 +207,21 @@ describe('fetchSnapshot (mocked poe2scout)', () => {
     expect((await fetchSnapshot({ league: 'new', retries: 0 })).league).toBe('New League');
     fakeApi();
     expect((await fetchSnapshot({ hardcore: true, retries: 0 })).league).toBe('HC New League');
+  });
+
+  it('switches to Standard when every "current" league has stopped trading (league ended)', async () => {
+    // 2026-12-08: the Early Access leagues closed on Dec 7 but poe2scout still flags them current,
+    // while Standard trades every hour.
+    const H = 7200 + 23 * 3600;
+    fakeApi({ snap: { ...SNAP, Standard: { Epoch: H, Volume: 8e8 } } });
+    const s = await fetchSnapshot({ retries: 0 });
+    expect(s.league).toBe('Standard');
+    expect(s.warnings[0]).toMatch(/No current league has traded for 23 h .*Showing Standard/);
+  });
+
+  it('stays on a trading league even when Standard is busier', async () => {
+    fakeApi({ snap: { ...SNAP, Standard: { Epoch: 7200, Volume: 9e9 } } });
+    expect((await fetchSnapshot({ retries: 0 })).league).toBe('New League');
   });
 
   it('warns and falls back when a pinned league no longer exists', async () => {
