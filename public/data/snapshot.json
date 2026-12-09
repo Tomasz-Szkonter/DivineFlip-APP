@@ -21,16 +21,6 @@
   "epoch": 1796853600,
   "rateHist": {
     "div": {
-      "7d": [
-        173.588,
-        210.035,
-        241.009,
-        272.552,
-        221.397,
-        228.404,
-        1275.71,
-        820.017
-      ],
       "6h": [
         1193.84,
         1230.86,
@@ -49,19 +39,19 @@
         763.905,
         1078.99,
         873.54
+      ],
+      "7d": [
+        173.588,
+        210.035,
+        241.009,
+        272.552,
+        221.397,
+        228.404,
+        1275.71,
+        820.017
       ]
     },
     "cha": {
-      "7d": [
-        81.1751,
-        93.9659,
-        97.7857,
-        104.441,
-        83.9826,
-        93.162,
-        214.345,
-        140.662
-      ],
       "6h": [
         204.49,
         217.216,
@@ -80,6 +70,16 @@
         123.91,
         196.107,
         160.643
+      ],
+      "7d": [
+        81.1751,
+        93.9659,
+        97.7857,
+        104.441,
+        83.9826,
+        93.162,
+        214.345,
+        140.662
       ]
     }
   },
@@ -103,7 +103,7 @@
       ]
     }
   },
-  "updated": "2026-12-09T23:10:46.086Z",
+  "updated": "2026-12-09T23:23:14.717Z",
   "source": "github-action",
   "warnings": [
     "No current league has traded for 48 h (Runes of Aldur — ended?). Showing Standard until a new league starts trading."
@@ -132,15 +132,6 @@
         }
       },
       "icon": "/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQ3VycmVuY3kvQ3VycmVuY3lSZXJvbGxTb2NrZXROdW1iZXJzMDMiLCJzY2FsZSI6MSwicmVhbG0iOiJwb2UyIn1d/ac6398e6a0/CurrencyRerollSocketNumbers03.png",
-      "spark": [
-        394.138,
-        405.361,
-        542.171,
-        477.445,
-        522.798,
-        1027.23,
-        964.945
-      ],
       "band": {
         "cha": [
           4,
@@ -158,6 +149,15 @@
           14
         ]
       },
+      "spark": [
+        394.138,
+        405.361,
+        542.171,
+        477.445,
+        522.798,
+        1027.23,
+        964.945
+      ],
       "seen": [
         3,
         12,
@@ -187,15 +187,6 @@
         }
       },
       "icon": "/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQ3VycmVuY3kvT21lbnMvT21lbk9uQWJ5c3NSZXJvbGxPcHRpb25zIiwic2NhbGUiOjEsInJlYWxtIjoicG9lMiJ9XQ/9690f99016/OmenOnAbyssRerollOptions.png",
-      "spark": [
-        82.3825,
-        101.506,
-        91.6961,
-        105.101,
-        87.6043,
-        338.921,
-        337.249
-      ],
       "band": {
         "ex": [
           35,
@@ -213,6 +204,15 @@
           386
         ]
       },
+      "spark": [
+        82.3825,
+        101.506,
+        91.6961,
+        105.101,
+        87.6043,
+        338.921,
+        337.249
+      ],
       "seen": [
         4,
         12,
@@ -242,15 +242,6 @@
         }
       },
       "icon": "/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQ3VycmVuY3kvQ3VycmVuY3lBcm1vdXJRdWFsaXR5Iiwic2NhbGUiOjEsInJlYWxtIjoicG9lMiJ9XQ/d5868f596d/CurrencyArmourQuality.png",
-      "spark": [
-        8.04506,
-        10.9263,
-        10.7357,
-        6.90179,
-        7.8086,
-        4.71978,
-        3.31167
-      ],
       "band": {
         "cha": [
           0.0196078,
@@ -268,6 +259,15 @@
           569
         ]
       },
+      "spark": [
+        8.04506,
+        10.9263,
+        10.7357,
+        6.90179,
+        7.8086,
+        4.71978,
+        3.31167
+      ],
       "seen": [
         0,
         12,
@@ -293,15 +293,6 @@
         }
       },
       "icon": "/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQ3VycmVuY3kvT21lbnMvVm9vZG9vT21lbnMxWWVsbG93Iiwic2NhbGUiOjEsInJlYWxtIjoicG9lMiJ9XQ/22d9b6478d/VoodooOmens1Yellow.png",
-      "spark": [
-        89.1682,
-        103.731,
-        80.3283,
-        176.379,
-        108.767,
-        260.808,
-        248.116
-      ],
       "band": {
         "div": [
           0.1,
@@ -314,6 +305,15 @@
           8
         ]
       },
+      "spark": [
+        89.1682,
+        103.731,
+        80.3283,
+        176.379,
+        108.767,
+        260.808,
+        248.116
+      ],
       "seen": [
         5,
         12,
@@ -343,15 +343,6 @@
         }
       },
       "icon": "/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQ3VycmVuY3kvT21lbnMvT21lblNlbGxWZW5kb3JSYW5kb21pc2UiLCJzY2FsZSI6MSwicmVhbG0iOiJwb2UyIn1d/12ef99da8b/OmenSellVendorRandomise.png",
-      "spark": [
-        146.2,
-        168.289,
-        265.417,
-        314.094,
-        260.724,
-        783.401,
-        573.551
-      ],
       "band": {
         "cha": [
           2.10526,
@@ -369,6 +360,15 @@
           40
         ]
       },
+      "spark": [
+        146.2,
+        168.289,
+        265.417,
+        314.094,
+        260.724,
+        783.401,
+        573.551
+      ],
       "seen": [
         11,
         12,
@@ -398,15 +398,6 @@
         }
       },
       "icon": "/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQ3VycmVuY3kvQ3VycmVuY3lHZW1RdWFsaXR5Iiwic2NhbGUiOjEsInJlYWxtIjoicG9lMiJ9XQ/f4bace18d7/CurrencyGemQuality.png",
-      "spark": [
-        51.7945,
-        66.2423,
-        43.34,
-        40.761,
-        46.8889,
-        138.726,
-        100.867
-      ],
       "band": {
         "cha": [
           0.0333333,
@@ -424,6 +415,15 @@
           76
         ]
       },
+      "spark": [
+        51.7945,
+        66.2423,
+        43.34,
+        40.761,
+        46.8889,
+        138.726,
+        100.867
+      ],
       "seen": [
         5,
         12,
@@ -449,15 +449,6 @@
         }
       },
       "icon": "/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQ3VycmVuY3kvQnJlYWNoL0JyZWFjaENhdGFseXN0QXR0YWNrIiwic2NhbGUiOjEsInJlYWxtIjoicG9lMiJ9XQ/ccc363f502/BreachCatalystAttack.png",
-      "spark": [
-        117.216,
-        111.94,
-        90.7391,
-        65.5257,
-        62.4806,
-        510.349,
-        486.582
-      ],
       "band": {
         "ex": [
           20,
@@ -470,6 +461,15 @@
           98
         ]
       },
+      "spark": [
+        117.216,
+        111.94,
+        90.7391,
+        65.5257,
+        62.4806,
+        510.349,
+        486.582
+      ],
       "seen": [
         7,
         12,
@@ -499,15 +499,6 @@
         }
       },
       "icon": "/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQ3VycmVuY3kvQ3VycmVuY3lVcGdyYWRlVG9SYXJlIiwic2NhbGUiOjEsInJlYWxtIjoicG9lMiJ9XQ/9b80b44821/CurrencyUpgradeToRare.png",
-      "spark": [
-        2.43777,
-        3.74597,
-        3.14957,
-        3.21333,
-        2.43073,
-        3.11442,
-        2.90209
-      ],
       "band": {
         "cha": [
           0.037037,
@@ -525,6 +516,15 @@
           161
         ]
       },
+      "spark": [
+        2.43777,
+        3.74597,
+        3.14957,
+        3.21333,
+        2.43073,
+        3.11442,
+        2.90209
+      ],
       "seen": [
         3,
         12,
@@ -554,15 +554,6 @@
         }
       },
       "icon": "/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQ3VycmVuY3kvQ3VycmVuY3lWYWFsIiwic2NhbGUiOjEsInJlYWxtIjoicG9lMiJ9XQ/72bc84396c/CurrencyVaal.png",
-      "spark": [
-        17.4059,
-        21.5352,
-        19.1394,
-        16.3633,
-        12.8583,
-        14.0154,
-        12.1809
-      ],
       "band": {
         "cha": [
           0.02,
@@ -580,6 +571,15 @@
           114
         ]
       },
+      "spark": [
+        17.4059,
+        21.5352,
+        19.1394,
+        16.3633,
+        12.8583,
+        14.0154,
+        12.1809
+      ],
       "seen": [
         2,
         12,
@@ -609,15 +609,6 @@
         }
       },
       "icon": "/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvR2Vtcy9VbmN1dFN1cHBvcnRHZW0iLCJzY2FsZSI6MSwicmVhbG0iOiJwb2UyIn1d/d1ffe1c951/UncutSupportGem.png",
-      "spark": [
-        135.744,
-        219.538,
-        214.717,
-        215.338,
-        256.534,
-        112.143,
-        177.292
-      ],
       "band": {
         "cha": [
           4,
@@ -635,6 +626,15 @@
           670
         ]
       },
+      "spark": [
+        135.744,
+        219.538,
+        214.717,
+        215.338,
+        256.534,
+        112.143,
+        177.292
+      ],
       "seen": [
         5,
         12,
@@ -660,15 +660,6 @@
         }
       },
       "icon": "/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQ3VycmVuY3kvQnJlYWNoL0JyZWFjaENhdGFseXN0TGlmZSIsInNjYWxlIjoxLCJyZWFsbSI6InBvZTIifV0/06ec489870/BreachCatalystLife.png",
-      "spark": [
-        15.5649,
-        22.8029,
-        15.8572,
-        14.382,
-        7.2633,
-        18.5235,
-        26.0503
-      ],
       "band": {
         "div": [
           0.0455581,
@@ -681,6 +672,15 @@
           106
         ]
       },
+      "spark": [
+        15.5649,
+        22.8029,
+        15.8572,
+        14.382,
+        7.2633,
+        18.5235,
+        26.0503
+      ],
       "seen": [
         1,
         12,
@@ -706,15 +706,6 @@
         }
       },
       "icon": "/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvR2Vtcy9VbmN1dFNraWxsR2VtIiwic2NhbGUiOjEsInJlYWxtIjoicG9lMiJ9XQ/97f0ceba15/UncutSkillGem.png",
-      "spark": [
-        1234.42,
-        1868.17,
-        3246.61,
-        3840.8,
-        4280.97,
-        6279.02,
-        7013.27
-      ],
       "band": {
         "div": [
           8,
@@ -727,6 +718,15 @@
           2
         ]
       },
+      "spark": [
+        1234.42,
+        1868.17,
+        3246.61,
+        3840.8,
+        4280.97,
+        6279.02,
+        7013.27
+      ],
       "seen": [
         3,
         12,
@@ -756,15 +756,6 @@
         }
       },
       "icon": "/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQ3VycmVuY3kvQnJlYWNoL0JyZWFjaENhdGFseXN0TWFuYSIsInNjYWxlIjoxLCJyZWFsbSI6InBvZTIifV0/61d3a7a832/BreachCatalystMana.png",
-      "spark": [
-        18.0786,
-        19.9462,
-        20.7846,
-        15.0472,
-        13.3485,
-        31.0565,
-        37.3059
-      ],
       "band": {
         "cha": [
           1.66667,
@@ -782,6 +773,15 @@
           27
         ]
       },
+      "spark": [
+        18.0786,
+        19.9462,
+        20.7846,
+        15.0472,
+        13.3485,
+        31.0565,
+        37.3059
+      ],
       "seen": [
         1,
         12,
@@ -811,15 +811,6 @@
         }
       },
       "icon": "/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQ3VycmVuY3kvQWJ5c3MvUHJlc2VydmVkQ3Jhbml1bSIsInNjYWxlIjoxLCJyZWFsbSI6InBvZTIifV0/791fdae503/PreservedCranium.png",
-      "spark": [
-        7741.15,
-        8465.35,
-        9790.9,
-        6421.17,
-        6914.23,
-        28628.1,
-        16238.2
-      ],
       "band": {
         "ex": [
           1000,
@@ -837,6 +828,15 @@
           179
         ]
       },
+      "spark": [
+        7741.15,
+        8465.35,
+        9790.9,
+        6421.17,
+        6914.23,
+        28628.1,
+        16238.2
+      ],
       "seen": [
         5,
         12,
@@ -858,6 +858,13 @@
         }
       },
       "icon": "/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQ3VycmVuY3kvQ3VycmVuY3lVcGdyYWRlVG9NYWdpYyIsInNjYWxlIjoxLCJyZWFsbSI6InBvZTIifV0/2f8e1ff9f8/CurrencyUpgradeToMagic.png",
+      "band": {
+        "ex": [
+          0.333333,
+          0.333333,
+          2865
+        ]
+      },
       "spark": [
         0.506253,
         0.275,
@@ -866,14 +873,7 @@
         0.621868,
         1.444,
         0.5965
-      ],
-      "band": {
-        "ex": [
-          0.333333,
-          0.333333,
-          2865
-        ]
-      }
+      ]
     },
     {
       "id": "call-of-the-shadows",
@@ -894,15 +894,6 @@
         }
       },
       "icon": "/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQ3VycmVuY3kvUml0dWFsL1JpdHVhbEVmZmlneVBpZWNlcyIsInNjYWxlIjoxLCJyZWFsbSI6InBvZTIifV0/6fb287c8f4/RitualEffigyPieces.png",
-      "spark": [
-        705.476,
-        591.764,
-        957.987,
-        943.879,
-        755.34,
-        2227.23,
-        1168.78
-      ],
       "band": {
         "div": [
           1,
@@ -915,6 +906,15 @@
           10
         ]
       },
+      "spark": [
+        705.476,
+        591.764,
+        957.987,
+        943.879,
+        755.34,
+        2227.23,
+        1168.78
+      ],
       "seen": [
         6,
         12,
@@ -944,15 +944,6 @@
         }
       },
       "icon": "/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQ3VycmVuY3kvUnVuZXMvTmV3UnVuZTkiLCJzY2FsZSI6MSwicmVhbG0iOiJwb2UyIn1d/8040a2785b/NewRune9.png",
-      "spark": [
-        210.126,
-        207.157,
-        211.005,
-        189.297,
-        197.06,
-        764.002,
-        640.541
-      ],
       "band": {
         "div": [
           1,
@@ -970,6 +961,15 @@
           2
         ]
       },
+      "spark": [
+        210.126,
+        207.157,
+        211.005,
+        189.297,
+        197.06,
+        764.002,
+        640.541
+      ],
       "seen": [
         0,
         12,
@@ -995,15 +995,6 @@
         }
       },
       "icon": "/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQ3VycmVuY3kvQ3VycmVuY3lBZGRFcXVpcG1lbnRTb2NrZXQiLCJzY2FsZSI6MSwicmVhbG0iOiJwb2UyIn1d/5131fd4774/CurrencyAddEquipmentSocket.png",
-      "spark": [
-        4.33928,
-        2.7343,
-        4.30517,
-        6.02643,
-        3.69402,
-        13.9793,
-        10.7898
-      ],
       "band": {
         "div": [
           0.00990099,
@@ -1016,6 +1007,15 @@
           157
         ]
       },
+      "spark": [
+        4.33928,
+        2.7343,
+        4.30517,
+        6.02643,
+        3.69402,
+        13.9793,
+        10.7898
+      ],
       "seen": [
         0,
         12,
@@ -1041,15 +1041,6 @@
         }
       },
       "icon": "/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQ3VycmVuY3kvQnJlYWNoL0JyZWFjaENhdGFseXN0Q2FzdGVyIiwic2NhbGUiOjEsInJlYWxtIjoicG9lMiJ9XQ/51dc6bc317/BreachCatalystCaster.png",
-      "spark": [
-        199.596,
-        216.168,
-        157.753,
-        127.296,
-        77.7185,
-        605.612,
-        288.765
-      ],
       "band": {
         "ex": [
           12,
@@ -1062,6 +1053,15 @@
           269
         ]
       },
+      "spark": [
+        199.596,
+        216.168,
+        157.753,
+        127.296,
+        77.7185,
+        605.612,
+        288.765
+      ],
       "seen": [
         8,
         12,
@@ -1083,6 +1083,13 @@
         }
       },
       "icon": "/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQ3VycmVuY3kvQ3VycmVuY3lSZXJvbGxTb2NrZXROdW1iZXJzMDEiLCJzY2FsZSI6MSwicmVhbG0iOiJwb2UyIn1d/b0b9a43ed8/CurrencyRerollSocketNumbers01.png",
+      "band": {
+        "ex": [
+          0.1,
+          0.119048,
+          4477
+        ]
+      },
       "spark": [
         1.39394,
         0.0919538,
@@ -1091,14 +1098,7 @@
         1.98734,
         1.80629,
         0.701893
-      ],
-      "band": {
-        "ex": [
-          0.1,
-          0.119048,
-          4477
-        ]
-      }
+      ]
     },
     {
       "id": "greater-body-rune",
@@ -1115,6 +1115,13 @@
         }
       },
       "icon": "/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQ3VycmVuY3kvUnVuZXMvTGlmZVJ1bmVUaWVyMiIsInNjYWxlIjoxLCJyZWFsbSI6InBvZTIifV0/c553b97136/LifeRuneTier2.png",
+      "band": {
+        "ex": [
+          80,
+          80,
+          6
+        ]
+      },
       "spark": [
         205.747,
         246.228,
@@ -1123,14 +1130,7 @@
         109.977,
         294.701,
         297.81
-      ],
-      "band": {
-        "ex": [
-          80,
-          80,
-          6
-        ]
-      }
+      ]
     },
     {
       "id": "etcher",
@@ -1151,15 +1151,6 @@
         }
       },
       "icon": "/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQ3VycmVuY3kvQ3VycmVuY3lXZWFwb25NYWdpY1F1YWxpdHkiLCJzY2FsZSI6MSwicmVhbG0iOiJwb2UyIn1d/516e8f1131/CurrencyWeaponMagicQuality.png",
-      "spark": [
-        39.9203,
-        18.8691,
-        34.2207,
-        9.21372,
-        13.6726,
-        26.7441,
-        19.5881
-      ],
       "band": {
         "div": [
           0.0333333,
@@ -1172,6 +1163,15 @@
           15
         ]
       },
+      "spark": [
+        39.9203,
+        18.8691,
+        34.2207,
+        9.21372,
+        13.6726,
+        26.7441,
+        19.5881
+      ],
       "seen": [
         0,
         12,
@@ -1197,15 +1197,6 @@
         }
       },
       "icon": "/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQ3VycmVuY3kvSW5jdXJzaW9uQ3JhZnRpbmdPcmJzL0luY3Vyc2lvblNvY2tldGFibGVFeHRyYWN0b3JDdXJyZW5jeSIsInNjYWxlIjoxLCJyZWFsbSI6InBvZTIifV0/dae9dfbb5e/IncursionSocketableExtractorCurrency.png",
-      "spark": [
-        3132.95,
-        2946.32,
-        4903.66,
-        2476.6,
-        2897.73,
-        10323.4,
-        5712.92
-      ],
       "band": {
         "div": [
           4,
@@ -1218,6 +1209,15 @@
           1
         ]
       },
+      "spark": [
+        3132.95,
+        2946.32,
+        4903.66,
+        2476.6,
+        2897.73,
+        10323.4,
+        5712.92
+      ],
       "seen": [
         2,
         12,
@@ -1243,15 +1243,6 @@
         }
       },
       "icon": "/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvR2Vtcy9VbmN1dFNraWxsR2VtQnVmZiIsInNjYWxlIjoxLCJyZWFsbSI6InBvZTIifV0/ab25e9aa3b/UncutSkillGemBuff.png",
-      "spark": [
-        693.513,
-        1917.21,
-        2808.4,
-        1789.05,
-        1975.93,
-        1965.31,
-        2244.28
-      ],
       "band": {
         "div": [
           4,
@@ -1264,6 +1255,15 @@
           4
         ]
       },
+      "spark": [
+        693.513,
+        1917.21,
+        2808.4,
+        1789.05,
+        1975.93,
+        1965.31,
+        2244.28
+      ],
       "seen": [
         0,
         12,
@@ -1289,15 +1289,6 @@
         }
       },
       "icon": "/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvR2Vtcy9VbmN1dFNraWxsR2VtQnVmZiIsInNjYWxlIjoxLCJyZWFsbSI6InBvZTIifV0/ab25e9aa3b/UncutSkillGemBuff.png",
-      "spark": [
-        294.448,
-        635.726,
-        2144.22,
-        1976.77,
-        868.948,
-        1243.46,
-        1669.87
-      ],
       "band": {
         "div": [
           5,
@@ -1310,6 +1301,15 @@
           10
         ]
       },
+      "spark": [
+        294.448,
+        635.726,
+        2144.22,
+        1976.77,
+        868.948,
+        1243.46,
+        1669.87
+      ],
       "seen": [
         2,
         12,
@@ -1339,15 +1339,6 @@
         }
       },
       "icon": "/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQ3VycmVuY3kvQ3VycmVuY3lBZGRNb2RUb1JhcmUiLCJzY2FsZSI6MSwicmVhbG0iOiJwb2UyIn1d/ad7c366789/CurrencyAddModToRare.png",
-      "spark": [
-        35.9419,
-        47.5431,
-        38.7935,
-        28.764,
-        29.8726,
-        65.1254,
-        33.5087
-      ],
       "band": {
         "cha": [
           0.5,
@@ -1365,6 +1356,15 @@
           9
         ]
       },
+      "spark": [
+        35.9419,
+        47.5431,
+        38.7935,
+        28.764,
+        29.8726,
+        65.1254,
+        33.5087
+      ],
       "seen": [
         1,
         12,
@@ -1390,15 +1390,6 @@
         }
       },
       "icon": "/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQ3VycmVuY3kvQnJlYWNoL0JyZWFjaENhdGFseXN0RGVmZW5jZXMiLCJzY2FsZSI6MSwicmVhbG0iOiJwb2UyIn1d/568ca70b04/BreachCatalystDefences.png",
-      "spark": [
-        9.66579,
-        18.9315,
-        8.54728,
-        15.5688,
-        7.06261,
-        36.2803,
-        31.6777
-      ],
       "band": {
         "div": [
           0.0322581,
@@ -1411,6 +1402,15 @@
           20
         ]
       },
+      "spark": [
+        9.66579,
+        18.9315,
+        8.54728,
+        15.5688,
+        7.06261,
+        36.2803,
+        31.6777
+      ],
       "seen": [
         4,
         12,
@@ -1436,15 +1436,6 @@
         }
       },
       "icon": "/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQ3VycmVuY3kvQ3VycmVuY3lVcGdyYWRlTWFnaWNUb1JhcmUiLCJzY2FsZSI6MSwicmVhbG0iOiJwb2UyIn1d/e8fb148e80/CurrencyUpgradeMagicToRare.png",
-      "spark": [
-        74.2422,
-        69.2368,
-        84.6935,
-        25.1447,
-        23.8934,
-        75.7331,
-        67.8536
-      ],
       "band": {
         "div": [
           0.0416667,
@@ -1457,6 +1448,15 @@
           10
         ]
       },
+      "spark": [
+        74.2422,
+        69.2368,
+        84.6935,
+        25.1447,
+        23.8934,
+        75.7331,
+        67.8536
+      ],
       "seen": [
         0,
         12,
@@ -1486,15 +1486,6 @@
         }
       },
       "icon": "/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQ3VycmVuY3kvQ3VycmVuY3lBZGRNb2RUb1JhcmUiLCJzY2FsZSI6MSwicmVhbG0iOiJwb2UyIn1d/ad7c366789/CurrencyAddModToRare.png",
-      "spark": [
-        240.856,
-        260.056,
-        266.738,
-        258.179,
-        251.754,
-        634.06,
-        352.163
-      ],
       "band": {
         "cha": [
           5,
@@ -1512,6 +1503,15 @@
           1
         ]
       },
+      "spark": [
+        240.856,
+        260.056,
+        266.738,
+        258.179,
+        251.754,
+        634.06,
+        352.163
+      ],
       "seen": [
         2,
         12,
@@ -1537,15 +1537,6 @@
         }
       },
       "icon": "/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvR2Vtcy9VbmN1dFNraWxsR2VtQnVmZiIsInNjYWxlIjoxLCJyZWFsbSI6InBvZTIifV0/ab25e9aa3b/UncutSkillGemBuff.png",
-      "spark": [
-        1210.35,
-        626.214,
-        1006.03,
-        668.317,
-        703.094,
-        412.214,
-        324.35
-      ],
       "band": {
         "div": [
           1,
@@ -1558,6 +1549,15 @@
           8
         ]
       },
+      "spark": [
+        1210.35,
+        626.214,
+        1006.03,
+        668.317,
+        703.094,
+        412.214,
+        324.35
+      ],
       "seen": [
         2,
         12,
@@ -1583,15 +1583,6 @@
         }
       },
       "icon": "/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQ3VycmVuY3kvQnJlYWNoL0JyZWFjaENhdGFseXN0Q29sZCIsInNjYWxlIjoxLCJyZWFsbSI6InBvZTIifV0/c3bc9abf43/BreachCatalystCold.png",
-      "spark": [
-        70.8313,
-        293.37,
-        913.564,
-        188.373,
-        337.645,
-        255.991,
-        120.841
-      ],
       "band": {
         "div": [
           0.0252101,
@@ -1604,6 +1595,15 @@
           128
         ]
       },
+      "spark": [
+        70.8313,
+        293.37,
+        913.564,
+        188.373,
+        337.645,
+        255.991,
+        120.841
+      ],
       "seen": [
         6,
         12,
@@ -1633,15 +1633,6 @@
         }
       },
       "icon": "/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQ3VycmVuY3kvQ3VycmVuY3lSZXJvbGxTb2NrZXROdW1iZXJzMDIiLCJzY2FsZSI6MSwicmVhbG0iOiJwb2UyIn1d/7dd6ee75be/CurrencyRerollSocketNumbers02.png",
-      "spark": [
-        78.6109,
-        86.1182,
-        70.6683,
-        79.5095,
-        66.1588,
-        135.307,
-        136.601
-      ],
       "band": {
         "cha": [
           1,
@@ -1659,6 +1650,15 @@
           43
         ]
       },
+      "spark": [
+        78.6109,
+        86.1182,
+        70.6683,
+        79.5095,
+        66.1588,
+        135.307,
+        136.601
+      ],
       "seen": [
         6,
         12,
@@ -1680,6 +1680,13 @@
         }
       },
       "icon": "/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQ3VycmVuY3kvRGlzdGlsbGVkRW1vdGlvbnMvRGlsdXRlZERpc3RpbGxlZEdyZWVkIiwic2NhbGUiOjEsInJlYWxtIjoicG9lMiJ9XQ/ddec210bbb/DilutedDistilledGreed.png",
+      "band": {
+        "ex": [
+          0.666667,
+          1,
+          218
+        ]
+      },
       "spark": [
         1,
         1,
@@ -1688,14 +1695,7 @@
         10.6723,
         7.3576,
         8.03741
-      ],
-      "band": {
-        "ex": [
-          0.666667,
-          1,
-          218
-        ]
-      }
+      ]
     },
     {
       "id": "fenumus-rune-of-spinning",
@@ -1716,15 +1716,6 @@
         }
       },
       "icon": "/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQ3VycmVuY3kvUnVuZXMvTmV3UnVuZTEzIiwic2NhbGUiOjEsInJlYWxtIjoicG9lMiJ9XQ/d0e9100877/NewRune13.png",
-      "spark": [
-        567.706,
-        453.341,
-        305.315,
-        390.563,
-        495.857,
-        1158.62,
-        961.563
-      ],
       "band": {
         "div": [
           2,
@@ -1737,6 +1728,15 @@
           2
         ]
       },
+      "spark": [
+        567.706,
+        453.341,
+        305.315,
+        390.563,
+        495.857,
+        1158.62,
+        961.563
+      ],
       "seen": [
         0,
         12,
@@ -1762,15 +1762,6 @@
         }
       },
       "icon": "/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQ3VycmVuY3kvQ3VycmVuY3lBZGRNb2RUb01hZ2ljIiwic2NhbGUiOjEsInJlYWxtIjoicG9lMiJ9XQ/c8ad0ddc84/CurrencyAddModToMagic.png",
-      "spark": [
-        3.52646,
-        3,
-        4.15665,
-        44.6312,
-        2.68889,
-        2.76461,
-        1.46588
-      ],
       "band": {
         "div": [
           0.002,
@@ -1783,6 +1774,15 @@
           611
         ]
       },
+      "spark": [
+        3.52646,
+        3,
+        4.15665,
+        44.6312,
+        2.68889,
+        2.76461,
+        1.46588
+      ],
       "seen": [
         0,
         12,
@@ -1812,15 +1812,6 @@
         }
       },
       "icon": "/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQ3VycmVuY3kvQW5udWxsT3JiIiwic2NhbGUiOjEsInJlYWxtIjoicG9lMiJ9XQ/2daba8ccca/AnnullOrb.png",
-      "spark": [
-        66.5469,
-        73.1126,
-        90.4817,
-        76.7668,
-        80.2734,
-        197.545,
-        139.258
-      ],
       "band": {
         "cha": [
           7,
@@ -1838,6 +1829,15 @@
           2
         ]
       },
+      "spark": [
+        66.5469,
+        73.1126,
+        90.4817,
+        76.7668,
+        80.2734,
+        197.545,
+        139.258
+      ],
       "seen": [
         8,
         12,
@@ -1859,6 +1859,13 @@
         }
       },
       "icon": "/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQ3VycmVuY3kvQnJlYWNoL0JyZWFjaENhdGFseXN0UGh5c2ljYWwiLCJzY2FsZSI6MSwicmVhbG0iOiJwb2UyIn1d/bc9406c106/BreachCatalystPhysical.png",
+      "band": {
+        "ex": [
+          2,
+          2,
+          63
+        ]
+      },
       "spark": [
         26.2602,
         25,
@@ -1867,14 +1874,7 @@
         81.6857,
         55.3307,
         28.0492
-      ],
-      "band": {
-        "ex": [
-          2,
-          2,
-          63
-        ]
-      }
+      ]
     },
     {
       "id": "eshs-catalyst",
@@ -1895,15 +1895,6 @@
         }
       },
       "icon": "/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQ3VycmVuY3kvQnJlYWNoL0JyZWFjaENhdGFseXN0TGlnaHRuaW5nIiwic2NhbGUiOjEsInJlYWxtIjoicG9lMiJ9XQ/299e62fc33/BreachCatalystLightning.png",
-      "spark": [
-        383.037,
-        166.161,
-        622.519,
-        36.382,
-        151.951,
-        263.459,
-        196.14
-      ],
       "band": {
         "ex": [
           2,
@@ -1916,6 +1907,15 @@
           114
         ]
       },
+      "spark": [
+        383.037,
+        166.161,
+        622.519,
+        36.382,
+        151.951,
+        263.459,
+        196.14
+      ],
       "seen": [
         3,
         12,
@@ -1945,15 +1945,6 @@
         }
       },
       "icon": "/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQ3VycmVuY3kvQnJlYWNoL0JyZWFjaENhdGFseXN0RmlyZSIsInNjYWxlIjoxLCJyZWFsbSI6InBvZTIifV0/05b1999374/BreachCatalystFire.png",
-      "spark": [
-        43.3406,
-        109.892,
-        65.8374,
-        74.9862,
-        190.056,
-        242.458,
-        137.573
-      ],
       "band": {
         "cha": [
           1,
@@ -1971,6 +1962,15 @@
           71
         ]
       },
+      "spark": [
+        43.3406,
+        109.892,
+        65.8374,
+        74.9862,
+        190.056,
+        242.458,
+        137.573
+      ],
       "seen": [
         1,
         12,
@@ -1996,15 +1996,6 @@
         }
       },
       "icon": "/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQ3VycmVuY3kvT21lbnMvVm9vZG9vT21lbnMzQmx1ZSIsInNjYWxlIjoxLCJyZWFsbSI6InBvZTIifV0/b5ee965352/VoodooOmens3Blue.png",
-      "spark": [
-        583.015,
-        715.666,
-        591.523,
-        515.84,
-        395.736,
-        283.777,
-        192.866
-      ],
       "band": {
         "div": [
           0.0526316,
@@ -2017,6 +2008,15 @@
           1
         ]
       },
+      "spark": [
+        583.015,
+        715.666,
+        591.523,
+        515.84,
+        395.736,
+        283.777,
+        192.866
+      ],
       "seen": [
         11,
         12,
@@ -2046,15 +2046,6 @@
         }
       },
       "icon": "/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQ3VycmVuY3kvUnVuZXMvU3RyZW5ndGhSdW5lVGllcjMiLCJzY2FsZSI6MSwicmVhbG0iOiJwb2UyIn1d/bb0d433340/StrengthRuneTier3.png",
-      "spark": [
-        50.4992,
-        102.443,
-        99.2921,
-        86.9326,
-        66.8052,
-        262.952,
-        133.272
-      ],
       "band": {
         "cha": [
           1,
@@ -2072,6 +2063,15 @@
           5
         ]
       },
+      "spark": [
+        50.4992,
+        102.443,
+        99.2921,
+        86.9326,
+        66.8052,
+        262.952,
+        133.272
+      ],
       "seen": [
         0,
         12,
@@ -2101,15 +2101,6 @@
         }
       },
       "icon": "/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQ3VycmVuY3kvQ3VycmVuY3lVcGdyYWRlTWFnaWNUb1JhcmUiLCJzY2FsZSI6MSwicmVhbG0iOiJwb2UyIn1d/e8fb148e80/CurrencyUpgradeMagicToRare.png",
-      "spark": [
-        0.805578,
-        1.72976,
-        2.27623,
-        1.29507,
-        1.2665,
-        1.51118,
-        1.4521
-      ],
       "band": {
         "cha": [
           0.00990099,
@@ -2127,6 +2118,15 @@
           459
         ]
       },
+      "spark": [
+        0.805578,
+        1.72976,
+        2.27623,
+        1.29507,
+        1.2665,
+        1.51118,
+        1.4521
+      ],
       "seen": [
         0,
         12,
@@ -2148,6 +2148,13 @@
         }
       },
       "icon": "/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQ3VycmVuY3kvRXNzZW5jZS9HcmVhdGVyRGVmZW5jZXNFc3NlbmNlIiwic2NhbGUiOjEsInJlYWxtIjoicG9lMiJ9XQ/a0ed2df82c/GreaterDefencesEssence.png",
+      "band": {
+        "ex": [
+          10,
+          10,
+          11
+        ]
+      },
       "spark": [
         25,
         23.8161,
@@ -2155,14 +2162,7 @@
         16.3367,
         294.03,
         133.683
-      ],
-      "band": {
-        "ex": [
-          10,
-          10,
-          11
-        ]
-      }
+      ]
     },
     {
       "id": "kulemaks-invitation",
@@ -2183,15 +2183,6 @@
         }
       },
       "icon": "/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQ3VycmVuY3kvS3VsZW1ha3NJbnZpdGF0aW9uIiwic2NhbGUiOjEsInJlYWxtIjoicG9lMiJ9XQ/c7e6e86681/KulemaksInvitation.png",
-      "spark": [
-        2189.54,
-        2332.06,
-        2179.18,
-        1867.26,
-        2138.3,
-        7739.02,
-        8851.11
-      ],
       "band": {
         "ex": [
           105,
@@ -2204,6 +2195,15 @@
           134
         ]
       },
+      "spark": [
+        2189.54,
+        2332.06,
+        2179.18,
+        1867.26,
+        2138.3,
+        7739.02,
+        8851.11
+      ],
       "seen": [
         2,
         12,
@@ -2233,15 +2233,6 @@
         }
       },
       "icon": "/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQ3VycmVuY3kvT21lbnMvT21lbk9uQ2hhb3NNYXBNb25zdGVyRWZmZWN0aXZlbmVzcyIsInNjYWxlIjoxLCJyZWFsbSI6InBvZTIifV0/1dc9f3dea9/OmenOnChaosMapMonsterEffectiveness.png",
-      "spark": [
-        253.01,
-        354.717,
-        353.183,
-        305.155,
-        331.194,
-        1456.14,
-        536.817
-      ],
       "band": {
         "cha": [
           1.5,
@@ -2259,6 +2250,15 @@
           2
         ]
       },
+      "spark": [
+        253.01,
+        354.717,
+        353.183,
+        305.155,
+        331.194,
+        1456.14,
+        536.817
+      ],
       "seen": [
         9,
         12,
@@ -2284,13 +2284,6 @@
         }
       },
       "icon": "/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvR2Vtcy9OZXcvTmV3U3VwcG9ydC9MaW5lYWdlL0xpbmVhZ2VLYWxpc2FDaG9ydXMiLCJzY2FsZSI6MSwicmVhbG0iOiJwb2UyIn1d/1d60b0db2f/LineageKalisaChorus.png",
-      "spark": [
-        496.623,
-        419.526,
-        392.512,
-        424.204,
-        980.796
-      ],
       "band": {
         "ex": [
           100,
@@ -2303,6 +2296,13 @@
           2
         ]
       },
+      "spark": [
+        496.623,
+        419.526,
+        392.512,
+        424.204,
+        980.796
+      ],
       "seen": [
         0,
         12,
@@ -2332,15 +2332,6 @@
         }
       },
       "icon": "/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQ3VycmVuY3kvQWJ5c3MvUHJlc2VydmVkSmF3Ym9uZSIsInNjYWxlIjoxLCJyZWFsbSI6InBvZTIifV0/2bb7939b21/PreservedJawbone.png",
-      "spark": [
-        13.7068,
-        20.0369,
-        7.49246,
-        6.88129,
-        11.3873,
-        87.1223,
-        144.491
-      ],
       "band": {
         "ex": [
           1,
@@ -2358,6 +2349,15 @@
           10
         ]
       },
+      "spark": [
+        13.7068,
+        20.0369,
+        7.49246,
+        6.88129,
+        11.3873,
+        87.1223,
+        144.491
+      ],
       "seen": [
         5,
         12,
@@ -2387,15 +2387,6 @@
         }
       },
       "icon": "/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQ3VycmVuY3kvRXhwZWRpdGlvbjIvUmVmaW5lZFZlcmlzaXVtIiwic2NhbGUiOjEsInJlYWxtIjoicG9lMiJ9XQ/35616acb9f/RefinedVerisium.png",
-      "spark": [
-        0.191871,
-        0.191392,
-        0.19464,
-        0.209893,
-        0.168789,
-        0.160225,
-        0.137046
-      ],
       "band": {
         "ex": [
           0.01,
@@ -2413,6 +2404,15 @@
           5473
         ]
       },
+      "spark": [
+        0.191871,
+        0.191392,
+        0.19464,
+        0.209893,
+        0.168789,
+        0.160225,
+        0.137046
+      ],
       "seen": [
         2,
         12,
@@ -2442,15 +2442,6 @@
         }
       },
       "icon": "/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQ3VycmVuY3kvQ3VycmVuY3lGbGFza1F1YWxpdHkiLCJzY2FsZSI6MSwicmVhbG0iOiJwb2UyIn1d/1cec279e01/CurrencyFlaskQuality.png",
-      "spark": [
-        20.5228,
-        21.7364,
-        38.0126,
-        19.5948,
-        12.0415,
-        34.4894,
-        33.0578
-      ],
       "band": {
         "cha": [
           0.75,
@@ -2468,6 +2459,15 @@
           20
         ]
       },
+      "spark": [
+        20.5228,
+        21.7364,
+        38.0126,
+        19.5948,
+        12.0415,
+        34.4894,
+        33.0578
+      ],
       "seen": [
         1,
         12,
@@ -2489,6 +2489,13 @@
         }
       },
       "icon": "/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQ3VycmVuY3kvRXhwZWRpdGlvbjIvVWh0cmVkQ3Jlc3QiLCJzY2FsZSI6MSwicmVhbG0iOiJwb2UyIn1d/273a9b8731/UhtredCrest.png",
+      "band": {
+        "ex": [
+          5,
+          5,
+          16
+        ]
+      },
       "spark": [
         97.1981,
         94.4313,
@@ -2497,14 +2504,7 @@
         60.3586,
         127.083,
         126.326
-      ],
-      "band": {
-        "ex": [
-          5,
-          5,
-          16
-        ]
-      }
+      ]
     },
     {
       "id": "chayulas-catalyst",
@@ -2525,15 +2525,6 @@
         }
       },
       "icon": "/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQ3VycmVuY3kvQnJlYWNoL0JyZWFjaENhdGFseXN0Q2hhb3MiLCJzY2FsZSI6MSwicmVhbG0iOiJwb2UyIn1d/c80d8d7b1b/BreachCatalystChaos.png",
-      "spark": [
-        86.6699,
-        193.359,
-        92.9133,
-        152.342,
-        316.713,
-        591.472,
-        367.585
-      ],
       "band": {
         "div": [
           0.5,
@@ -2546,6 +2537,15 @@
           37
         ]
       },
+      "spark": [
+        86.6699,
+        193.359,
+        92.9133,
+        152.342,
+        316.713,
+        591.472,
+        367.585
+      ],
       "seen": [
         8,
         12,
@@ -2567,6 +2567,13 @@
         }
       },
       "icon": "/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvR2Vtcy9VbmN1dFN1cHBvcnRHZW0iLCJzY2FsZSI6MSwicmVhbG0iOiJwb2UyIn1d/d1ffe1c951/UncutSupportGem.png",
+      "band": {
+        "ex": [
+          1,
+          50,
+          19
+        ]
+      },
       "spark": [
         3.43233,
         119.01,
@@ -2575,14 +2582,7 @@
         341.29,
         330.89,
         451.979
-      ],
-      "band": {
-        "ex": [
-          1,
-          50,
-          19
-        ]
-      }
+      ]
     },
     {
       "id": "whetstone",
@@ -2603,15 +2603,6 @@
         }
       },
       "icon": "/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQ3VycmVuY3kvQ3VycmVuY3lXZWFwb25RdWFsaXR5Iiwic2NhbGUiOjEsInJlYWxtIjoicG9lMiJ9XQ/18715ea7be/CurrencyWeaponQuality.png",
-      "spark": [
-        5.20915,
-        8.0706,
-        10.953,
-        5.89861,
-        9.84909,
-        13.3271,
-        6.65016
-      ],
       "band": {
         "cha": [
           0.166667,
@@ -2624,6 +2615,15 @@
           257
         ]
       },
+      "spark": [
+        5.20915,
+        8.0706,
+        10.953,
+        5.89861,
+        9.84909,
+        13.3271,
+        6.65016
+      ],
       "seen": [
         0,
         12,
@@ -2653,15 +2653,6 @@
         }
       },
       "icon": "/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQ3VycmVuY3kvT21lbnMvT21lbk9uQ2hhb3NNYXBQYWNrU2l6ZSIsInNjYWxlIjoxLCJyZWFsbSI6InBvZTIifV0/9ea6c86009/OmenOnChaosMapPackSize.png",
-      "spark": [
-        233.048,
-        350.912,
-        389.415,
-        318.849,
-        290.293,
-        780.738,
-        518.89
-      ],
       "band": {
         "cha": [
           3,
@@ -2679,6 +2670,15 @@
           2
         ]
       },
+      "spark": [
+        233.048,
+        350.912,
+        389.415,
+        318.849,
+        290.293,
+        780.738,
+        518.89
+      ],
       "seen": [
         1,
         12,
@@ -2704,15 +2704,6 @@
         }
       },
       "icon": "/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQ3VycmVuY3kvRXNzZW5jZS9CcmVhY2hFc3NlbmNlIiwic2NhbGUiOjEsInJlYWxtIjoicG9lMiJ9XQ/60e81fa5eb/BreachEssence.png",
-      "spark": [
-        2279.52,
-        2539.04,
-        3460.06,
-        1817.24,
-        1701.45,
-        4833.14,
-        3473.27
-      ],
       "band": {
         "div": [
           0.333333,
@@ -2725,6 +2716,15 @@
           1
         ]
       },
+      "spark": [
+        2279.52,
+        2539.04,
+        3460.06,
+        1817.24,
+        1701.45,
+        4833.14,
+        3473.27
+      ],
       "seen": [
         3,
         12,
@@ -2746,6 +2746,13 @@
         }
       },
       "icon": "/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQ3VycmVuY3kvQ3VycmVuY3lVcGdyYWRlVG9NYWdpYyIsInNjYWxlIjoxLCJyZWFsbSI6InBvZTIifV0/2f8e1ff9f8/CurrencyUpgradeToMagic.png",
+      "band": {
+        "ex": [
+          0.0166667,
+          0.0188,
+          2920
+        ]
+      },
       "spark": [
         1.07135,
         0.100747,
@@ -2754,14 +2761,7 @@
         1.94109,
         0.904897,
         0.134775
-      ],
-      "band": {
-        "ex": [
-          0.0166667,
-          0.0188,
-          2920
-        ]
-      }
+      ]
     },
     {
       "id": "perfect-orb-of-augmentation",
@@ -2786,15 +2786,6 @@
         }
       },
       "icon": "/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQ3VycmVuY3kvQ3VycmVuY3lBZGRNb2RUb01hZ2ljIiwic2NhbGUiOjEsInJlYWxtIjoicG9lMiJ9XQ/c8ad0ddc84/CurrencyAddModToMagic.png",
-      "spark": [
-        49.4963,
-        57.3009,
-        73.3697,
-        68.3266,
-        90.9754,
-        227.125,
-        151.475
-      ],
       "band": {
         "cha": [
           1,
@@ -2812,6 +2803,15 @@
           2
         ]
       },
+      "spark": [
+        49.4963,
+        57.3009,
+        73.3697,
+        68.3266,
+        90.9754,
+        227.125,
+        151.475
+      ],
       "seen": [
         5,
         12,
@@ -2833,19 +2833,19 @@
         }
       },
       "icon": "/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvR2Vtcy9OZXcvTmV3U3VwcG9ydC9MaW5lYWdlL0xpbmVhZ2VEamlubiIsInNjYWxlIjoxLCJyZWFsbSI6InBvZTIifV0/62882cee00/LineageDjinn.png",
-      "spark": [
-        200.006,
-        574.924,
-        855.612,
-        35.75
-      ],
       "band": {
         "ex": [
           50,
           50,
           1
         ]
-      }
+      },
+      "spark": [
+        200.006,
+        574.924,
+        855.612,
+        35.75
+      ]
     },
     {
       "id": "ancient-infuser",
@@ -2866,15 +2866,6 @@
         }
       },
       "icon": "/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQ3VycmVuY3kvSW5jdXJzaW9uQ3JhZnRpbmdPcmJzL0luY3Vyc2lvbkFuY2llbnRJbmZ1c2lvbiIsInNjYWxlIjoxLCJyZWFsbSI6InBvZTIifV0/7d23730590/IncursionAncientInfusion.png",
-      "spark": [
-        638.136,
-        1079.98,
-        1153.11,
-        530.619,
-        703.88,
-        3457.57,
-        1915.18
-      ],
       "band": {
         "div": [
           1.5,
@@ -2887,6 +2878,15 @@
           5
         ]
       },
+      "spark": [
+        638.136,
+        1079.98,
+        1153.11,
+        530.619,
+        703.88,
+        3457.57,
+        1915.18
+      ],
       "seen": [
         0,
         12,
@@ -2908,6 +2908,13 @@
         }
       },
       "icon": "/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQ3VycmVuY3kvUnVuZXMvTWFuYVJlY292ZXJ5UnVuZVRpZXIyIiwic2NhbGUiOjEsInJlYWxtIjoicG9lMiJ9XQ/9c6cc572d8/ManaRecoveryRuneTier2.png",
+      "band": {
+        "ex": [
+          45,
+          45,
+          1
+        ]
+      },
       "spark": [
         58.6156,
         66.7066,
@@ -2916,14 +2923,7 @@
         93.4707,
         220.088,
         122.37
-      ],
-      "band": {
-        "ex": [
-          45,
-          45,
-          1
-        ]
-      }
+      ]
     },
     {
       "id": "uncut-skill-gem-1",
@@ -2944,15 +2944,6 @@
         }
       },
       "icon": "/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvR2Vtcy9VbmN1dFNraWxsR2VtIiwic2NhbGUiOjEsInJlYWxtIjoicG9lMiJ9XQ/97f0ceba15/UncutSkillGem.png",
-      "spark": [
-        1884.34,
-        2792.7,
-        3175.29,
-        1464.4,
-        2796.94,
-        10363.2,
-        3253.54
-      ],
       "band": {
         "div": [
           2,
@@ -2965,6 +2956,15 @@
           9
         ]
       },
+      "spark": [
+        1884.34,
+        2792.7,
+        3175.29,
+        1464.4,
+        2796.94,
+        10363.2,
+        3253.54
+      ],
       "seen": [
         2,
         12,
@@ -2990,15 +2990,6 @@
         }
       },
       "icon": "/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQ3VycmVuY3kvQnJlYWNoL0JyZWFjaENhdGFseXN0U3BlZWQiLCJzY2FsZSI6MSwicmVhbG0iOiJwb2UyIn1d/14b5db3c3c/BreachCatalystSpeed.png",
-      "spark": [
-        83.7728,
-        2,
-        65.4862,
-        13.4826,
-        22.3148,
-        53.6942,
-        126.855
-      ],
       "band": {
         "div": [
           0.047619,
@@ -3011,6 +3002,15 @@
           21
         ]
       },
+      "spark": [
+        83.7728,
+        2,
+        65.4862,
+        13.4826,
+        22.3148,
+        53.6942,
+        126.855
+      ],
       "seen": [
         2,
         12,
@@ -3036,15 +3036,6 @@
         }
       },
       "icon": "/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQ3VycmVuY3kvUnVuZXMvTmV3UnVuZTYiLCJzY2FsZSI6MSwicmVhbG0iOiJwb2UyIn1d/677fca20e0/NewRune6.png",
-      "spark": [
-        2090.27,
-        942.883,
-        241.647,
-        250.352,
-        239.529,
-        2144.49,
-        970.498
-      ],
       "band": {
         "div": [
           1,
@@ -3057,6 +3048,15 @@
           2
         ]
       },
+      "spark": [
+        2090.27,
+        942.883,
+        241.647,
+        250.352,
+        239.529,
+        2144.49,
+        970.498
+      ],
       "seen": [
         0,
         12,
@@ -3082,15 +3082,6 @@
         }
       },
       "icon": "/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQ3VycmVuY3kvRXNzZW5jZS9DYXN0ZXJFc3NlbmNlUGVyZmVjdCIsInNjYWxlIjoxLCJyZWFsbSI6InBvZTIifV0/5aa3698010/CasterEssencePerfect.png",
-      "spark": [
-        87.5071,
-        118.736,
-        158.858,
-        109.68,
-        129.144,
-        823.14,
-        236.135
-      ],
       "band": {
         "div": [
           0.333333,
@@ -3103,6 +3094,15 @@
           1
         ]
       },
+      "spark": [
+        87.5071,
+        118.736,
+        158.858,
+        109.68,
+        129.144,
+        823.14,
+        236.135
+      ],
       "seen": [
         0,
         12,
@@ -3132,15 +3132,6 @@
         }
       },
       "icon": "/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQ3VycmVuY3kvT21lbnMvVm9vZG9vT21lbnMyWWVsbG93Iiwic2NhbGUiOjEsInJlYWxtIjoicG9lMiJ9XQ/6d316b47ee/VoodooOmens2Yellow.png",
-      "spark": [
-        244.417,
-        385.157,
-        243.312,
-        226.249,
-        195.222,
-        898.014,
-        629.935
-      ],
       "band": {
         "ex": [
           15,
@@ -3158,6 +3149,15 @@
           190
         ]
       },
+      "spark": [
+        244.417,
+        385.157,
+        243.312,
+        226.249,
+        195.222,
+        898.014,
+        629.935
+      ],
       "seen": [
         8,
         12,
@@ -3187,15 +3187,6 @@
         }
       },
       "icon": "/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQ3VycmVuY3kvRGlzdGlsbGVkRW1vdGlvbnMvRGlzdGlsbGVkUGFyYW5vaWEiLCJzY2FsZSI6MSwicmVhbG0iOiJwb2UyIn1d/279e807e8f/DistilledParanoia.png",
-      "spark": [
-        40,
-        34.0667,
-        31.3722,
-        33.0267,
-        29,
-        46.3113,
-        40.6652
-      ],
       "band": {
         "ex": [
           11,
@@ -3213,6 +3204,15 @@
           22
         ]
       },
+      "spark": [
+        40,
+        34.0667,
+        31.3722,
+        33.0267,
+        29,
+        46.3113,
+        40.6652
+      ],
       "seen": [
         0,
         12,
@@ -3242,15 +3242,6 @@
         }
       },
       "icon": "/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQ3VycmVuY3kvQ3VycmVuY3lSZXJvbGxSYXJlIiwic2NhbGUiOjEsInJlYWxtIjoicG9lMiJ9XQ/c0ca392a78/CurrencyRerollRare.png",
-      "spark": [
-        291.194,
-        283.513,
-        303.907,
-        263.84,
-        269.865,
-        1018.59,
-        521.215
-      ],
       "band": {
         "cha": [
           2,
@@ -3268,6 +3259,15 @@
           3
         ]
       },
+      "spark": [
+        291.194,
+        283.513,
+        303.907,
+        263.84,
+        269.865,
+        1018.59,
+        521.215
+      ],
       "seen": [
         7,
         12,
@@ -3293,14 +3293,6 @@
         }
       },
       "icon": "/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvR2Vtcy9VbmN1dFNraWxsR2VtQnVmZiIsInNjYWxlIjoxLCJyZWFsbSI6InBvZTIifV0/ab25e9aa3b/UncutSkillGemBuff.png",
-      "spark": [
-        2583.48,
-        5,
-        13155.5,
-        0.333333,
-        36025.9,
-        11317.4
-      ],
       "band": {
         "div": [
           35,
@@ -3313,6 +3305,14 @@
           1
         ]
       },
+      "spark": [
+        2583.48,
+        5,
+        13155.5,
+        0.333333,
+        36025.9,
+        11317.4
+      ],
       "seen": [
         2,
         12,
@@ -3338,15 +3338,6 @@
         }
       },
       "icon": "/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvR2Vtcy9VbmN1dFNraWxsR2VtQnVmZiIsInNjYWxlIjoxLCJyZWFsbSI6InBvZTIifV0/ab25e9aa3b/UncutSkillGemBuff.png",
-      "spark": [
-        74.4001,
-        422.737,
-        187.909,
-        99.4643,
-        148.065,
-        185.152,
-        116.464
-      ],
       "band": {
         "div": [
           0.25,
@@ -3359,6 +3350,15 @@
           4
         ]
       },
+      "spark": [
+        74.4001,
+        422.737,
+        187.909,
+        99.4643,
+        148.065,
+        185.152,
+        116.464
+      ],
       "seen": [
         1,
         12,
@@ -3388,15 +3388,6 @@
         }
       },
       "icon": "/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQ3VycmVuY3kvQ3VycmVuY3lVcGdyYWRlVG9VbmlxdWUiLCJzY2FsZSI6MSwicmVhbG0iOiJwb2UyIn1d/93c6cc8d5b/CurrencyUpgradeToUnique.png",
-      "spark": [
-        26.1372,
-        28.8688,
-        34.0445,
-        25.8254,
-        23.0381,
-        136.833,
-        41.6574
-      ],
       "band": {
         "cha": [
           3,
@@ -3414,6 +3405,15 @@
           14
         ]
       },
+      "spark": [
+        26.1372,
+        28.8688,
+        34.0445,
+        25.8254,
+        23.0381,
+        136.833,
+        41.6574
+      ],
       "seen": [
         7,
         12,
@@ -3439,15 +3439,6 @@
         }
       },
       "icon": "/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvR2Vtcy9VbmN1dFNraWxsR2VtQnVmZiIsInNjYWxlIjoxLCJyZWFsbSI6InBvZTIifV0/ab25e9aa3b/UncutSkillGemBuff.png",
-      "spark": [
-        29.3532,
-        89.9133,
-        154.839,
-        61.3302,
-        96.8787,
-        86.0891,
-        48.744
-      ],
       "band": {
         "ex": [
           1,
@@ -3460,6 +3451,15 @@
           78
         ]
       },
+      "spark": [
+        29.3532,
+        89.9133,
+        154.839,
+        61.3302,
+        96.8787,
+        86.0891,
+        48.744
+      ],
       "seen": [
         0,
         12,
@@ -3489,15 +3489,6 @@
         }
       },
       "icon": "/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQ3VycmVuY3kvT21lbnMvT21lbk9uUGVyZmVjdEVzc2VuY2VTdWZmaXgiLCJzY2FsZSI6MSwicmVhbG0iOiJwb2UyIn1d/7ec019819e/OmenOnPerfectEssenceSuffix.png",
-      "spark": [
-        183.847,
-        208.832,
-        254.079,
-        219.833,
-        227.129,
-        1132.25,
-        796.119
-      ],
       "band": {
         "cha": [
           2,
@@ -3515,6 +3506,15 @@
           1
         ]
       },
+      "spark": [
+        183.847,
+        208.832,
+        254.079,
+        219.833,
+        227.129,
+        1132.25,
+        796.119
+      ],
       "seen": [
         5,
         12,
@@ -3536,6 +3536,13 @@
         }
       },
       "icon": "/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQ3VycmVuY3kvRXNzZW5jZS9HcmVhdGVyU3BlZWRFc3NlbmNlIiwic2NhbGUiOjEsInJlYWxtIjoicG9lMiJ9XQ/5a72f95c24/GreaterSpeedEssence.png",
+      "band": {
+        "ex": [
+          10,
+          10,
+          3
+        ]
+      },
       "spark": [
         444.611,
         269.975,
@@ -3544,14 +3551,7 @@
         196.208,
         1466.33,
         403.333
-      ],
-      "band": {
-        "ex": [
-          10,
-          10,
-          3
-        ]
-      }
+      ]
     },
     {
       "id": "uncut-spirit-gem-12",
@@ -3572,15 +3572,6 @@
         }
       },
       "icon": "/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvR2Vtcy9VbmN1dFNraWxsR2VtQnVmZiIsInNjYWxlIjoxLCJyZWFsbSI6InBvZTIifV0/ab25e9aa3b/UncutSkillGemBuff.png",
-      "spark": [
-        537.283,
-        170.788,
-        1211.47,
-        1776.02,
-        0.166667,
-        392.753,
-        216.412
-      ],
       "band": {
         "ex": [
           30,
@@ -3593,6 +3584,15 @@
           7
         ]
       },
+      "spark": [
+        537.283,
+        170.788,
+        1211.47,
+        1776.02,
+        0.166667,
+        392.753,
+        216.412
+      ],
       "seen": [
         0,
         12,
@@ -3618,15 +3618,6 @@
         }
       },
       "icon": "/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQ3VycmVuY3kvT21lbnMvT21lbk9uQWJ5c3NBZGRTdWZmaXhlcyIsInNjYWxlIjoxLCJyZWFsbSI6InBvZTIifV0/93e1dd20ce/OmenOnAbyssAddSuffixes.png",
-      "spark": [
-        41.0641,
-        21.7153,
-        29.7176,
-        30.2716,
-        25.5121,
-        172.119,
-        54.8064
-      ],
       "band": {
         "cha": [
           0.2,
@@ -3639,6 +3630,15 @@
           22
         ]
       },
+      "spark": [
+        41.0641,
+        21.7153,
+        29.7176,
+        30.2716,
+        25.5121,
+        172.119,
+        54.8064
+      ],
       "seen": [
         0,
         12,
@@ -3664,15 +3664,6 @@
         }
       },
       "icon": "/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQ3VycmVuY3kvRXhwZWRpdGlvbjIvTWVkdmVkQ3Jlc3QiLCJzY2FsZSI6MSwicmVhbG0iOiJwb2UyIn1d/75a8fb110a/MedvedCrest.png",
-      "spark": [
-        986.751,
-        786.07,
-        420.514,
-        245.235,
-        356.854,
-        303.198,
-        160.955
-      ],
       "band": {
         "div": [
           0.285714,
@@ -3685,6 +3676,15 @@
           1
         ]
       },
+      "spark": [
+        986.751,
+        786.07,
+        420.514,
+        245.235,
+        356.854,
+        303.198,
+        160.955
+      ],
       "seen": [
         0,
         12,
@@ -3710,15 +3710,6 @@
         }
       },
       "icon": "/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQ3VycmVuY3kvUnVuZXMvRmlyZVJ1bmVUaWVyMiIsInNjYWxlIjoxLCJyZWFsbSI6InBvZTIifV0/2c6986b94c/FireRuneTier2.png",
-      "spark": [
-        11.8844,
-        16.7381,
-        26.5052,
-        27.3988,
-        18.0306,
-        76.6932,
-        51.3976
-      ],
       "band": {
         "div": [
           0.333333,
@@ -3731,6 +3722,15 @@
           6
         ]
       },
+      "spark": [
+        11.8844,
+        16.7381,
+        26.5052,
+        27.3988,
+        18.0306,
+        76.6932,
+        51.3976
+      ],
       "seen": [
         0,
         12,
@@ -3752,6 +3752,13 @@
         }
       },
       "icon": "/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQ3VycmVuY3kvRXNzZW5jZS9EZWZlbmNlc0Vzc2VuY2VQZXJmZWN0Iiwic2NhbGUiOjEsInJlYWxtIjoicG9lMiJ9XQ/dd5b00f215/DefencesEssencePerfect.png",
+      "band": {
+        "ex": [
+          20,
+          20,
+          1
+        ]
+      },
       "spark": [
         218.798,
         101.527,
@@ -3760,14 +3767,7 @@
         255.474,
         431.844,
         180.814
-      ],
-      "band": {
-        "ex": [
-          20,
-          20,
-          1
-        ]
-      }
+      ]
     },
     {
       "id": "chilling-flux",
@@ -3784,6 +3784,13 @@
         }
       },
       "icon": "/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQ3VycmVuY3kvRXhwZWRpdGlvbjIvQXJjYW5lRmx1eENvbGQiLCJzY2FsZSI6MSwicmVhbG0iOiJwb2UyIn1d/8be4ea67ff/ArcaneFluxCold.png",
+      "band": {
+        "ex": [
+          20,
+          20,
+          1
+        ]
+      },
       "spark": [
         1881.83,
         1865.51,
@@ -3792,14 +3799,7 @@
         807.661,
         2351.38,
         1277.79
-      ],
-      "band": {
-        "ex": [
-          20,
-          20,
-          1
-        ]
-      }
+      ]
     },
     {
       "id": "uncut-skill-gem-5",
@@ -3816,6 +3816,13 @@
         }
       },
       "icon": "/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvR2Vtcy9VbmN1dFNraWxsR2VtIiwic2NhbGUiOjEsInJlYWxtIjoicG9lMiJ9XQ/97f0ceba15/UncutSkillGem.png",
+      "band": {
+        "ex": [
+          5,
+          5,
+          4
+        ]
+      },
       "spark": [
         160.107,
         39.1771,
@@ -3824,14 +3831,7 @@
         375.833,
         3817.28,
         1924.34
-      ],
-      "band": {
-        "ex": [
-          5,
-          5,
-          4
-        ]
-      }
+      ]
     },
     {
       "id": "uncut-spirit-gem-4",
@@ -3852,15 +3852,6 @@
         }
       },
       "icon": "/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvR2Vtcy9VbmN1dFNraWxsR2VtQnVmZiIsInNjYWxlIjoxLCJyZWFsbSI6InBvZTIifV0/ab25e9aa3b/UncutSkillGemBuff.png",
-      "spark": [
-        9068.92,
-        15436.6,
-        6545.77,
-        6094.65,
-        6572.33,
-        5686.17,
-        5837.7
-      ],
       "band": {
         "div": [
           12,
@@ -3873,6 +3864,15 @@
           4
         ]
       },
+      "spark": [
+        9068.92,
+        15436.6,
+        6545.77,
+        6094.65,
+        6572.33,
+        5686.17,
+        5837.7
+      ],
       "seen": [
         4,
         12,
@@ -3902,15 +3902,6 @@
         }
       },
       "icon": "/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQ3VycmVuY3kvUnVuZXMvRW5oYW5jZVJ1bmVUaWVyMiIsInNjYWxlIjoxLCJyZWFsbSI6InBvZTIifV0/5fdc6a72ed/EnhanceRuneTier2.png",
-      "spark": [
-        29.4237,
-        51.687,
-        85.6442,
-        75.264,
-        69.8978,
-        78.3597,
-        81.7228
-      ],
       "band": {
         "cha": [
           1,
@@ -3928,6 +3919,15 @@
           38
         ]
       },
+      "spark": [
+        29.4237,
+        51.687,
+        85.6442,
+        75.264,
+        69.8978,
+        78.3597,
+        81.7228
+      ],
       "seen": [
         1,
         12,
@@ -3957,15 +3957,6 @@
         }
       },
       "icon": "/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQ3VycmVuY3kvT21lbnMvT21lbk9uQWJ5c3NBZGRQcmVmaXhlcyIsInNjYWxlIjoxLCJyZWFsbSI6InBvZTIifV0/1c0a646414/OmenOnAbyssAddPrefixes.png",
-      "spark": [
-        44.7267,
-        86.5584,
-        90.2182,
-        46.7047,
-        76.7962,
-        239.044,
-        184.967
-      ],
       "band": {
         "cha": [
           8,
@@ -3983,6 +3974,15 @@
           87
         ]
       },
+      "spark": [
+        44.7267,
+        86.5584,
+        90.2182,
+        46.7047,
+        76.7962,
+        239.044,
+        184.967
+      ],
       "seen": [
         0,
         12,
@@ -4008,15 +4008,6 @@
         }
       },
       "icon": "/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQ3VycmVuY3kvUml0dWFsL1Zvb2Rvb0tpbmdFZmZpZ3kiLCJzY2FsZSI6MSwicmVhbG0iOiJwb2UyIn1d/0b02c113cc/VoodooKingEffigy.png",
-      "spark": [
-        1078,
-        209.061,
-        193.93,
-        179.866,
-        191.889,
-        284.09,
-        172.683
-      ],
       "band": {
         "ex": [
           1,
@@ -4029,6 +4020,15 @@
           15
         ]
       },
+      "spark": [
+        1078,
+        209.061,
+        193.93,
+        179.866,
+        191.889,
+        284.09,
+        172.683
+      ],
       "seen": [
         3,
         12,
@@ -4050,6 +4050,13 @@
         }
       },
       "icon": "/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQ3VycmVuY3kvRXNzZW5jZS9HcmVhdGVyQ2FzdGVyRXNzZW5jZSIsInNjYWxlIjoxLCJyZWFsbSI6InBvZTIifV0/14b7e4c8ef/GreaterCasterEssence.png",
+      "band": {
+        "ex": [
+          15,
+          15,
+          1
+        ]
+      },
       "spark": [
         47.3,
         16.3362,
@@ -4058,14 +4065,7 @@
         100.531,
         366.453,
         59.4755
-      ],
-      "band": {
-        "ex": [
-          15,
-          15,
-          1
-        ]
-      }
+      ]
     },
     {
       "id": "essence-of-electricity",
@@ -4082,18 +4082,18 @@
         }
       },
       "icon": "/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQ3VycmVuY3kvRXNzZW5jZS9MaWdodG5pbmdFc3NlbmNlIiwic2NhbGUiOjEsInJlYWxtIjoicG9lMiJ9XQ/2c3725fdad/LightningEssence.png",
-      "spark": [
-        14,
-        4.04167,
-        28.3615
-      ],
       "band": {
         "ex": [
           15,
           15,
           1
         ]
-      }
+      },
+      "spark": [
+        14,
+        4.04167,
+        28.3615
+      ]
     },
     {
       "id": "uncut-skill-gem-10",
@@ -4118,14 +4118,6 @@
         }
       },
       "icon": "/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvR2Vtcy9VbmN1dFNraWxsR2VtIiwic2NhbGUiOjEsInJlYWxtIjoicG9lMiJ9XQ/97f0ceba15/UncutSkillGem.png",
-      "spark": [
-        228.636,
-        163.397,
-        0.111111,
-        46.8175,
-        94.2563,
-        41.043
-      ],
       "band": {
         "cha": [
           0.5,
@@ -4143,6 +4135,14 @@
           16
         ]
       },
+      "spark": [
+        228.636,
+        163.397,
+        0.111111,
+        46.8175,
+        94.2563,
+        41.043
+      ],
       "seen": [
         0,
         12,
@@ -4164,6 +4164,13 @@
         }
       },
       "icon": "/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvR2Vtcy9VbmN1dFNraWxsR2VtQnVmZiIsInNjYWxlIjoxLCJyZWFsbSI6InBvZTIifV0/ab25e9aa3b/UncutSkillGemBuff.png",
+      "band": {
+        "ex": [
+          12,
+          12,
+          1
+        ]
+      },
       "spark": [
         2082.26,
         17116.4,
@@ -4171,14 +4178,7 @@
         574.924,
         9671.51,
         3061.55
-      ],
-      "band": {
-        "ex": [
-          12,
-          12,
-          1
-        ]
-      }
+      ]
     },
     {
       "id": "uncut-support-gem-2",
@@ -4195,6 +4195,13 @@
         }
       },
       "icon": "/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvR2Vtcy9VbmN1dFN1cHBvcnRHZW0iLCJzY2FsZSI6MSwicmVhbG0iOiJwb2UyIn1d/d1ffe1c951/UncutSupportGem.png",
+      "band": {
+        "ex": [
+          0.909091,
+          0.909091,
+          11
+        ]
+      },
       "spark": [
         102.197,
         443.51,
@@ -4203,14 +4210,7 @@
         22.3182,
         24.3058,
         45.3377
-      ],
-      "band": {
-        "ex": [
-          0.909091,
-          0.909091,
-          11
-        ]
-      }
+      ]
     },
     {
       "id": "zalatls-soul-core-of-insulation",
@@ -4227,20 +4227,20 @@
         }
       },
       "icon": "/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQ3VycmVuY3kvU291bENvcmVzL05ld1NvdWxDb3JlTGlnaHRuaW5nIiwic2NhbGUiOjEsInJlYWxtIjoicG9lMiJ9XQ/80c455f775/NewSoulCoreLightning.png",
-      "spark": [
-        864.053,
-        2151.86,
-        2367.75,
-        8912.32,
-        3796.94
-      ],
       "band": {
         "ex": [
           10,
           10,
           1
         ]
-      }
+      },
+      "spark": [
+        864.053,
+        2151.86,
+        2367.75,
+        8912.32,
+        3796.94
+      ]
     },
     {
       "id": "uncut-spirit-gem-15",
@@ -4261,15 +4261,6 @@
         }
       },
       "icon": "/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvR2Vtcy9VbmN1dFNraWxsR2VtQnVmZiIsInNjYWxlIjoxLCJyZWFsbSI6InBvZTIifV0/ab25e9aa3b/UncutSkillGemBuff.png",
-      "spark": [
-        358.107,
-        313.174,
-        526.005,
-        396.024,
-        371.567,
-        1556.28,
-        1484.19
-      ],
       "band": {
         "div": [
           2,
@@ -4282,6 +4273,15 @@
           1
         ]
       },
+      "spark": [
+        358.107,
+        313.174,
+        526.005,
+        396.024,
+        371.567,
+        1556.28,
+        1484.19
+      ],
       "seen": [
         0,
         12,
@@ -4307,15 +4307,6 @@
         }
       },
       "icon": "/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvR2Vtcy9VbmN1dFNraWxsR2VtIiwic2NhbGUiOjEsInJlYWxtIjoicG9lMiJ9XQ/97f0ceba15/UncutSkillGem.png",
-      "spark": [
-        45.5,
-        212,
-        173.111,
-        284.672,
-        239.26,
-        1068.78,
-        2434.1
-      ],
       "band": {
         "div": [
           1,
@@ -4328,6 +4319,15 @@
           1
         ]
       },
+      "spark": [
+        45.5,
+        212,
+        173.111,
+        284.672,
+        239.26,
+        1068.78,
+        2434.1
+      ],
       "seen": [
         0,
         12,
@@ -4357,15 +4357,6 @@
         }
       },
       "icon": "/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvR2Vtcy9OZXcvTmV3U3VwcG9ydC9MaW5lYWdlL0xpbmVhZ2VNZXJjeSIsInNjYWxlIjoxLCJyZWFsbSI6InBvZTIifV0/38123ca95d/LineageMercy.png",
-      "spark": [
-        220.977,
-        757.077,
-        641.63,
-        269.374,
-        290.872,
-        1873.84,
-        900.035
-      ],
       "band": {
         "cha": [
           9,
@@ -4383,6 +4374,15 @@
           1
         ]
       },
+      "spark": [
+        220.977,
+        757.077,
+        641.63,
+        269.374,
+        290.872,
+        1873.84,
+        900.035
+      ],
       "seen": [
         0,
         12,
@@ -4408,15 +4408,6 @@
         }
       },
       "icon": "/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQ3VycmVuY3kvQ3VycmVuY3lBZGRNb2RUb01hZ2ljIiwic2NhbGUiOjEsInJlYWxtIjoicG9lMiJ9XQ/c8ad0ddc84/CurrencyAddModToMagic.png",
-      "spark": [
-        1.20153,
-        2.46101,
-        0.876881,
-        62.7123,
-        0.920264,
-        0.317293,
-        0.168224
-      ],
       "band": {
         "div": [
           0.003,
@@ -4428,7 +4419,16 @@
           0.01,
           10600
         ]
-      }
+      },
+      "spark": [
+        1.20153,
+        2.46101,
+        0.876881,
+        62.7123,
+        0.920264,
+        0.317293,
+        0.168224
+      ]
     },
     {
       "id": "greater-essence-of-electricity",
@@ -4449,14 +4449,6 @@
         }
       },
       "icon": "/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQ3VycmVuY3kvRXNzZW5jZS9HcmVhdGVyTGlnaHRuaW5nRXNzZW5jZSIsInNjYWxlIjoxLCJyZWFsbSI6InBvZTIifV0/c6df464bb9/GreaterLightningEssence.png",
-      "spark": [
-        20,
-        210.367,
-        1,
-        9,
-        199.526,
-        113.818
-      ],
       "band": {
         "cha": [
           5,
@@ -4469,6 +4461,14 @@
           1
         ]
       },
+      "spark": [
+        20,
+        210.367,
+        1,
+        9,
+        199.526,
+        113.818
+      ],
       "seen": [
         0,
         12,
@@ -4490,6 +4490,13 @@
         }
       },
       "icon": "/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvR2Vtcy9OZXcvTmV3U3VwcG9ydC9MaW5lYWdlL0xpbmVhZ2VWaWxlbnRhIiwic2NhbGUiOjEsInJlYWxtIjoicG9lMiJ9XQ/abda900f3c/LineageVilenta.png",
+      "band": {
+        "ex": [
+          1,
+          1,
+          9
+        ]
+      },
       "spark": [
         227.134,
         488.029,
@@ -4498,14 +4505,7 @@
         101.83,
         323.9,
         206.888
-      ],
-      "band": {
-        "ex": [
-          1,
-          1,
-          9
-        ]
-      }
+      ]
     },
     {
       "id": "greater-essence-of-ice",
@@ -4526,14 +4526,6 @@
         }
       },
       "icon": "/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQ3VycmVuY3kvRXNzZW5jZS9HcmVhdGVyQ29sZEVzc2VuY2UiLCJzY2FsZSI6MSwicmVhbG0iOiJwb2UyIn1d/e5224bace0/GreaterColdEssence.png",
-      "spark": [
-        25,
-        25,
-        25,
-        75.2407,
-        8.30159,
-        214.207
-      ],
       "band": {
         "cha": [
           5,
@@ -4546,6 +4538,14 @@
           1
         ]
       },
+      "spark": [
+        25,
+        25,
+        25,
+        75.2407,
+        8.30159,
+        214.207
+      ],
       "seen": [
         0,
         12,
@@ -4571,15 +4571,6 @@
         }
       },
       "icon": "/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvR2Vtcy9VbmN1dFNraWxsR2VtIiwic2NhbGUiOjEsInJlYWxtIjoicG9lMiJ9XQ/97f0ceba15/UncutSkillGem.png",
-      "spark": [
-        457.272,
-        1,
-        1047.71,
-        63.098,
-        767.601,
-        274.672,
-        332.264
-      ],
       "band": {
         "div": [
           0.387097,
@@ -4592,6 +4583,15 @@
           11
         ]
       },
+      "spark": [
+        457.272,
+        1,
+        1047.71,
+        63.098,
+        767.601,
+        274.672,
+        332.264
+      ],
       "seen": [
         0,
         12,
@@ -4617,15 +4617,6 @@
         }
       },
       "icon": "/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvR2Vtcy9VbmN1dFNraWxsR2VtIiwic2NhbGUiOjEsInJlYWxtIjoicG9lMiJ9XQ/97f0ceba15/UncutSkillGem.png",
-      "spark": [
-        1.69203,
-        5.63878,
-        10.231,
-        1.71404,
-        3.08868,
-        6.21133,
-        3.62909
-      ],
       "band": {
         "div": [
           0.0125,
@@ -4638,6 +4629,15 @@
           120
         ]
       },
+      "spark": [
+        1.69203,
+        5.63878,
+        10.231,
+        1.71404,
+        3.08868,
+        6.21133,
+        3.62909
+      ],
       "seen": [
         0,
         12,
@@ -4663,15 +4663,6 @@
         }
       },
       "icon": "/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvR2Vtcy9OZXcvTmV3U3VwcG9ydC9MaW5lYWdlL0xpbmVhZ2VBcm1vdXJCcmVhayIsInNjYWxlIjoxLCJyZWFsbSI6InBvZTIifV0/821e3c1334/LineageArmourBreak.png",
-      "spark": [
-        194.047,
-        157.542,
-        348.776,
-        250.785,
-        209.419,
-        300.791,
-        165.022
-      ],
       "band": {
         "cha": [
           10,
@@ -4684,6 +4675,15 @@
           5
         ]
       },
+      "spark": [
+        194.047,
+        157.542,
+        348.776,
+        250.785,
+        209.419,
+        300.791,
+        165.022
+      ],
       "seen": [
         0,
         12,
@@ -4705,20 +4705,20 @@
         }
       },
       "icon": "/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQ3VycmVuY3kvUnVuZXMvRmlyZVJ1bmUiLCJzY2FsZSI6MSwicmVhbG0iOiJwb2UyIn1d/eeabf0e7a0/FireRune.png",
-      "spark": [
-        8.5,
-        8.5,
-        6.75,
-        34.4057,
-        708.679
-      ],
       "band": {
         "ex": [
           6,
           6,
           1
         ]
-      }
+      },
+      "spark": [
+        8.5,
+        8.5,
+        6.75,
+        34.4057,
+        708.679
+      ]
     },
     {
       "id": "greater-glacial-rune",
@@ -4739,15 +4739,6 @@
         }
       },
       "icon": "/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQ3VycmVuY3kvUnVuZXMvQ29sZFJ1bmVUaWVyMiIsInNjYWxlIjoxLCJyZWFsbSI6InBvZTIifV0/9770dc929d/ColdRuneTier2.png",
-      "spark": [
-        9.02289,
-        44.2232,
-        62.2914,
-        53.0871,
-        53.3408,
-        69.7447,
-        26.0777
-      ],
       "band": {
         "div": [
           0.111111,
@@ -4760,6 +4751,15 @@
           6
         ]
       },
+      "spark": [
+        9.02289,
+        44.2232,
+        62.2914,
+        53.0871,
+        53.3408,
+        69.7447,
+        26.0777
+      ],
       "seen": [
         0,
         12,
@@ -4785,15 +4785,6 @@
         }
       },
       "icon": "/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQ3VycmVuY3kvQWJ5c3MvUHJlc2VydmVkUmlicyIsInNjYWxlIjoxLCJyZWFsbSI6InBvZTIifV0/3676729ba0/PreservedRibs.png",
-      "spark": [
-        72.7418,
-        67.2187,
-        52.7545,
-        63.6686,
-        64.0589,
-        117.15,
-        133.784
-      ],
       "band": {
         "cha": [
           2,
@@ -4806,6 +4797,15 @@
           4
         ]
       },
+      "spark": [
+        72.7418,
+        67.2187,
+        52.7545,
+        63.6686,
+        64.0589,
+        117.15,
+        133.784
+      ],
       "seen": [
         0,
         12,
@@ -4827,6 +4827,13 @@
         }
       },
       "icon": "/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvR2Vtcy9VbmN1dFN1cHBvcnRHZW0iLCJzY2FsZSI6MSwicmVhbG0iOiJwb2UyIn1d/d1ffe1c951/UncutSupportGem.png",
+      "band": {
+        "ex": [
+          0.227273,
+          0.227273,
+          22
+        ]
+      },
       "spark": [
         137.929,
         60.6415,
@@ -4835,14 +4842,7 @@
         29.8752,
         6.17061,
         9.39382
-      ],
-      "band": {
-        "ex": [
-          0.227273,
-          0.227273,
-          22
-        ]
-      }
+      ]
     },
     {
       "id": "greater-essence-of-abrasion",
@@ -4863,15 +4863,6 @@
         }
       },
       "icon": "/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQ3VycmVuY3kvRXNzZW5jZS9HcmVhdGVyUGh5c2ljYWxFc3NlbmNlIiwic2NhbGUiOjEsInJlYWxtIjoicG9lMiJ9XQ/a28c932def/GreaterPhysicalEssence.png",
-      "spark": [
-        58.6223,
-        63.3687,
-        69.7359,
-        53.6699,
-        100.982,
-        1535.65,
-        888.952
-      ],
       "band": {
         "cha": [
           14,
@@ -4884,6 +4875,15 @@
           1
         ]
       },
+      "spark": [
+        58.6223,
+        63.3687,
+        69.7359,
+        53.6699,
+        100.982,
+        1535.65,
+        888.952
+      ],
       "seen": [
         0,
         12,
@@ -4905,20 +4905,20 @@
         }
       },
       "icon": "/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQ3VycmVuY3kvRXNzZW5jZS9BdHRyaWJ1dGVFc3NlbmNlUGVyZmVjdCIsInNjYWxlIjoxLCJyZWFsbSI6InBvZTIifV0/ed201cbcb3/AttributeEssencePerfect.png",
-      "spark": [
-        69.3356,
-        23.9462,
-        18.8512,
-        80.3868,
-        14.4977
-      ],
       "band": {
         "ex": [
           5,
           5,
           1
         ]
-      }
+      },
+      "spark": [
+        69.3356,
+        23.9462,
+        18.8512,
+        80.3868,
+        14.4977
+      ]
     },
     {
       "id": "wisdom",
@@ -4935,6 +4935,13 @@
         }
       },
       "icon": "/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQ3VycmVuY3kvQ3VycmVuY3lJZGVudGlmaWNhdGlvbiIsInNjYWxlIjoxLCJyZWFsbSI6InBvZTIifV0/884f7bc58b/CurrencyIdentification.png",
+      "band": {
+        "ex": [
+          0.003003,
+          0.003003,
+          999
+        ]
+      },
       "spark": [
         0.82904,
         0.00625,
@@ -4943,14 +4950,7 @@
         0.81876,
         0.0478237,
         0.0330926
-      ],
-      "band": {
-        "ex": [
-          0.003003,
-          0.003003,
-          999
-        ]
-      }
+      ]
     },
     {
       "id": "uncut-support-gem-3",
@@ -4971,15 +4971,6 @@
         }
       },
       "icon": "/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvR2Vtcy9VbmN1dFN1cHBvcnRHZW0iLCJzY2FsZSI6MSwicmVhbG0iOiJwb2UyIn1d/d1ffe1c951/UncutSupportGem.png",
-      "spark": [
-        115.007,
-        106.37,
-        64.6207,
-        76.9091,
-        90.8238,
-        18.2217,
-        18.514
-      ],
       "band": {
         "cha": [
           0.333333,
@@ -4992,6 +4983,15 @@
           75
         ]
       },
+      "spark": [
+        115.007,
+        106.37,
+        64.6207,
+        76.9091,
+        90.8238,
+        18.2217,
+        18.514
+      ],
       "seen": [
         0,
         12,
@@ -5021,15 +5021,6 @@
         }
       },
       "icon": "/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQ3VycmVuY3kvT21lbnMvT21lbk9uQ2hhb3NNYXBJdGVtUXVhbnRpdHkiLCJzY2FsZSI6MSwicmVhbG0iOiJwb2UyIn1d/dcd21d0252/OmenOnChaosMapItemQuantity.png",
-      "spark": [
-        98.1669,
-        104.782,
-        126.086,
-        104.153,
-        95.2227,
-        353.599,
-        273.469
-      ],
       "band": {
         "cha": [
           1,
@@ -5047,6 +5038,15 @@
           1
         ]
       },
+      "spark": [
+        98.1669,
+        104.782,
+        126.086,
+        104.153,
+        95.2227,
+        353.599,
+        273.469
+      ],
       "seen": [
         3,
         12,
@@ -5072,15 +5072,6 @@
         }
       },
       "icon": "/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvR2Vtcy9VbmN1dFNraWxsR2VtIiwic2NhbGUiOjEsInJlYWxtIjoicG9lMiJ9XQ/97f0ceba15/UncutSkillGem.png",
-      "spark": [
-        384.903,
-        428.209,
-        202.257,
-        135.227,
-        154.801,
-        209.901,
-        297.537
-      ],
       "band": {
         "cha": [
           2,
@@ -5093,6 +5084,15 @@
           17
         ]
       },
+      "spark": [
+        384.903,
+        428.209,
+        202.257,
+        135.227,
+        154.801,
+        209.901,
+        297.537
+      ],
       "seen": [
         0,
         12,
@@ -5114,6 +5114,13 @@
         }
       },
       "icon": "/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvR2Vtcy9VbmN1dFNraWxsR2VtIiwic2NhbGUiOjEsInJlYWxtIjoicG9lMiJ9XQ/97f0ceba15/UncutSkillGem.png",
+      "band": {
+        "ex": [
+          1,
+          1,
+          2
+        ]
+      },
       "spark": [
         48,
         62.2559,
@@ -5121,14 +5128,7 @@
         45.5,
         35.6299,
         125.846
-      ],
-      "band": {
-        "ex": [
-          1,
-          1,
-          2
-        ]
-      }
+      ]
     },
     {
       "id": "tacatis-ire",
@@ -5145,20 +5145,20 @@
         }
       },
       "icon": "/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvR2Vtcy9OZXcvTmV3U3VwcG9ydC9MaW5lYWdlL0xpbmVhZ2VUYWNhdGkiLCJzY2FsZSI6MSwicmVhbG0iOiJwb2UyIn1d/d5ded1baa6/LineageTacati.png",
-      "spark": [
-        20.2738,
-        1,
-        1,
-        53.4891,
-        25.509
-      ],
       "band": {
         "ex": [
           1,
           1,
           2
         ]
-      }
+      },
+      "spark": [
+        20.2738,
+        1,
+        1,
+        53.4891,
+        25.509
+      ]
     },
     {
       "id": "uncut-skill-gem-19",
@@ -5183,15 +5183,6 @@
         }
       },
       "icon": "/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvR2Vtcy9VbmN1dFNraWxsR2VtIiwic2NhbGUiOjEsInJlYWxtIjoicG9lMiJ9XQ/97f0ceba15/UncutSkillGem.png",
-      "spark": [
-        84.0334,
-        87.8107,
-        82.9453,
-        40.3692,
-        62.467,
-        54.5162,
-        64.5385
-      ],
       "band": {
         "cha": [
           1,
@@ -5209,6 +5200,15 @@
           25
         ]
       },
+      "spark": [
+        84.0334,
+        87.8107,
+        82.9453,
+        40.3692,
+        62.467,
+        54.5162,
+        64.5385
+      ],
       "seen": [
         0,
         12,
@@ -5230,6 +5230,13 @@
         }
       },
       "icon": "/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvR2Vtcy9OZXcvTmV3U3VwcG9ydC9MaW5lYWdlL1ZydXVuc0FmdGVybWF0aCIsInNjYWxlIjoxLCJyZWFsbSI6InBvZTIifV0/209e0d5270/VruunsAftermath.png",
+      "band": {
+        "ex": [
+          2,
+          2,
+          1
+        ]
+      },
       "spark": [
         81.6987,
         12.5,
@@ -5237,14 +5244,7 @@
         75,
         566.564,
         51.5929
-      ],
-      "band": {
-        "ex": [
-          2,
-          2,
-          1
-        ]
-      }
+      ]
     },
     {
       "id": "uncut-skill-gem-14",
@@ -5265,15 +5265,6 @@
         }
       },
       "icon": "/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvR2Vtcy9VbmN1dFNraWxsR2VtIiwic2NhbGUiOjEsInJlYWxtIjoicG9lMiJ9XQ/97f0ceba15/UncutSkillGem.png",
-      "spark": [
-        3.5119,
-        0.261111,
-        15.7809,
-        2.97195,
-        5.13161,
-        4.53763,
-        10.312
-      ],
       "band": {
         "div": [
           0.0285714,
@@ -5285,7 +5276,16 @@
           1,
           131
         ]
-      }
+      },
+      "spark": [
+        3.5119,
+        0.261111,
+        15.7809,
+        2.97195,
+        5.13161,
+        4.53763,
+        10.312
+      ]
     },
     {
       "id": "omen-of-the-sovereign",
@@ -5302,6 +5302,13 @@
         }
       },
       "icon": "/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQ3VycmVuY3kvT21lbnMvT21lbk9uQWJ5c3NHdWFyZW50ZWVkTGljaFR5cGVNb2QxIiwic2NhbGUiOjEsInJlYWxtIjoicG9lMiJ9XQ/a4962e6d7b/OmenOnAbyssGuarenteedLichTypeMod1.png",
+      "band": {
+        "ex": [
+          0.166667,
+          0.166667,
+          6
+        ]
+      },
       "spark": [
         17.9152,
         2.90224,
@@ -5310,14 +5317,7 @@
         4.62443,
         10.0209,
         6.7369
-      ],
-      "band": {
-        "ex": [
-          0.166667,
-          0.166667,
-          6
-        ]
-      }
+      ]
     },
     {
       "id": "uncut-skill-gem-16",
@@ -5342,15 +5342,6 @@
         }
       },
       "icon": "/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvR2Vtcy9VbmN1dFNraWxsR2VtIiwic2NhbGUiOjEsInJlYWxtIjoicG9lMiJ9XQ/97f0ceba15/UncutSkillGem.png",
-      "spark": [
-        9.17414,
-        5.09809,
-        0.333333,
-        4.88889,
-        6.10159,
-        55.5659,
-        35.9752
-      ],
       "band": {
         "cha": [
           0.0142857,
@@ -5368,6 +5359,15 @@
           18
         ]
       },
+      "spark": [
+        9.17414,
+        5.09809,
+        0.333333,
+        4.88889,
+        6.10159,
+        55.5659,
+        35.9752
+      ],
       "seen": [
         0,
         12,
@@ -5389,6 +5389,13 @@
         }
       },
       "icon": "/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvR2Vtcy9VbmN1dFNraWxsR2VtIiwic2NhbGUiOjEsInJlYWxtIjoicG9lMiJ9XQ/97f0ceba15/UncutSkillGem.png",
+      "band": {
+        "ex": [
+          0.166667,
+          0.166667,
+          6
+        ]
+      },
       "spark": [
         3.26317,
         43.0699,
@@ -5396,14 +5403,7 @@
         36.609,
         15.6876,
         4.91759
-      ],
-      "band": {
-        "ex": [
-          0.166667,
-          0.166667,
-          6
-        ]
-      }
+      ]
     },
     {
       "id": "greater-storm-rune",
@@ -5424,15 +5424,6 @@
         }
       },
       "icon": "/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQ3VycmVuY3kvUnVuZXMvTGlnaHRuaW5nUnVuZVRpZXIyIiwic2NhbGUiOjEsInJlYWxtIjoicG9lMiJ9XQ/47c9eb3f9e/LightningRuneTier2.png",
-      "spark": [
-        31.609,
-        38.8637,
-        56.3477,
-        42.6605,
-        53.4153,
-        66.6711,
-        45.4601
-      ],
       "band": {
         "div": [
           1,
@@ -5445,6 +5436,15 @@
           14
         ]
       },
+      "spark": [
+        31.609,
+        38.8637,
+        56.3477,
+        42.6605,
+        53.4153,
+        66.6711,
+        45.4601
+      ],
       "seen": [
         2,
         12,
@@ -5470,15 +5470,6 @@
         }
       },
       "icon": "/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQ3VycmVuY3kvUnVuZXMvSW50UnVuZVRpZXIzIiwic2NhbGUiOjEsInJlYWxtIjoicG9lMiJ9XQ/badef31810/IntRuneTier3.png",
-      "spark": [
-        57.9534,
-        94.4137,
-        77.1709,
-        75.6997,
-        54.967,
-        152.384,
-        43.2106
-      ],
       "band": {
         "ex": [
           1,
@@ -5491,6 +5482,15 @@
           2
         ]
       },
+      "spark": [
+        57.9534,
+        94.4137,
+        77.1709,
+        75.6997,
+        54.967,
+        152.384,
+        43.2106
+      ],
       "seen": [
         0,
         12,
@@ -5512,20 +5512,20 @@
         }
       },
       "icon": "/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQ3VycmVuY3kvRXNzZW5jZS9HcmVhdGVyTGlmZUVzc2VuY2UiLCJzY2FsZSI6MSwicmVhbG0iOiJwb2UyIn1d/8906b401fe/GreaterLifeEssence.png",
-      "spark": [
-        191.559,
-        1,
-        1,
-        1,
-        26.8724
-      ],
       "band": {
         "ex": [
           1,
           1,
           1
         ]
-      }
+      },
+      "spark": [
+        191.559,
+        1,
+        1,
+        1,
+        26.8724
+      ]
     },
     {
       "id": "uncut-spirit-gem-10",
@@ -5546,14 +5546,6 @@
         }
       },
       "icon": "/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvR2Vtcy9VbmN1dFNraWxsR2VtQnVmZiIsInNjYWxlIjoxLCJyZWFsbSI6InBvZTIifV0/ab25e9aa3b/UncutSkillGemBuff.png",
-      "spark": [
-        140,
-        914.466,
-        5319.8,
-        16094.8,
-        2744.14,
-        1201.46
-      ],
       "band": {
         "div": [
           4,
@@ -5566,6 +5558,14 @@
           1
         ]
       },
+      "spark": [
+        140,
+        914.466,
+        5319.8,
+        16094.8,
+        2744.14,
+        1201.46
+      ],
       "seen": [
         3,
         12,
@@ -5591,15 +5591,6 @@
         }
       },
       "icon": "/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvR2Vtcy9VbmN1dFNraWxsR2VtIiwic2NhbGUiOjEsInJlYWxtIjoicG9lMiJ9XQ/97f0ceba15/UncutSkillGem.png",
-      "spark": [
-        7.13338,
-        37.5373,
-        0.267556,
-        4.97813,
-        3.23016,
-        31.4137,
-        1.74658
-      ],
       "band": {
         "ex": [
           0.1,
@@ -5612,6 +5603,15 @@
           40
         ]
       },
+      "spark": [
+        7.13338,
+        37.5373,
+        0.267556,
+        4.97813,
+        3.23016,
+        31.4137,
+        1.74658
+      ],
       "seen": [
         0,
         12,
@@ -5633,6 +5633,13 @@
         }
       },
       "icon": "/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvR2Vtcy9OZXcvTmV3U3VwcG9ydC9MaW5lYWdlL0xpbmVhZ2VEYXJlc3NvIiwic2NhbGUiOjEsInJlYWxtIjoicG9lMiJ9XQ/31805870df/LineageDaresso.png",
+      "band": {
+        "ex": [
+          1,
+          1,
+          1
+        ]
+      },
       "spark": [
         176.033,
         180.357,
@@ -5640,14 +5647,7 @@
         113.346,
         115.036,
         120.073
-      ],
-      "band": {
-        "ex": [
-          1,
-          1,
-          1
-        ]
-      }
+      ]
     },
     {
       "id": "siones-temper",
@@ -5668,15 +5668,6 @@
         }
       },
       "icon": "/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvR2Vtcy9OZXcvTmV3U3VwcG9ydC9MaW5lYWdlL1dpbGRzaGFyZHMiLCJzY2FsZSI6MSwicmVhbG0iOiJwb2UyIn1d/6d700adf17/Wildshards.png",
-      "spark": [
-        4534.59,
-        1232.29,
-        3777.88,
-        3414.76,
-        4316.52,
-        6250.13,
-        2507.91
-      ],
       "band": {
         "ex": [
           1,
@@ -5689,6 +5680,15 @@
           5
         ]
       },
+      "spark": [
+        4534.59,
+        1232.29,
+        3777.88,
+        3414.76,
+        4316.52,
+        6250.13,
+        2507.91
+      ],
       "seen": [
         0,
         12,
@@ -5714,15 +5714,6 @@
         }
       },
       "icon": "/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQ3VycmVuY3kvRGlzdGlsbGVkRW1vdGlvbnMvQ29uY2VudHJhdGVkRGlzdGlsbGVkRmVhciIsInNjYWxlIjoxLCJyZWFsbSI6InBvZTIifV0/2c3300fcdf/ConcentratedDistilledFear.png",
-      "spark": [
-        219.595,
-        159.653,
-        210.308,
-        221.673,
-        165.144,
-        1145.12,
-        799.268
-      ],
       "band": {
         "div": [
           0.5,
@@ -5735,6 +5726,15 @@
           1
         ]
       },
+      "spark": [
+        219.595,
+        159.653,
+        210.308,
+        221.673,
+        165.144,
+        1145.12,
+        799.268
+      ],
       "seen": [
         0,
         12,
@@ -5756,20 +5756,20 @@
         }
       },
       "icon": "/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQ3VycmVuY3kvT21lbnMvVm9vZG9vT21lbnM0UHVycGxlIiwic2NhbGUiOjEsInJlYWxtIjoicG9lMiJ9XQ/bed352248c/VoodooOmens4Purple.png",
-      "spark": [
-        2075.4,
-        1273.19,
-        702.348,
-        1602.42,
-        127.531
-      ],
       "band": {
         "ex": [
           1,
           1,
           1
         ]
-      }
+      },
+      "spark": [
+        2075.4,
+        1273.19,
+        702.348,
+        1602.42,
+        127.531
+      ]
     },
     {
       "id": "arakaalis-lust",
@@ -5786,20 +5786,20 @@
         }
       },
       "icon": "/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvR2Vtcy9OZXcvTmV3U3VwcG9ydC9MaW5lYWdlL0xpbmVhZ2VBcmFrYWFsaSIsInNjYWxlIjoxLCJyZWFsbSI6InBvZTIifV0/be37cb2c77/LineageArakaali.png",
-      "spark": [
-        47.9667,
-        21.2918,
-        59.0412,
-        136.85,
-        194.686
-      ],
       "band": {
         "ex": [
           1,
           1,
           1
         ]
-      }
+      },
+      "spark": [
+        47.9667,
+        21.2918,
+        59.0412,
+        136.85,
+        194.686
+      ]
     }
   ]
 }
