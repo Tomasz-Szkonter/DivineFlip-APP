@@ -16,9 +16,9 @@
       "hc": true
     }
   ],
-  "divinePrice": 1410.03,
-  "chaosPrice": 203.625,
-  "epoch": 1796864400,
+  "divinePrice": 2203.01,
+  "chaosPrice": 220,
+  "epoch": 1796868000,
   "rateHist": {
     "div": {
       "7d": [
@@ -29,7 +29,7 @@
         228.404,
         1275.71,
         811.976,
-        945.015
+        987.857
       ],
       "1d": [
         1515.28,
@@ -39,16 +39,16 @@
         763.905,
         1078.99,
         811.909,
-        945.015
+        987.857
       ],
       "6h": [
-        899.822,
         904.291,
         891.259,
         825.069,
         627.015,
         892.798,
-        997.232
+        997.232,
+        1073.54
       ]
     },
     "cha": {
@@ -60,7 +60,7 @@
         93.162,
         214.345,
         140.745,
-        185.676
+        197.117
       ],
       "1d": [
         268.293,
@@ -70,139 +70,139 @@
         123.91,
         196.107,
         156.146,
-        185.676
+        197.117
       ],
       "6h": [
-        161.826,
         155.77,
         162.786,
         163.374,
         142.652,
         167.727,
-        203.625
+        203.625,
+        220
       ]
     }
   },
   "ggg": {
-    "hour": 1796864400,
-    "markets": 809,
-    "mapped": 414,
-    "items": 121,
-    "checked": 543,
-    "verified": 543,
+    "hour": 1796868000,
+    "markets": 732,
+    "mapped": 378,
+    "items": 116,
+    "checked": 513,
+    "verified": 513,
     "rates": {
       "div": [
-        160,
+        900,
         2667,
-        96
+        176
       ],
       "cha": [
-        197,
-        300,
-        32
+        220,
+        220,
+        34
       ]
     }
   },
-  "updated": "2026-12-10T02:10:37.355Z",
+  "updated": "2026-12-10T03:10:37.125Z",
   "source": "github-action",
   "warnings": [
-    "No current league has traded for 51 h (Runes of Aldur — ended?). Showing Standard until a new league starts trading."
+    "No current league has traded for 52 h (Runes of Aldur — ended?). Showing Standard until a new league starts trading."
   ],
   "items": [
     {
-      "id": "gcp",
-      "name": "Gemcutter's Prism",
-      "cat": "currency",
-      "ex": 54.3636,
-      "div": 0.191235,
-      "cha": null,
-      "vol": 44,
+      "id": "omen-of-abyssal-echoes",
+      "name": "Omen of Abyssal Echoes",
+      "cat": "ritual",
+      "ex": 227.588,
+      "div": 0.403427,
+      "cha": 5,
+      "vol": 17,
       "liq": {
         "ex": {
-          "s": 10897,
-          "v": 2392
+          "s": 23758,
+          "v": 3869
         },
         "div": {
-          "s": 11966.8,
-          "v": 48
+          "s": 1462160,
+          "v": 259
+        },
+        "cha": {
+          "s": 0,
+          "v": 105
         }
       },
-      "icon": "/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQ3VycmVuY3kvQ3VycmVuY3lHZW1RdWFsaXR5Iiwic2NhbGUiOjEsInJlYWxtIjoicG9lMiJ9XQ/f4bace18d7/CurrencyGemQuality.png",
+      "icon": "/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQ3VycmVuY3kvT21lbnMvT21lbk9uQWJ5c3NSZXJvbGxPcHRpb25zIiwic2NhbGUiOjEsInJlYWxtIjoicG9lMiJ9XQ/9690f99016/OmenOnAbyssRerollOptions.png",
       "band": {
-        "div": [
-          0.137931,
-          0.2,
-          251
-        ],
         "ex": [
-          24,
-          75,
-          44
+          32,
+          1500,
+          17
+        ],
+        "cha": [
+          5,
+          5,
+          21
+        ],
+        "div": [
+          0.2,
+          1,
+          642
         ]
       },
       "spark": [
-        66.2423,
-        43.34,
-        40.761,
-        46.8889,
-        138.726,
-        98.2896,
-        184.084
+        101.506,
+        91.6961,
+        105.101,
+        87.6043,
+        338.921,
+        335.46,
+        453.336
       ],
       "seen": [
-        6,
+        2,
         12,
-        "ex>div"
+        "ex>cha"
       ]
     },
     {
-      "id": "fracturing-orb",
-      "name": "Fracturing Orb",
-      "cat": "currency",
-      "ex": 2000,
-      "div": 22.6575,
-      "cha": 82,
-      "vol": 1,
+      "id": "uncut-skill-gem-20",
+      "name": "Uncut Skill Gem (Level 20)",
+      "cat": "uncutgems",
+      "ex": 546,
+      "div": 16.5846,
+      "cha": null,
+      "vol": 6,
       "liq": {
         "ex": {
-          "s": 56529,
-          "v": 2000
+          "s": 8343,
+          "v": 3276
         },
         "div": {
-          "s": 47575900,
-          "v": 1654
-        },
-        "cha": {
-          "s": 890045,
-          "v": 82
+          "s": 786906,
+          "v": 1078
         }
       },
-      "icon": "/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQ3VycmVuY3kvRnJhY3R1cmluZ09yYiIsInNjYWxlIjoxLCJyZWFsbSI6InBvZTIifV0/8b85ed1dc2/FracturingOrb.png",
+      "icon": "/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvR2Vtcy9VbmN1dFNraWxsR2VtIiwic2NhbGUiOjEsInJlYWxtIjoicG9lMiJ9XQ/97f0ceba15/UncutSkillGem.png",
       "band": {
-        "cha": [
-          82,
-          82,
-          1
-        ],
         "div": [
+          3,
           20,
-          30,
-          73
+          65
         ],
         "ex": [
-          2000,
-          2000,
-          1
+          546,
+          546,
+          6
         ]
       },
       "spark": [
-        9596.23,
-        10837.7,
-        8362.9,
-        8355.74,
-        27147.1,
-        16972,
-        20814.7
+        1868.17,
+        3246.61,
+        3840.8,
+        4280.97,
+        6279.02,
+        7135.14,
+        13426.4
       ],
       "seen": [
         3,
@@ -211,53 +211,108 @@
       ]
     },
     {
-      "id": "uncut-support-gem-5",
-      "name": "Uncut Support Gem (Level 5)",
-      "cat": "uncutgems",
-      "ex": 17.0174,
-      "div": 0.231687,
-      "cha": 2.19298,
-      "vol": 114,
+      "id": "vaal",
+      "name": "Vaal Orb",
+      "cat": "currency",
+      "ex": 44.3243,
+      "div": 0.0181818,
+      "cha": 0.1,
+      "vol": 50,
       "liq": {
         "ex": {
-          "s": 37661,
-          "v": 10755
+          "s": 1784,
+          "v": 13120
         },
         "div": {
-          "s": 80775.8,
-          "v": 272
+          "s": 17176.7,
+          "v": 7
         },
         "cha": {
-          "s": 5294.25,
-          "v": 250
+          "s": 18700,
+          "v": 5
         }
       },
-      "icon": "/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvR2Vtcy9VbmN1dFN1cHBvcnRHZW0iLCJzY2FsZSI6MSwicmVhbG0iOiJwb2UyIn1d/d1ffe1c951/UncutSupportGem.png",
+      "icon": "/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQ3VycmVuY3kvQ3VycmVuY3lWYWFsIiwic2NhbGUiOjEsInJlYWxtIjoicG9lMiJ9XQ/72bc84396c/CurrencyVaal.png",
       "band": {
         "cha": [
-          0.666667,
-          8,
-          114
+          0.1,
+          0.1,
+          50
         ],
         "div": [
-          0.2,
-          0.25,
-          1174
+          0.0181818,
+          0.0181818,
+          385
         ],
         "ex": [
-          6,
-          180,
-          632
+          8,
+          120,
+          296
         ]
       },
       "spark": [
-        219.538,
-        214.717,
-        215.338,
-        256.534,
-        112.143,
-        174.681,
-        159.059
+        21.5352,
+        19.1394,
+        16.3633,
+        12.8583,
+        14.0154,
+        12.0635,
+        15.4147
+      ],
+      "seen": [
+        6,
+        12,
+        "cha>ex"
+      ]
+    },
+    {
+      "id": "perfect-jewellers-orb",
+      "name": "Perfect Jeweller's Orb",
+      "cat": "currency",
+      "ex": 502,
+      "div": 0.924528,
+      "cha": 16.6316,
+      "vol": 3,
+      "liq": {
+        "ex": {
+          "s": 117315,
+          "v": 1506
+        },
+        "div": {
+          "s": 2280200,
+          "v": 196
+        },
+        "cha": {
+          "s": 179080,
+          "v": 316
+        }
+      },
+      "icon": "/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQ3VycmVuY3kvQ3VycmVuY3lSZXJvbGxTb2NrZXROdW1iZXJzMDMiLCJzY2FsZSI6MSwicmVhbG0iOiJwb2UyIn1d/ac6398e6a0/CurrencyRerollSocketNumbers03.png",
+      "band": {
+        "cha": [
+          16.25,
+          17,
+          19
+        ],
+        "div": [
+          0.333333,
+          1,
+          212
+        ],
+        "ex": [
+          502,
+          502,
+          3
+        ]
+      },
+      "spark": [
+        405.361,
+        542.171,
+        477.445,
+        522.798,
+        1027.23,
+        950.173,
+        804.32
       ],
       "seen": [
         7,
@@ -269,22 +324,22 @@
       "id": "greater-exalted-orb",
       "name": "Greater Exalted Orb",
       "cat": "currency",
-      "ex": 40,
-      "div": 0.0174672,
+      "ex": 39.6923,
+      "div": 0.0651341,
       "cha": 0.5,
-      "vol": 42,
+      "vol": 34,
       "liq": {
         "ex": {
-          "s": 48330,
-          "v": 1680
+          "s": 46650,
+          "v": 1548
         },
         "div": {
-          "s": 3988.93,
-          "v": 8
+          "s": 6441.25,
+          "v": 34
         },
         "cha": {
           "s": 0,
-          "v": 28
+          "v": 17
         }
       },
       "icon": "/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQ3VycmVuY3kvQ3VycmVuY3lBZGRNb2RUb1JhcmUiLCJzY2FsZSI6MSwicmVhbG0iOiJwb2UyIn1d/ad7c366789/CurrencyAddModToRare.png",
@@ -292,17 +347,17 @@
         "cha": [
           0.5,
           0.5,
-          56
+          34
         ],
         "div": [
-          0.01,
+          0.0333333,
           0.0714286,
-          458
+          522
         ],
         "ex": [
+          34,
           40,
-          40,
-          42
+          39
         ]
       },
       "spark": [
@@ -312,620 +367,190 @@
         29.8726,
         65.1254,
         33.9877,
-        29.53
+        43.0975
       ],
       "seen": [
-        0,
-        12,
-        "div>cha"
-      ]
-    },
-    {
-      "id": "uncut-support-gem-4",
-      "name": "Uncut Support Gem (Level 4)",
-      "cat": "uncutgems",
-      "ex": 87.5,
-      "div": null,
-      "cha": null,
-      "vol": 18,
-      "liq": {
-        "ex": {
-          "s": 43,
-          "v": 1575
-        }
-      },
-      "icon": "/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvR2Vtcy9VbmN1dFN1cHBvcnRHZW0iLCJzY2FsZSI6MSwicmVhbG0iOiJwb2UyIn1d/d1ffe1c951/UncutSupportGem.png",
-      "band": {
-        "ex": [
-          5,
-          500,
-          18
-        ]
-      },
-      "spark": [
-        119.01,
-        551.581,
-        652.06,
-        341.29,
-        330.89,
-        433.647,
-        71.8712
-      ]
-    },
-    {
-      "id": "omen-of-abyssal-echoes",
-      "name": "Omen of Abyssal Echoes",
-      "cat": "ritual",
-      "ex": 71.4783,
-      "div": 0.449622,
-      "cha": 11.9545,
-      "vol": 22,
-      "liq": {
-        "ex": {
-          "s": 23656,
-          "v": 1644
-        },
-        "div": {
-          "s": 1348260,
-          "v": 357
-        },
-        "cha": {
-          "s": 0,
-          "v": 263
-        }
-      },
-      "icon": "/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQ3VycmVuY3kvT21lbnMvT21lbk9uQWJ5c3NSZXJvbGxPcHRpb25zIiwic2NhbGUiOjEsInJlYWxtIjoicG9lMiJ9XQ/9690f99016/OmenOnAbyssRerollOptions.png",
-      "band": {
-        "ex": [
-          33,
-          300,
-          23
-        ],
-        "cha": [
-          5,
-          14,
-          22
-        ],
-        "div": [
-          0.2,
-          0.5,
-          794
-        ]
-      },
-      "spark": [
-        101.506,
-        91.6961,
-        105.101,
-        87.6043,
-        338.921,
-        335.46,
-        455.728
-      ],
-      "seen": [
-        2,
-        12,
-        "ex>cha"
-      ]
-    },
-    {
-      "id": "vaal",
-      "name": "Vaal Orb",
-      "cat": "currency",
-      "ex": 11.448,
-      "div": 0.0183486,
-      "cha": 0.0234783,
-      "vol": 125,
-      "liq": {
-        "ex": {
-          "s": 1800,
-          "v": 1431
-        },
-        "div": {
-          "s": 15955.7,
-          "v": 8
-        },
-        "cha": {
-          "s": 19344.4,
-          "v": 27
-        }
-      },
-      "icon": "/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQ3VycmVuY3kvQ3VycmVuY3lWYWFsIiwic2NhbGUiOjEsInJlYWxtIjoicG9lMiJ9XQ/72bc84396c/CurrencyVaal.png",
-      "band": {
-        "cha": [
-          0.02,
-          0.1,
-          1150
-        ],
-        "div": [
-          0.0181818,
-          0.0185185,
-          436
-        ],
-        "ex": [
-          1,
-          120,
-          125
-        ]
-      },
-      "spark": [
-        21.5352,
-        19.1394,
-        16.3633,
-        12.8583,
-        14.0154,
-        12.0635,
-        8.25562
-      ],
-      "seen": [
-        4,
-        12,
-        "cha>div"
-      ]
-    },
-    {
-      "id": "omen-of-resurgence",
-      "name": "Omen of Resurgence",
-      "cat": "ritual",
-      "ex": 66.3333,
-      "div": 0.037037,
-      "cha": null,
-      "vol": 18,
-      "liq": {
-        "ex": {
-          "s": 2974,
-          "v": 1194
-        },
-        "div": {
-          "s": 17950.2,
-          "v": 6
-        }
-      },
-      "icon": "/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQ3VycmVuY3kvT21lbnMvVm9vZG9vT21lbnMyQmx1ZSIsInNjYWxlIjoxLCJyZWFsbSI6InBvZTIifV0/044d5086da/VoodooOmens2Blue.png",
-      "band": {
-        "div": [
-          0.0204082,
-          0.2,
-          162
-        ],
-        "ex": [
-          8,
-          195,
-          18
-        ]
-      },
-      "spark": [
-        99.716,
-        54.1207,
-        73.0886,
-        90.0807,
-        159.241,
-        127.332,
-        137.764
-      ],
-      "seen": [
-        2,
-        12,
-        "div>ex"
-      ]
-    },
-    {
-      "id": "perfect-orb-of-transmutation",
-      "name": "Perfect Orb of Transmutation",
-      "cat": "currency",
-      "ex": 1111,
-      "div": 0.04,
-      "cha": 1,
-      "vol": 1,
-      "liq": {
-        "ex": {
-          "s": 0,
-          "v": 1111
-        },
-        "div": {
-          "s": 0,
-          "v": 8
-        },
-        "cha": {
-          "s": 0,
-          "v": 3
-        }
-      },
-      "icon": "/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQ3VycmVuY3kvQ3VycmVuY3lVcGdyYWRlVG9NYWdpYyIsInNjYWxlIjoxLCJyZWFsbSI6InBvZTIifV0/2f8e1ff9f8/CurrencyUpgradeToMagic.png",
-      "band": {
-        "cha": [
-          1,
-          1,
-          3
-        ],
-        "div": [
-          0.04,
-          0.04,
-          200
-        ],
-        "ex": [
-          1111,
-          1111,
-          1
-        ]
-      },
-      "spark": [
-        33.2193,
-        26.396,
-        23.1186,
-        36.7424,
-        68.2635,
-        69.2534,
-        41.3949
-      ],
-      "seen": [
-        0,
-        12,
-        "div>ex"
-      ]
-    },
-    {
-      "id": "scrap",
-      "name": "Armourer's Scrap",
-      "cat": "currency",
-      "ex": 5.21354,
-      "div": 0.004,
-      "cha": 0.019337,
-      "vol": 192,
-      "liq": {
-        "ex": {
-          "s": 54,
-          "v": 1001
-        },
-        "div": {
-          "s": 0,
-          "v": 36
-        },
-        "cha": {
-          "s": 0,
-          "v": 7
-        }
-      },
-      "icon": "/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQ3VycmVuY3kvQ3VycmVuY3lBcm1vdXJRdWFsaXR5Iiwic2NhbGUiOjEsInJlYWxtIjoicG9lMiJ9XQ/d5868f596d/CurrencyArmourQuality.png",
-      "band": {
-        "cha": [
-          0.0192926,
-          0.0196078,
-          362
-        ],
-        "div": [
-          0.004,
-          0.004,
-          9000
-        ],
-        "ex": [
-          0.1,
-          9.5,
-          192
-        ]
-      },
-      "spark": [
-        10.9263,
-        10.7357,
-        6.90179,
-        7.8086,
-        4.71978,
-        3.27965,
-        3.82179
-      ],
-      "seen": [
-        0,
-        12,
-        "cha>div"
-      ]
-    },
-    {
-      "id": "omen-of-bartering",
-      "name": "Omen of Bartering",
-      "cat": "ritual",
-      "ex": 125.714,
-      "div": 0.711258,
-      "cha": null,
-      "vol": 7,
-      "liq": {
-        "ex": {
-          "s": 40148,
-          "v": 880
-        },
-        "div": {
-          "s": 2456180,
-          "v": 537
-        }
-      },
-      "icon": "/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQ3VycmVuY3kvT21lbnMvT21lblNlbGxWZW5kb3JSYW5kb21pc2UiLCJzY2FsZSI6MSwicmVhbG0iOiJwb2UyIn1d/12ef99da8b/OmenSellVendorRandomise.png",
-      "band": {
-        "div": [
-          0.333333,
-          0.769231,
-          755
-        ],
-        "ex": [
-          125,
-          130,
-          7
-        ]
-      },
-      "spark": [
-        168.289,
-        265.417,
-        314.094,
-        260.724,
-        783.401,
-        567.836,
-        596.585
-      ],
-      "seen": [
-        11,
+        3,
         12,
         "ex>div"
       ]
     },
     {
-      "id": "annul",
-      "name": "Orb of Annulment",
-      "cat": "currency",
-      "ex": 84.4286,
-      "div": 0.155745,
-      "cha": 3.63158,
-      "vol": 7,
+      "id": "uncut-support-gem-5",
+      "name": "Uncut Support Gem (Level 5)",
+      "cat": "uncutgems",
+      "ex": 23.7694,
+      "div": 0.241961,
+      "cha": 8.55357,
+      "vol": 56,
       "liq": {
         "ex": {
-          "s": 52646,
-          "v": 591
+          "s": 38275,
+          "v": 14737
         },
         "div": {
-          "s": 2507040,
-          "v": 530
+          "s": 110575,
+          "v": 301
         },
         "cha": {
-          "s": 12217.5,
-          "v": 69
+          "s": 5940,
+          "v": 479
         }
       },
-      "icon": "/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQ3VycmVuY3kvQW5udWxsT3JiIiwic2NhbGUiOjEsInJlYWxtIjoicG9lMiJ9XQ/2daba8ccca/AnnullOrb.png",
+      "icon": "/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvR2Vtcy9VbmN1dFN1cHBvcnRHZW0iLCJzY2FsZSI6MSwicmVhbG0iOiJwb2UyIn1d/d1ffe1c951/UncutSupportGem.png",
       "band": {
         "cha": [
-          0.25,
-          6,
-          19
-        ],
-        "div": [
-          0.125,
-          0.166667,
-          3403
-        ],
-        "ex": [
-          75,
-          86,
-          7
-        ]
-      },
-      "spark": [
-        73.1126,
-        90.4817,
-        76.7668,
-        80.2734,
-        197.545,
-        137.599,
-        150.553
-      ],
-      "seen": [
-        9,
-        12,
-        "ex>cha"
-      ]
-    },
-    {
-      "id": "greater-body-rune",
-      "name": "Greater Body Rune",
-      "cat": "runes",
-      "ex": 80,
-      "div": null,
-      "cha": null,
-      "vol": 7,
-      "liq": {
-        "ex": {
-          "s": 0,
-          "v": 560
-        }
-      },
-      "icon": "/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQ3VycmVuY3kvUnVuZXMvTGlmZVJ1bmVUaWVyMiIsInNjYWxlIjoxLCJyZWFsbSI6InBvZTIifV0/c553b97136/LifeRuneTier2.png",
-      "band": {
-        "ex": [
-          80,
-          80,
-          7
-        ]
-      },
-      "spark": [
-        246.228,
-        137.113,
-        92.3003,
-        109.977,
-        294.701,
-        287.438,
-        314.666
-      ]
-    },
-    {
-      "id": "perfect-jewellers-orb",
-      "name": "Perfect Jeweller's Orb",
-      "cat": "currency",
-      "ex": 502,
-      "div": 0.557916,
-      "cha": 12.75,
-      "vol": 1,
-      "liq": {
-        "ex": {
-          "s": 117799,
-          "v": 502
-        },
-        "div": {
-          "s": 2179950,
-          "v": 814
-        },
-        "cha": {
-          "s": 170638,
-          "v": 255
-        }
-      },
-      "icon": "/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQ3VycmVuY3kvQ3VycmVuY3lSZXJvbGxTb2NrZXROdW1iZXJzMDMiLCJzY2FsZSI6MSwicmVhbG0iOiJwb2UyIn1d/ac6398e6a0/CurrencyRerollSocketNumbers03.png",
-      "band": {
-        "cha": [
-          3.8,
-          17,
-          20
-        ],
-        "div": [
-          0.333333,
           1,
-          1459
+          10,
+          56
+        ],
+        "div": [
+          0.05,
+          0.25,
+          1244
         ],
         "ex": [
-          502,
-          502,
-          1
+          6,
+          180,
+          620
         ]
       },
       "spark": [
-        405.361,
-        542.171,
-        477.445,
-        522.798,
-        1027.23,
-        950.173,
-        605.112
+        219.538,
+        214.717,
+        215.338,
+        256.534,
+        112.143,
+        174.681,
+        182.993
       ],
       "seen": [
-        7,
+        8,
         12,
         "ex>cha"
       ]
     },
     {
-      "id": "owl-idol",
-      "name": "Owl Idol",
-      "cat": "idol",
-      "ex": 500,
-      "div": null,
-      "cha": 2,
-      "vol": 1,
+      "id": "omen-of-greater-exaltation",
+      "name": "Omen of Greater Exaltation",
+      "cat": "ritual",
+      "ex": 93.6364,
+      "div": 0.10989,
+      "cha": null,
+      "vol": 11,
       "liq": {
         "ex": {
-          "s": 500,
-          "v": 500
+          "s": 1940,
+          "v": 1030
         },
-        "cha": {
-          "s": 0,
-          "v": 2
+        "div": {
+          "s": 210414,
+          "v": 30
         }
       },
-      "icon": "/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQ3VycmVuY3kvVG9ybWVudGVkU3Bpcml0U29ja2V0YWJsZXMvQXptZXJpU29ja2V0YWJsZU93bCIsInNjYWxlIjoxLCJyZWFsbSI6InBvZTIifV0/dfe1212549/AzmeriSocketableOwl.png",
+      "icon": "/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQ3VycmVuY3kvT21lbnMvVm9vZG9vT21lbnMxWWVsbG93Iiwic2NhbGUiOjEsInJlYWxtIjoicG9lMiJ9XQ/22d9b6478d/VoodooOmens1Yellow.png",
       "band": {
-        "cha": [
-          2,
-          2,
-          1
+        "div": [
+          0.1,
+          0.4,
+          273
         ],
         "ex": [
-          500,
-          500,
-          1
+          20,
+          830,
+          11
         ]
       },
       "spark": [
-        220.321,
-        250.771,
-        153.831,
-        636.556,
-        293.538,
-        453.625
+        103.731,
+        80.3283,
+        176.379,
+        108.767,
+        260.808,
+        241.523,
+        114.048
       ],
       "seen": [
-        1,
+        6,
         12,
-        "cha>ex"
+        "ex>div"
       ]
     },
     {
-      "id": "whetstone",
-      "name": "Blacksmith's Whetstone",
-      "cat": "currency",
-      "ex": 12,
-      "div": 0.00822368,
-      "cha": 0.166667,
-      "vol": 36,
+      "id": "uncut-spirit-gem-19",
+      "name": "Uncut Spirit Gem (Level 19)",
+      "cat": "uncutgems",
+      "ex": 98.12,
+      "div": 0.75,
+      "cha": 1,
+      "vol": 10,
       "liq": {
         "ex": {
-          "s": 435,
-          "v": 564
+          "s": 2497,
+          "v": 2453
         },
         "div": {
-          "s": 5983.39,
-          "v": 5
+          "s": 0,
+          "v": 18
         },
         "cha": {
-          "s": 0,
-          "v": 6
+          "s": 220,
+          "v": 10
         }
       },
-      "icon": "/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQ3VycmVuY3kvQ3VycmVuY3lXZWFwb25RdWFsaXR5Iiwic2NhbGUiOjEsInJlYWxtIjoicG9lMiJ9XQ/18715ea7be/CurrencyWeaponQuality.png",
+      "icon": "/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvR2Vtcy9VbmN1dFNraWxsR2VtQnVmZiIsInNjYWxlIjoxLCJyZWFsbSI6InBvZTIifV0/ab25e9aa3b/UncutSkillGemBuff.png",
       "band": {
         "cha": [
-          0.166667,
-          0.166667,
-          36
+          1,
+          1,
+          10
         ],
         "div": [
-          0.0078125,
-          0.00833333,
-          608
+          0.714286,
+          1,
+          24
         ],
         "ex": [
-          12,
-          12,
-          47
+          7,
+          150,
+          25
         ]
       },
       "spark": [
-        8.0706,
-        10.953,
-        5.89861,
-        9.84909,
-        13.3271,
-        6.71639,
-        11.8635
+        626.214,
+        1006.03,
+        668.317,
+        703.094,
+        412.214,
+        323.565,
+        414.756
       ],
       "seen": [
-        0,
+        3,
         12,
-        "div>cha"
+        "ex>div"
       ]
     },
     {
       "id": "greater-iron-rune",
       "name": "Greater Iron Rune",
       "cat": "runes",
-      "ex": 84,
-      "div": 0.25,
+      "ex": 274.875,
+      "div": 0.186813,
       "cha": 1,
-      "vol": 5,
+      "vol": 3,
       "liq": {
         "ex": {
-          "s": 974,
-          "v": 420
+          "s": 985,
+          "v": 4398
         },
         "div": {
           "s": 0,
-          "v": 2
+          "v": 17
         },
         "cha": {
           "s": 0,
-          "v": 12
+          "v": 3
         }
       },
       "icon": "/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQ3VycmVuY3kvUnVuZXMvRW5oYW5jZVJ1bmVUaWVyMiIsInNjYWxlIjoxLCJyZWFsbSI6InBvZTIifV0/5fdc6a72ed/EnhanceRuneTier2.png",
@@ -933,17 +558,17 @@
         "cha": [
           1,
           1,
-          12
+          3
         ],
         "div": [
-          0.25,
-          0.25,
-          8
+          0.1,
+          0.2,
+          91
         ],
         "ex": [
-          30,
+          99,
           300,
-          5
+          16
         ]
       },
       "spark": [
@@ -953,7 +578,241 @@
         69.8978,
         78.3597,
         80.3527,
-        184.139
+        193.39
+      ],
+      "seen": [
+        0,
+        12,
+        "cha>div"
+      ]
+    },
+    {
+      "id": "simulacrum",
+      "name": "Simulacrum",
+      "cat": "fragments",
+      "ex": 400,
+      "div": 7.16667,
+      "cha": null,
+      "vol": 2,
+      "liq": {
+        "ex": {
+          "s": 13078,
+          "v": 800
+        },
+        "div": {
+          "s": 5549140,
+          "v": 516
+        }
+      },
+      "icon": "/gen/image/WzI4LDE0LHsiZiI6IjJESXRlbXMvTWFwcy9EZWxpcml1bUZyYWdtZW50Iiwic2NhbGUiOjEsInJlYWxtIjoicG9lMiJ9XQ/cce2c7e1b3/DeliriumFragment.png",
+      "band": {
+        "div": [
+          6,
+          12,
+          72
+        ],
+        "ex": [
+          300,
+          500,
+          2
+        ]
+      },
+      "spark": [
+        6514.71,
+        6883.98,
+        6039.37,
+        5512.44,
+        10669.7,
+        6302.45,
+        8317.66
+      ],
+      "seen": [
+        3,
+        12,
+        "ex>div"
+      ]
+    },
+    {
+      "id": "alch",
+      "name": "Orb of Alchemy",
+      "cat": "currency",
+      "ex": 4.12275,
+      "div": 0.00285714,
+      "cha": 0.04,
+      "vol": 175,
+      "liq": {
+        "ex": {
+          "s": 2980,
+          "v": 2519
+        },
+        "div": {
+          "s": 0,
+          "v": 2
+        },
+        "cha": {
+          "s": 0,
+          "v": 7
+        }
+      },
+      "icon": "/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQ3VycmVuY3kvQ3VycmVuY3lVcGdyYWRlVG9SYXJlIiwic2NhbGUiOjEsInJlYWxtIjoicG9lMiJ9XQ/9b80b44821/CurrencyUpgradeToRare.png",
+      "band": {
+        "cha": [
+          0.04,
+          0.04,
+          175
+        ],
+        "div": [
+          0.00285714,
+          0.00285714,
+          700
+        ],
+        "ex": [
+          0.4,
+          9,
+          611
+        ]
+      },
+      "spark": [
+        3.74597,
+        3.14957,
+        3.21333,
+        2.43073,
+        3.11442,
+        2.86522,
+        2.84461
+      ],
+      "seen": [
+        0,
+        12,
+        "ex>cha"
+      ]
+    },
+    {
+      "id": "greater-orb-of-transmutation",
+      "name": "Greater Orb of Transmutation",
+      "cat": "currency",
+      "ex": 0.5,
+      "div": null,
+      "cha": null,
+      "vol": 1052,
+      "liq": {
+        "ex": {
+          "s": 0,
+          "v": 526
+        }
+      },
+      "icon": "/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQ3VycmVuY3kvQ3VycmVuY3lVcGdyYWRlVG9NYWdpYyIsInNjYWxlIjoxLCJyZWFsbSI6InBvZTIifV0/2f8e1ff9f8/CurrencyUpgradeToMagic.png",
+      "band": {
+        "ex": [
+          0.5,
+          0.5,
+          1052
+        ]
+      },
+      "spark": [
+        0.275,
+        0.66932,
+        0.5,
+        0.621868,
+        1.444,
+        0.5965,
+        0.5
+      ]
+    },
+    {
+      "id": "verisium",
+      "name": "Verisium",
+      "cat": "verisium",
+      "ex": 0.193058,
+      "div": 0.000141176,
+      "cha": 0.00625,
+      "vol": 2103,
+      "liq": {
+        "ex": {
+          "s": 53,
+          "v": 406
+        },
+        "div": {
+          "s": 2147.08,
+          "v": 9
+        },
+        "cha": {
+          "s": 0,
+          "v": 15
+        }
+      },
+      "icon": "/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQ3VycmVuY3kvRXhwZWRpdGlvbjIvUmVmaW5lZFZlcmlzaXVtIiwic2NhbGUiOjEsInJlYWxtIjoicG9lMiJ9XQ/35616acb9f/RefinedVerisium.png",
+      "band": {
+        "ex": [
+          0.156805,
+          0.2,
+          2103
+        ],
+        "cha": [
+          0.00625,
+          0.00625,
+          2400
+        ],
+        "div": [
+          0.0000344828,
+          0.0008,
+          63750
+        ]
+      },
+      "spark": [
+        0.191392,
+        0.19464,
+        0.209893,
+        0.168789,
+        0.160225,
+        0.140245,
+        0.380546
+      ],
+      "seen": [
+        1,
+        12,
+        "ex>cha"
+      ]
+    },
+    {
+      "id": "fenumus-rune-of-agony",
+      "name": "Fenumus' Rune of Agony",
+      "cat": "runes",
+      "ex": 400,
+      "div": 2.5,
+      "cha": null,
+      "vol": 1,
+      "liq": {
+        "ex": {
+          "s": 0,
+          "v": 400
+        },
+        "div": {
+          "s": 0,
+          "v": 10
+        }
+      },
+      "icon": "/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQ3VycmVuY3kvUnVuZXMvTmV3UnVuZTMiLCJzY2FsZSI6MSwicmVhbG0iOiJwb2UyIn1d/b8711ef6c2/NewRune3.png",
+      "band": {
+        "div": [
+          2.5,
+          2.5,
+          4
+        ],
+        "ex": [
+          400,
+          400,
+          1
+        ]
+      },
+      "spark": [
+        1729.49,
+        1644.2,
+        1130.31,
+        2143.75,
+        6377.2,
+        2468.94,
+        2430.25
       ],
       "seen": [
         1,
@@ -962,33 +821,345 @@
       ]
     },
     {
-      "id": "uncut-spirit-gem-14",
-      "name": "Uncut Spirit Gem (Level 14)",
-      "cat": "uncutgems",
-      "ex": 101.5,
-      "div": 7.25,
+      "id": "thane-girts-rune-of-wildness",
+      "name": "Thane Girt's Rune of Wildness",
+      "cat": "runes",
+      "ex": 400,
+      "div": 2,
       "cha": null,
-      "vol": 4,
+      "vol": 1,
       "liq": {
         "ex": {
-          "s": 210,
-          "v": 406
+          "s": 0,
+          "v": 400
         },
         "div": {
           "s": 0,
-          "v": 29
+          "v": 4
+        }
+      },
+      "icon": "/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQ3VycmVuY3kvUnVuZXMvTmV3UnVuZTE1Iiwic2NhbGUiOjEsInJlYWxtIjoicG9lMiJ9XQ/d76b01cd40/NewRune15.png",
+      "band": {
+        "div": [
+          2,
+          2,
+          2
+        ],
+        "ex": [
+          400,
+          400,
+          1
+        ]
+      },
+      "spark": [
+        863.041,
+        842.216,
+        817.532,
+        1374.69,
+        4175.23,
+        2501.5,
+        2121.56
+      ],
+      "seen": [
+        0,
+        12,
+        "ex>div"
+      ]
+    },
+    {
+      "id": "farruls-rune-of-the-hunt",
+      "name": "Farrul's Rune of the Hunt",
+      "cat": "runes",
+      "ex": 350,
+      "div": 1,
+      "cha": null,
+      "vol": 1,
+      "liq": {
+        "ex": {
+          "s": 0,
+          "v": 350
+        },
+        "div": {
+          "s": 23617.9,
+          "v": 3
+        }
+      },
+      "icon": "/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQ3VycmVuY3kvUnVuZXMvTmV3UnVuZTkiLCJzY2FsZSI6MSwicmVhbG0iOiJwb2UyIn1d/8040a2785b/NewRune9.png",
+      "band": {
+        "div": [
+          1,
+          1,
+          3
+        ],
+        "ex": [
+          350,
+          350,
+          1
+        ]
+      },
+      "spark": [
+        207.157,
+        211.005,
+        189.297,
+        197.06,
+        764.002,
+        639.953,
+        778.739
+      ],
+      "seen": [
+        0,
+        12,
+        "ex>div"
+      ]
+    },
+    {
+      "id": "greater-adept-rune",
+      "name": "Greater Adept Rune",
+      "cat": "runes",
+      "ex": 100,
+      "div": null,
+      "cha": null,
+      "vol": 3,
+      "liq": {
+        "ex": {
+          "s": 0,
+          "v": 300
+        }
+      },
+      "icon": "/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQ3VycmVuY3kvUnVuZXMvRGV4UnVuZVRpZXIzIiwic2NhbGUiOjEsInJlYWxtIjoicG9lMiJ9XQ/cf55763192/DexRuneTier3.png",
+      "band": {
+        "ex": [
+          100,
+          100,
+          3
+        ]
+      },
+      "spark": [
+        16.6675,
+        22.2994,
+        42.9976,
+        242.268,
+        262.027,
+        149.911,
+        75
+      ]
+    },
+    {
+      "id": "scrap",
+      "name": "Armourer's Scrap",
+      "cat": "currency",
+      "ex": 0.581749,
+      "div": 0.004,
+      "cha": 0.0193133,
+      "vol": 466,
+      "liq": {
+        "ex": {
+          "s": 87,
+          "v": 459
+        },
+        "div": {
+          "s": 0,
+          "v": 5
+        },
+        "cha": {
+          "s": 0,
+          "v": 9
+        }
+      },
+      "icon": "/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQ3VycmVuY3kvQ3VycmVuY3lBcm1vdXJRdWFsaXR5Iiwic2NhbGUiOjEsInJlYWxtIjoicG9lMiJ9XQ/d5868f596d/CurrencyArmourQuality.png",
+      "band": {
+        "cha": [
+          0.0192926,
+          0.0193548,
+          466
+        ],
+        "div": [
+          0.004,
+          0.004,
+          1250
+        ],
+        "ex": [
+          0.1,
+          10,
+          789
+        ]
+      },
+      "spark": [
+        10.9263,
+        10.7357,
+        6.90179,
+        7.8086,
+        4.71978,
+        3.27965,
+        3.58668
+      ],
+      "seen": [
+        4,
+        12,
+        "ex>div"
+      ]
+    },
+    {
+      "id": "flesh-catalyst",
+      "name": "Flesh Catalyst",
+      "cat": "breach",
+      "ex": 13.2083,
+      "div": 0.1,
+      "cha": null,
+      "vol": 20,
+      "liq": {
+        "ex": {
+          "s": 524,
+          "v": 951
+        },
+        "div": {
+          "s": 0,
+          "v": 2
+        }
+      },
+      "icon": "/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQ3VycmVuY3kvQnJlYWNoL0JyZWFjaENhdGFseXN0TGlmZSIsInNjYWxlIjoxLCJyZWFsbSI6InBvZTIifV0/06ec489870/BreachCatalystLife.png",
+      "band": {
+        "div": [
+          0.1,
+          0.1,
+          20
+        ],
+        "ex": [
+          10,
+          17,
+          72
+        ]
+      },
+      "spark": [
+        22.8029,
+        15.8572,
+        14.382,
+        7.2633,
+        18.5235,
+        27.038,
+        67.8918
+      ],
+      "seen": [
+        2,
+        12,
+        "ex>div"
+      ]
+    },
+    {
+      "id": "annul",
+      "name": "Orb of Annulment",
+      "cat": "currency",
+      "ex": 86,
+      "div": 0.158131,
+      "cha": 8,
+      "vol": 3,
+      "liq": {
+        "ex": {
+          "s": 52044,
+          "v": 1376
+        },
+        "div": {
+          "s": 2784770,
+          "v": 528
+        },
+        "cha": {
+          "s": 4400,
+          "v": 24
+        }
+      },
+      "icon": "/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQ3VycmVuY3kvQW5udWxsT3JiIiwic2NhbGUiOjEsInJlYWxtIjoicG9lMiJ9XQ/2daba8ccca/AnnullOrb.png",
+      "band": {
+        "cha": [
+          8,
+          8,
+          3
+        ],
+        "div": [
+          0.125,
+          0.166667,
+          3339
+        ],
+        "ex": [
+          86,
+          86,
+          16
+        ]
+      },
+      "spark": [
+        73.1126,
+        90.4817,
+        76.7668,
+        80.2734,
+        197.545,
+        137.599,
+        157.296
+      ],
+      "seen": [
+        9,
+        12,
+        "ex>cha"
+      ]
+    },
+    {
+      "id": "uncut-spirit-gem-17",
+      "name": "Uncut Spirit Gem (Level 17)",
+      "cat": "uncutgems",
+      "ex": 8.03125,
+      "div": null,
+      "cha": null,
+      "vol": 32,
+      "liq": {
+        "ex": {
+          "s": 0,
+          "v": 257
+        }
+      },
+      "icon": "/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvR2Vtcy9VbmN1dFNraWxsR2VtQnVmZiIsInNjYWxlIjoxLCJyZWFsbSI6InBvZTIifV0/ab25e9aa3b/UncutSkillGemBuff.png",
+      "band": {
+        "ex": [
+          8,
+          9,
+          32
+        ]
+      },
+      "spark": [
+        422.737,
+        187.909,
+        99.4643,
+        148.065,
+        185.152,
+        115.758,
+        85.2192
+      ]
+    },
+    {
+      "id": "uncut-spirit-gem-14",
+      "name": "Uncut Spirit Gem (Level 14)",
+      "cat": "uncutgems",
+      "ex": 244.5,
+      "div": 7,
+      "cha": null,
+      "vol": 1,
+      "liq": {
+        "ex": {
+          "s": 206,
+          "v": 978
+        },
+        "div": {
+          "s": 0,
+          "v": 7
         }
       },
       "icon": "/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvR2Vtcy9VbmN1dFNraWxsR2VtQnVmZiIsInNjYWxlIjoxLCJyZWFsbSI6InBvZTIifV0/ab25e9aa3b/UncutSkillGemBuff.png",
       "band": {
         "div": [
           7,
-          7.5,
-          4
+          7,
+          1
         ],
         "ex": [
-          2,
-          400,
+          39,
+          500,
           4
         ]
       },
@@ -999,7 +1170,7 @@
         868.948,
         1243.46,
         1857.56,
-        2318.99
+        2112.18
       ],
       "seen": [
         2,
@@ -1008,498 +1179,35 @@
       ]
     },
     {
-      "id": "swift-alloy",
-      "name": "Swift Alloy",
-      "cat": "verisium",
-      "ex": 346.667,
-      "div": 1,
+      "id": "greater-body-rune",
+      "name": "Greater Body Rune",
+      "cat": "runes",
+      "ex": 80,
+      "div": null,
       "cha": null,
-      "vol": 1,
+      "vol": 3,
       "liq": {
         "ex": {
-          "s": 169,
-          "v": 1040
-        },
-        "div": {
           "s": 0,
-          "v": 1
+          "v": 240
         }
       },
-      "icon": "/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQ3VycmVuY3kvRXhwZWRpdGlvbjIvUHVyZVZlcmlzaXVtIiwic2NhbGUiOjEsInJlYWxtIjoicG9lMiJ9XQ/8418cd5cc3/PureVerisium.png",
+      "icon": "/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQ3VycmVuY3kvUnVuZXMvTGlmZVJ1bmVUaWVyMiIsInNjYWxlIjoxLCJyZWFsbSI6InBvZTIifV0/c553b97136/LifeRuneTier2.png",
       "band": {
-        "div": [
-          1,
-          1,
-          1
-        ],
         "ex": [
-          20,
-          1000,
+          80,
+          80,
           3
         ]
       },
       "spark": [
-        721.626,
-        828.361,
-        309.257,
-        290.218,
-        1062.15,
-        936.325,
-        1296.25
-      ],
-      "seen": [
-        0,
-        12,
-        "ex>div"
-      ]
-    },
-    {
-      "id": "lesser-glacial-rune",
-      "name": "Lesser Glacial Rune",
-      "cat": "runes",
-      "ex": 300,
-      "div": null,
-      "cha": null,
-      "vol": 1,
-      "liq": {
-        "ex": {
-          "s": 0,
-          "v": 300
-        }
-      },
-      "icon": "/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQ3VycmVuY3kvUnVuZXMvQ29sZFJ1bmVUaWVyMSIsInNjYWxlIjoxLCJyZWFsbSI6InBvZTIifV0/69c7e6d2a3/ColdRuneTier1.png",
-      "band": {
-        "ex": [
-          300,
-          300,
-          1
-        ]
-      },
-      "spark": [
-        2752.21,
-        345.8,
-        300
-      ]
-    },
-    {
-      "id": "olroths-saga",
-      "name": "Olroth's Saga",
-      "cat": "expedition",
-      "ex": 300,
-      "div": 5.19643,
-      "cha": null,
-      "vol": 1,
-      "liq": {
-        "ex": {
-          "s": 1200,
-          "v": 300
-        },
-        "div": {
-          "s": 146593,
-          "v": 291
-        }
-      },
-      "icon": "/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQ3VycmVuY3kvRXhwZWRpdGlvbjIvU3BlY2lhbEV4cGVkaXRpb25QYWdlMSIsInNjYWxlIjoxLCJyZWFsbSI6InBvZTIifV0/e4b423d772/SpecialExpeditionPage1.png",
-      "band": {
-        "div": [
-          1,
-          7.5,
-          56
-        ],
-        "ex": [
-          300,
-          300,
-          1
-        ]
-      },
-      "spark": [
-        3332.66,
-        3531.85,
-        4413.36,
-        2743.47,
-        5051.98,
-        1692.05,
-        3331.88
-      ],
-      "seen": [
-        1,
-        12,
-        "ex>div"
-      ]
-    },
-    {
-      "id": "perfect-exalted-orb",
-      "name": "Perfect Exalted Orb",
-      "cat": "currency",
-      "ex": 283,
-      "div": 0.452254,
-      "cha": null,
-      "vol": 1,
-      "liq": {
-        "ex": {
-          "s": 65207,
-          "v": 283
-        },
-        "div": {
-          "s": 35849500,
-          "v": 1274
-        }
-      },
-      "icon": "/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQ3VycmVuY3kvQ3VycmVuY3lBZGRNb2RUb1JhcmUiLCJzY2FsZSI6MSwicmVhbG0iOiJwb2UyIn1d/ad7c366789/CurrencyAddModToRare.png",
-      "band": {
-        "div": [
-          0.266667,
-          0.5,
-          2817
-        ],
-        "ex": [
-          283,
-          283,
-          1
-        ]
-      },
-      "spark": [
-        260.056,
-        266.738,
-        258.179,
-        251.754,
-        634.06,
-        348.618,
-        365.526
-      ],
-      "seen": [
-        3,
-        12,
-        "ex>div"
-      ]
-    },
-    {
-      "id": "uncut-spirit-gem-19",
-      "name": "Uncut Spirit Gem (Level 19)",
-      "cat": "uncutgems",
-      "ex": 24.7273,
-      "div": 0.952381,
-      "cha": 1,
-      "vol": 11,
-      "liq": {
-        "ex": {
-          "s": 2445,
-          "v": 272
-        },
-        "div": {
-          "s": 0,
-          "v": 20
-        },
-        "cha": {
-          "s": 203.625,
-          "v": 20
-        }
-      },
-      "icon": "/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvR2Vtcy9VbmN1dFNraWxsR2VtQnVmZiIsInNjYWxlIjoxLCJyZWFsbSI6InBvZTIifV0/ab25e9aa3b/UncutSkillGemBuff.png",
-      "band": {
-        "cha": [
-          1,
-          1,
-          20
-        ],
-        "div": [
-          0.8,
-          1,
-          21
-        ],
-        "ex": [
-          6,
-          40,
-          11
-        ]
-      },
-      "spark": [
-        626.214,
-        1006.03,
-        668.317,
-        703.094,
-        412.214,
-        323.565,
-        418.941
-      ],
-      "seen": [
-        3,
-        12,
-        "ex>div"
-      ]
-    },
-    {
-      "id": "thaumaturgic-flux-19",
-      "name": "Thaumaturgic Flux (Level 19)",
-      "cat": "expedition",
-      "ex": 220,
-      "div": null,
-      "cha": null,
-      "vol": 1,
-      "liq": {
-        "ex": {
-          "s": 0,
-          "v": 220
-        }
-      },
-      "icon": "/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQ3VycmVuY3kvRXhwZWRpdGlvbjIvRXhwZWRpdGlvbkdlbUN1cnJlbmN5Iiwic2NhbGUiOjEsInJlYWxtIjoicG9lMiJ9XQ/51fec6d0d5/ExpeditionGemCurrency.png",
-      "band": {
-        "ex": [
-          220,
-          220,
-          1
-        ]
-      },
-      "spark": [
-        163.397,
-        208.494,
-        282.222,
-        574.924,
-        343.207,
-        240.472,
-        220
-      ]
-    },
-    {
-      "id": "uncut-spirit-gem-8",
-      "name": "Uncut Spirit Gem (Level 8)",
-      "cat": "uncutgems",
-      "ex": 203,
-      "div": 78,
-      "cha": null,
-      "vol": 1,
-      "liq": {
-        "ex": {
-          "s": 1795,
-          "v": 203
-        },
-        "div": {
-          "s": 36897.6,
-          "v": 78
-        }
-      },
-      "icon": "/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvR2Vtcy9VbmN1dFNraWxsR2VtQnVmZiIsInNjYWxlIjoxLCJyZWFsbSI6InBvZTIifV0/ab25e9aa3b/UncutSkillGemBuff.png",
-      "band": {
-        "div": [
-          78,
-          78,
-          1
-        ],
-        "ex": [
-          203,
-          203,
-          1
-        ]
-      },
-      "spark": [
-        103,
-        20596.5,
-        10566.9,
-        12074.2,
-        17852.8,
-        26712.5,
-        38993.5
-      ],
-      "seen": [
-        5,
-        12,
-        "ex>div"
-      ]
-    },
-    {
-      "id": "alch",
-      "name": "Orb of Alchemy",
-      "cat": "currency",
-      "ex": 8.63636,
-      "div": 0.000193424,
-      "cha": 0.04,
-      "vol": 22,
-      "liq": {
-        "ex": {
-          "s": 1076,
-          "v": 190
-        },
-        "div": {
-          "s": 0,
-          "v": 2
-        },
-        "cha": {
-          "s": 0,
-          "v": 14
-        }
-      },
-      "icon": "/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQ3VycmVuY3kvQ3VycmVuY3lVcGdyYWRlVG9SYXJlIiwic2NhbGUiOjEsInJlYWxtIjoicG9lMiJ9XQ/9b80b44821/CurrencyUpgradeToRare.png",
-      "band": {
-        "cha": [
-          0.04,
-          0.04,
-          350
-        ],
-        "div": [
-          0.0001,
-          0.00294118,
-          10340
-        ],
-        "ex": [
-          1,
-          9,
-          22
-        ]
-      },
-      "spark": [
-        3.74597,
-        3.14957,
-        3.21333,
-        2.43073,
-        3.11442,
-        2.86522,
-        2.17874
-      ],
-      "seen": [
-        3,
-        12,
-        "div>ex"
-      ]
-    },
-    {
-      "id": "verisium",
-      "name": "Verisium",
-      "cat": "verisium",
-      "ex": 0.156846,
-      "div": 0.00081448,
-      "cha": 0.00124601,
-      "vol": 1205,
-      "liq": {
-        "ex": {
-          "s": 17,
-          "v": 189
-        },
-        "div": {
-          "s": 0,
-          "v": 18
-        },
-        "cha": {
-          "s": 2443.5,
-          "v": 39
-        }
-      },
-      "icon": "/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQ3VycmVuY3kvRXhwZWRpdGlvbjIvUmVmaW5lZFZlcmlzaXVtIiwic2NhbGUiOjEsInJlYWxtIjoicG9lMiJ9XQ/35616acb9f/RefinedVerisium.png",
-      "band": {
-        "ex": [
-          0.156805,
-          0.157068,
-          1205
-        ],
-        "cha": [
-          0.00004,
-          0.00625,
-          31300
-        ],
-        "div": [
-          0.0008,
-          0.000833333,
-          22100
-        ]
-      },
-      "spark": [
-        0.191392,
-        0.19464,
-        0.209893,
-        0.168789,
-        0.160225,
-        0.140245,
-        0.47289
-      ],
-      "seen": [
-        3,
-        12,
-        "ex>div"
-      ]
-    },
-    {
-      "id": "farruls-rune-of-the-chase",
-      "name": "Farrul's Rune of the Chase",
-      "cat": "runes",
-      "ex": 150,
-      "div": 4.8,
-      "cha": 5,
-      "vol": 1,
-      "liq": {
-        "ex": {
-          "s": 150,
-          "v": 300
-        },
-        "div": {
-          "s": 0,
-          "v": 24
-        },
-        "cha": {
-          "s": 0,
-          "v": 5
-        }
-      },
-      "icon": "/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQ3VycmVuY3kvUnVuZXMvTmV3UnVuZTUiLCJzY2FsZSI6MSwicmVhbG0iOiJwb2UyIn1d/5029b70d64/NewRune5.png",
-      "band": {
-        "ex": [
-          150,
-          150,
-          2
-        ],
-        "cha": [
-          5,
-          5,
-          1
-        ],
-        "div": [
-          4.5,
-          5,
-          5
-        ]
-      },
-      "spark": [
-        487.285,
-        719.859,
-        578.458,
-        575.483,
-        2959.52,
-        2810.97,
-        3363.83
-      ],
-      "seen": [
-        0,
-        12,
-        "ex>div"
-      ]
-    },
-    {
-      "id": "desert-rune",
-      "name": "Desert Rune",
-      "cat": "runes",
-      "ex": 7.25,
-      "div": null,
-      "cha": null,
-      "vol": 20,
-      "liq": {
-        "ex": {
-          "s": 0,
-          "v": 145
-        }
-      },
-      "icon": "/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQ3VycmVuY3kvUnVuZXMvRmlyZVJ1bmUiLCJzY2FsZSI6MSwicmVhbG0iOiJwb2UyIn1d/eeabf0e7a0/FireRune.png",
-      "band": {
-        "ex": [
-          6,
-          8,
-          20
-        ]
-      },
-      "spark": [
-        8.5,
-        8.5,
-        6.75,
-        34.4057,
-        708.679,
-        7.25
+        246.228,
+        137.113,
+        92.3003,
+        109.977,
+        294.701,
+        287.438,
+        236.444
       ]
     },
     {
@@ -1507,39 +1215,39 @@
       "name": "Greater Chaos Orb",
       "cat": "currency",
       "ex": 36,
-      "div": 0.743745,
-      "cha": 2.75,
-      "vol": 4,
+      "div": 0.741117,
+      "cha": 2.73846,
+      "vol": 6,
       "liq": {
         "ex": {
-          "s": 16514,
-          "v": 144
+          "s": 19890,
+          "v": 216
         },
         "div": {
-          "s": 3061500,
-          "v": 1724
+          "s": 2446600,
+          "v": 730
         },
         "cha": {
-          "s": 1552230,
-          "v": 55
+          "s": 1699500,
+          "v": 178
         }
       },
       "icon": "/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQ3VycmVuY3kvQ3VycmVuY3lSZXJvbGxSYXJlIiwic2NhbGUiOjEsInJlYWxtIjoicG9lMiJ9XQ/c0ca392a78/CurrencyRerollRare.png",
       "band": {
         "cha": [
+          2,
           2.75,
-          2.75,
-          20
+          65
         ],
         "div": [
           0.5,
-          1.6,
-          2318
+          1.5,
+          985
         ],
         "ex": [
           36,
           36,
-          4
+          6
         ]
       },
       "spark": [
@@ -1549,7 +1257,7 @@
         269.865,
         1018.59,
         523.89,
-        886.496
+        850.802
       ],
       "seen": [
         7,
@@ -1558,213 +1266,34 @@
       ]
     },
     {
-      "id": "bauble",
-      "name": "Glassblower's Bauble",
-      "cat": "currency",
-      "ex": 2.91892,
-      "div": 0.0465116,
-      "cha": null,
-      "vol": 43,
-      "liq": {
-        "ex": {
-          "s": 205,
-          "v": 324
-        },
-        "div": {
-          "s": 0,
-          "v": 2
-        }
-      },
-      "icon": "/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQ3VycmVuY3kvQ3VycmVuY3lGbGFza1F1YWxpdHkiLCJzY2FsZSI6MSwicmVhbG0iOiJwb2UyIn1d/1cec279e01/CurrencyFlaskQuality.png",
-      "band": {
-        "div": [
-          0.0454545,
-          0.047619,
-          43
-        ],
-        "ex": [
-          1,
-          4,
-          111
-        ]
-      },
-      "spark": [
-        21.7364,
-        38.0126,
-        19.5948,
-        12.0415,
-        34.4894,
-        32.8605,
-        27.818
-      ],
-      "seen": [
-        2,
-        12,
-        "ex>div"
-      ]
-    },
-    {
-      "id": "greater-jewellers-orb",
-      "name": "Greater Jeweller's Orb",
-      "cat": "currency",
-      "ex": 11.1346,
-      "div": 0.09375,
-      "cha": 2.44444,
-      "vol": 9,
-      "liq": {
-        "ex": {
-          "s": 96,
-          "v": 579
-        },
-        "div": {
-          "s": 997.232,
-          "v": 6
-        },
-        "cha": {
-          "s": 407.25,
-          "v": 22
-        }
-      },
-      "icon": "/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQ3VycmVuY3kvQ3VycmVuY3lSZXJvbGxTb2NrZXROdW1iZXJzMDIiLCJzY2FsZSI6MSwicmVhbG0iOiJwb2UyIn1d/7dd6ee75be/CurrencyRerollSocketNumbers02.png",
-      "band": {
-        "cha": [
-          2,
-          3,
-          9
-        ],
-        "div": [
-          0.0909091,
-          0.0943396,
-          64
-        ],
-        "ex": [
-          9,
-          30,
-          52
-        ]
-      },
-      "spark": [
-        86.1182,
-        70.6683,
-        79.5095,
-        66.1588,
-        135.307,
-        132.744,
-        92.1276
-      ],
-      "seen": [
-        6,
-        12,
-        "ex>cha"
-      ]
-    },
-    {
-      "id": "thaumaturgic-flux-18",
-      "name": "Thaumaturgic Flux (Level 18)",
-      "cat": "expedition",
-      "ex": 100,
-      "div": 0.333333,
+      "id": "omen-of-catalysing-exaltation",
+      "name": "Omen of Catalysing Exaltation",
+      "cat": "ritual",
+      "ex": 200,
+      "div": 0.769231,
       "cha": null,
       "vol": 1,
       "liq": {
         "ex": {
-          "s": 0,
-          "v": 100
+          "s": 4521,
+          "v": 200
         },
         "div": {
-          "s": 0,
-          "v": 1
-        }
-      },
-      "icon": "/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQ3VycmVuY3kvRXhwZWRpdGlvbjIvRXhwZWRpdGlvbkdlbUN1cnJlbmN5Iiwic2NhbGUiOjEsInJlYWxtIjoicG9lMiJ9XQ/51fec6d0d5/ExpeditionGemCurrency.png",
-      "band": {
-        "ex": [
-          100,
-          100,
-          1
-        ],
-        "div": [
-          0.333333,
-          0.333333,
-          3
-        ]
-      },
-      "spark": [
-        244.028,
-        5,
-        192.883,
-        166.038,
-        881.341,
-        134.088,
-        274.308
-      ],
-      "seen": [
-        0,
-        12,
-        "ex>div"
-      ]
-    },
-    {
-      "id": "greater-essence-of-haste",
-      "name": "Greater Essence of Haste",
-      "cat": "essences",
-      "ex": 18,
-      "div": null,
-      "cha": null,
-      "vol": 5,
-      "liq": {
-        "ex": {
-          "s": 2021,
-          "v": 90
-        }
-      },
-      "icon": "/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQ3VycmVuY3kvRXNzZW5jZS9HcmVhdGVyU3BlZWRFc3NlbmNlIiwic2NhbGUiOjEsInJlYWxtIjoicG9lMiJ9XQ/5a72f95c24/GreaterSpeedEssence.png",
-      "band": {
-        "ex": [
-          18,
-          18,
-          5
-        ]
-      },
-      "spark": [
-        269.975,
-        185.064,
-        312.377,
-        196.208,
-        1466.33,
-        386.231,
-        18
-      ]
-    },
-    {
-      "id": "omen-of-catalysing-exaltation",
-      "name": "Omen of Catalysing Exaltation",
-      "cat": "ritual",
-      "ex": 10,
-      "div": 0.6875,
-      "cha": null,
-      "vol": 9,
-      "liq": {
-        "ex": {
-          "s": 4531,
-          "v": 90
-        },
-        "div": {
-          "s": 7977.85,
-          "v": 33
+          "s": 5367.71,
+          "v": 10
         }
       },
       "icon": "/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQ3VycmVuY3kvT21lbnMvT21lbk9uRXhhbHRDb25zdW1lUXVhbGl0eSIsInNjYWxlIjoxLCJyZWFsbSI6InBvZTIifV0/ca4d0db767/OmenOnExaltConsumeQuality.png",
       "band": {
         "div": [
-          0.5,
+          0.625,
           1,
-          48
+          13
         ],
         "ex": [
-          10,
-          10,
-          9
+          200,
+          200,
+          1
         ]
       },
       "spark": [
@@ -1774,7 +1303,7 @@
         207.671,
         980.107,
         473.562,
-        552.049
+        628.4
       ],
       "seen": [
         2,
@@ -1783,113 +1312,388 @@
       ]
     },
     {
-      "id": "uncut-skill-gem-9",
-      "name": "Uncut Skill Gem (Level 9)",
-      "cat": "uncutgems",
-      "ex": 90,
+      "id": "kurgals-leash",
+      "name": "Kurgal's Leash",
+      "cat": "lineagesupportgems",
+      "ex": 200,
       "div": null,
       "cha": null,
       "vol": 1,
       "liq": {
         "ex": {
           "s": 0,
-          "v": 90
+          "v": 200
         }
       },
-      "icon": "/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvR2Vtcy9VbmN1dFNraWxsR2VtIiwic2NhbGUiOjEsInJlYWxtIjoicG9lMiJ9XQ/97f0ceba15/UncutSkillGem.png",
+      "icon": "/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvR2Vtcy9OZXcvTmV3U3VwcG9ydC9MaW5lYWdlL0FieXNzS3VyZ2FsIiwic2NhbGUiOjEsInJlYWxtIjoicG9lMiJ9XQ/3fbc251a84/AbyssKurgal.png",
       "band": {
         "ex": [
-          90,
-          90,
+          200,
+          200,
           1
         ]
       },
       "spark": [
-        273.761,
-        145.773,
-        61.6,
-        131.249,
-        320.636,
-        110.474,
-        247.909
+        149.295,
+        919.729,
+        353.529,
+        197.779,
+        1023.01,
+        430.34,
+        598.616
       ]
     },
     {
-      "id": "xophs-catalyst",
-      "name": "Xoph's Catalyst",
-      "cat": "breach",
-      "ex": 3,
-      "div": 0.0493827,
-      "cha": null,
-      "vol": 28,
+      "id": "chance",
+      "name": "Orb of Chance",
+      "cat": "currency",
+      "ex": 25.8113,
+      "div": 0.058651,
+      "cha": 2.83333,
+      "vol": 6,
       "liq": {
         "ex": {
-          "s": 7008,
-          "v": 84
+          "s": 31513,
+          "v": 1368
         },
         "div": {
-          "s": 60831.1,
-          "v": 8
+          "s": 1073.54,
+          "v": 20
+        },
+        "cha": {
+          "s": 4620,
+          "v": 17
         }
       },
-      "icon": "/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQ3VycmVuY3kvQnJlYWNoL0JyZWFjaENhdGFseXN0RmlyZSIsInNjYWxlIjoxLCJyZWFsbSI6InBvZTIifV0/05b1999374/BreachCatalystFire.png",
+      "icon": "/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQ3VycmVuY3kvQ3VycmVuY3lVcGdyYWRlVG9VbmlxdWUiLCJzY2FsZSI6MSwicmVhbG0iOiJwb2UyIn1d/93c6cc8d5b/CurrencyUpgradeToUnique.png",
       "band": {
+        "cha": [
+          2.8,
+          3,
+          6
+        ],
         "div": [
-          0.0487805,
-          0.05,
-          162
+          0.0555556,
+          0.0588235,
+          341
         ],
         "ex": [
-          3,
-          3,
-          28
+          25,
+          26.2,
+          53
         ]
       },
       "spark": [
-        109.892,
-        65.8374,
-        74.9862,
-        190.056,
-        242.458,
-        133.119,
-        40.0298
+        28.8688,
+        34.0445,
+        25.8254,
+        23.0381,
+        136.833,
+        41.5127,
+        56.5831
       ],
       "seen": [
-        6,
+        8,
+        12,
+        "ex>cha"
+      ]
+    },
+    {
+      "id": "gcp",
+      "name": "Gemcutter's Prism",
+      "cat": "currency",
+      "ex": 38.3824,
+      "div": 0.197832,
+      "cha": 9,
+      "vol": 4,
+      "liq": {
+        "ex": {
+          "s": 9590,
+          "v": 1305
+        },
+        "div": {
+          "s": 12882.5,
+          "v": 73
+        },
+        "cha": {
+          "s": 9240,
+          "v": 36
+        }
+      },
+      "icon": "/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQ3VycmVuY3kvQ3VycmVuY3lHZW1RdWFsaXR5Iiwic2NhbGUiOjEsInJlYWxtIjoicG9lMiJ9XQ/f4bace18d7/CurrencyGemQuality.png",
+      "band": {
+        "cha": [
+          9,
+          9,
+          4
+        ],
+        "div": [
+          0.166667,
+          0.2,
+          369
+        ],
+        "ex": [
+          22.5,
+          150,
+          34
+        ]
+      },
+      "spark": [
+        66.2423,
+        43.34,
+        40.761,
+        46.8889,
+        138.726,
+        98.2896,
+        194.462
+      ],
+      "seen": [
+        5,
+        12,
+        "ex>cha"
+      ]
+    },
+    {
+      "id": "thane-grannells-rune-of-mastery",
+      "name": "Thane Grannell's Rune of Mastery",
+      "cat": "runes",
+      "ex": 106,
+      "div": 5,
+      "cha": null,
+      "vol": 1,
+      "liq": {
+        "ex": {
+          "s": 0,
+          "v": 106
+        },
+        "div": {
+          "s": 0,
+          "v": 10
+        }
+      },
+      "icon": "/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQ3VycmVuY3kvUnVuZXMvTmV3UnVuZTEyIiwic2NhbGUiOjEsInJlYWxtIjoicG9lMiJ9XQ/8fddac42a1/NewRune12.png",
+      "band": {
+        "ex": [
+          106,
+          106,
+          1
+        ],
+        "div": [
+          5,
+          5,
+          2
+        ]
+      },
+      "spark": [
+        1377.54,
+        1468.8,
+        1549.84,
+        1337.89,
+        5127.39,
+        2437.13,
+        2777.31
+      ],
+      "seen": [
+        1,
         12,
         "ex>div"
       ]
     },
     {
-      "id": "liquid-paranoia",
-      "name": "Liquid Paranoia",
-      "cat": "delirium",
-      "ex": 22,
-      "div": null,
-      "cha": null,
-      "vol": 3,
+      "id": "vaal-armourers-infuser",
+      "name": "Vaal Armourer's Infuser",
+      "cat": "vaal",
+      "ex": 101,
+      "div": 1.04,
+      "cha": 1,
+      "vol": 1,
       "liq": {
         "ex": {
-          "s": 0,
-          "v": 66
+          "s": 69606,
+          "v": 707
+        },
+        "div": {
+          "s": 5889450,
+          "v": 26
+        },
+        "cha": {
+          "s": 13640,
+          "v": 1
         }
       },
-      "icon": "/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQ3VycmVuY3kvRGlzdGlsbGVkRW1vdGlvbnMvRGlzdGlsbGVkUGFyYW5vaWEiLCJzY2FsZSI6MSwicmVhbG0iOiJwb2UyIn1d/279e807e8f/DistilledParanoia.png",
+      "icon": "/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQ3VycmVuY3kvSW5jdXJzaW9uQ3JhZnRpbmdPcmJzL1ZhYWtBcm1vdXJlcnNTY3JhcCIsInNjYWxlIjoxLCJyZWFsbSI6InBvZTIifV0/f9e1c7e389/VaakArmourersScrap.png",
       "band": {
+        "div": [
+          0.666667,
+          2,
+          25
+        ],
         "ex": [
-          22,
-          22,
-          3
+          101,
+          101,
+          7
+        ],
+        "cha": [
+          1,
+          1,
+          1
         ]
       },
       "spark": [
-        34.0667,
-        31.3722,
-        33.0267,
-        29,
-        46.3113,
-        41.5281,
-        22
+        647.716,
+        554.845,
+        483.581,
+        448.704,
+        1857.69,
+        1138.61,
+        1341.65
+      ],
+      "seen": [
+        4,
+        12,
+        "ex>div"
+      ]
+    },
+    {
+      "id": "uhtreds-crest-of-the-chalice",
+      "name": "Uhtred's Crest of the Chalice",
+      "cat": "verisium",
+      "ex": 25,
+      "div": 3,
+      "cha": 1,
+      "vol": 4,
+      "liq": {
+        "ex": {
+          "s": 0,
+          "v": 2425
+        },
+        "div": {
+          "s": 0,
+          "v": 12
+        },
+        "cha": {
+          "s": 0,
+          "v": 15
+        }
+      },
+      "icon": "/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQ3VycmVuY3kvRXhwZWRpdGlvbjIvTWVkdmVkQ3Jlc3QiLCJzY2FsZSI6MSwicmVhbG0iOiJwb2UyIn1d/75a8fb110a/MedvedCrest.png",
+      "band": {
+        "cha": [
+          1,
+          1,
+          15
+        ],
+        "div": [
+          3,
+          3,
+          4
+        ],
+        "ex": [
+          25,
+          25,
+          97
+        ]
+      },
+      "spark": [
+        786.07,
+        420.514,
+        245.235,
+        356.854,
+        303.198,
+        158.712,
+        526.604
+      ],
+      "seen": [
+        0,
+        12,
+        "ex>div"
+      ]
+    },
+    {
+      "id": "omen-of-sinistral-exaltation",
+      "name": "Omen of Sinistral Exaltation",
+      "cat": "ritual",
+      "ex": 21,
+      "div": 0.415094,
+      "cha": 4,
+      "vol": 4,
+      "liq": {
+        "ex": {
+          "s": 6020,
+          "v": 84
+        },
+        "div": {
+          "s": 521741,
+          "v": 44
+        },
+        "cha": {
+          "s": 0,
+          "v": 64
+        }
+      },
+      "icon": "/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQ3VycmVuY3kvT21lbnMvVm9vZG9vT21lbnMyWWVsbG93Iiwic2NhbGUiOjEsInJlYWxtIjoicG9lMiJ9XQ/6d316b47ee/VoodooOmens2Yellow.png",
+      "band": {
+        "ex": [
+          21,
+          21,
+          4
+        ],
+        "cha": [
+          4,
+          4,
+          16
+        ],
+        "div": [
+          0.2,
+          1,
+          106
+        ]
+      },
+      "spark": [
+        385.157,
+        243.312,
+        226.249,
+        195.222,
+        898.014,
+        619.936,
+        569.521
+      ],
+      "seen": [
+        9,
+        12,
+        "ex>div"
+      ]
+    },
+    {
+      "id": "perfect-essence-of-sorcery",
+      "name": "Perfect Essence of Sorcery",
+      "cat": "essences",
+      "ex": 40,
+      "div": null,
+      "cha": null,
+      "vol": 2,
+      "liq": {
+        "ex": {
+          "s": 0,
+          "v": 80
+        }
+      },
+      "icon": "/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQ3VycmVuY3kvRXNzZW5jZS9DYXN0ZXJFc3NlbmNlUGVyZmVjdCIsInNjYWxlIjoxLCJyZWFsbSI6InBvZTIifV0/5aa3698010/CasterEssencePerfect.png",
+      "band": {
+        "ex": [
+          40,
+          40,
+          2
+        ]
+      },
+      "spark": [
+        118.736,
+        158.858,
+        109.68,
+        129.144,
+        823.14,
+        236.135,
+        40
       ]
     },
     {
@@ -1897,17 +1701,26 @@
       "name": "Perfect Essence of the Mind",
       "cat": "essences",
       "ex": 31,
-      "div": null,
+      "div": 0.5,
       "cha": null,
       "vol": 2,
       "liq": {
         "ex": {
-          "s": 31487,
+          "s": 31394,
           "v": 62
+        },
+        "div": {
+          "s": 0,
+          "v": 1
         }
       },
       "icon": "/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQ3VycmVuY3kvRXNzZW5jZS9NYW5hRXNzZW5jZVBlcmZlY3QiLCJzY2FsZSI6MSwicmVhbG0iOiJwb2UyIn1d/84410174b2/ManaEssencePerfect.png",
       "band": {
+        "div": [
+          0.5,
+          0.5,
+          2
+        ],
         "ex": [
           31,
           31,
@@ -1921,575 +1734,737 @@
         84.8238,
         309.181,
         73.4171,
-        40.5
-      ]
-    },
-    {
-      "id": "essence-of-the-breach",
-      "name": "Essence of the Breach",
-      "cat": "essences",
-      "ex": 60,
-      "div": 3.35135,
-      "cha": null,
-      "vol": 1,
-      "liq": {
-        "ex": {
-          "s": 1643,
-          "v": 60
-        },
-        "div": {
-          "s": 558450,
-          "v": 248
-        }
-      },
-      "icon": "/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQ3VycmVuY3kvRXNzZW5jZS9CcmVhY2hFc3NlbmNlIiwic2NhbGUiOjEsInJlYWxtIjoicG9lMiJ9XQ/60e81fa5eb/BreachEssence.png",
-      "band": {
-        "div": [
-          3,
-          6,
-          74
-        ],
-        "ex": [
-          60,
-          60,
-          1
-        ]
-      },
-      "spark": [
-        2539.04,
-        3460.06,
-        1817.24,
-        1701.45,
-        4833.14,
-        3385.43,
-        4208.51
-      ],
-      "seen": [
-        4,
-        12,
-        "ex>div"
-      ]
-    },
-    {
-      "id": "chayulas-catalyst",
-      "name": "Chayula's Catalyst",
-      "cat": "breach",
-      "ex": 2,
-      "div": 1.58824,
-      "cha": null,
-      "vol": 27,
-      "liq": {
-        "ex": {
-          "s": 1476,
-          "v": 54
-        },
-        "div": {
-          "s": 22936.3,
-          "v": 54
-        }
-      },
-      "icon": "/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQ3VycmVuY3kvQnJlYWNoL0JyZWFjaENhdGFseXN0Q2hhb3MiLCJzY2FsZSI6MSwicmVhbG0iOiJwb2UyIn1d/c80d8d7b1b/BreachCatalystChaos.png",
-      "band": {
-        "div": [
-          1,
-          2,
-          34
-        ],
-        "ex": [
-          2,
-          2,
-          27
-        ]
-      },
-      "spark": [
-        193.359,
-        92.9133,
-        152.342,
-        316.713,
-        591.472,
-        367.585,
-        442.84
-      ],
-      "seen": [
-        8,
-        12,
-        "ex>div"
-      ]
-    },
-    {
-      "id": "soul-core-of-citaqualotl",
-      "name": "Soul Core of Citaqualotl",
-      "cat": "ultimatum",
-      "ex": 10.6,
-      "div": 3,
-      "cha": null,
-      "vol": 5,
-      "liq": {
-        "ex": {
-          "s": 787,
-          "v": 53
-        },
-        "div": {
-          "s": 0,
-          "v": 48
-        }
-      },
-      "icon": "/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQ3VycmVuY3kvU291bENvcmVzL1NvdWxDb3JlUGh5c2ljYWwiLCJzY2FsZSI6MSwicmVhbG0iOiJwb2UyIn1d/f48f9f0c62/SoulCorePhysical.png",
-      "band": {
-        "div": [
-          3,
-          3,
-          16
-        ],
-        "ex": [
-          1,
-          13,
-          5
-        ]
-      },
-      "spark": [
-        1239.82,
-        1424.14,
-        1139.27,
-        1034.89,
-        2948.08,
-        1994.36,
-        2480.15
-      ],
-      "seen": [
-        1,
-        12,
-        "ex>div"
-      ]
-    },
-    {
-      "id": "chance",
-      "name": "Orb of Chance",
-      "cat": "currency",
-      "ex": 25.5,
-      "div": 0.04,
-      "cha": 3,
-      "vol": 2,
-      "liq": {
-        "ex": {
-          "s": 31670,
-          "v": 51
-        },
-        "div": {
-          "s": 997.232,
-          "v": 24
-        },
-        "cha": {
-          "s": 4683.38,
-          "v": 15
-        }
-      },
-      "icon": "/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQ3VycmVuY3kvQ3VycmVuY3lVcGdyYWRlVG9VbmlxdWUiLCJzY2FsZSI6MSwicmVhbG0iOiJwb2UyIn1d/93c6cc8d5b/CurrencyUpgradeToUnique.png",
-      "band": {
-        "cha": [
-          3,
-          3,
-          5
-        ],
-        "div": [
-          0.0232558,
-          0.0588235,
-          600
-        ],
-        "ex": [
-          25,
-          26,
-          2
-        ]
-      },
-      "spark": [
-        28.8688,
-        34.0445,
-        25.8254,
-        23.0381,
-        136.833,
-        41.5127,
-        51.6511
-      ],
-      "seen": [
-        8,
-        12,
-        "ex>cha"
-      ]
-    },
-    {
-      "id": "saqawals-rune-of-erosion",
-      "name": "Saqawal's Rune of Erosion",
-      "cat": "runes",
-      "ex": 20,
-      "div": null,
-      "cha": null,
-      "vol": 2,
-      "liq": {
-        "ex": {
-          "s": 0,
-          "v": 40
-        }
-      },
-      "icon": "/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQ3VycmVuY3kvUnVuZXMvTmV3UnVuZTgiLCJzY2FsZSI6MSwicmVhbG0iOiJwb2UyIn1d/63347aa4f1/NewRune8.png",
-      "band": {
-        "ex": [
-          20,
-          20,
-          2
-        ]
-      },
-      "spark": [
-        2264.04,
-        1838.59,
-        1609.48,
-        3832,
-        555.87,
-        20
-      ]
-    },
-    {
-      "id": "omen-of-the-blackblooded",
-      "name": "Omen of the Blackblooded",
-      "cat": "ritual",
-      "ex": 40,
-      "div": 0.0285714,
-      "cha": 1,
-      "vol": 1,
-      "liq": {
-        "ex": {
-          "s": 0,
-          "v": 400
-        },
-        "div": {
-          "s": 0,
-          "v": 2
-        },
-        "cha": {
-          "s": 0,
-          "v": 1
-        }
-      },
-      "icon": "/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQ3VycmVuY3kvT21lbnMvT21lbk9uQWJ5c3NHdWFyZW50ZWVkTGljaFR5cGVNb2QzIiwic2NhbGUiOjEsInJlYWxtIjoicG9lMiJ9XQ/7fe7335409/OmenOnAbyssGuarenteedLichTypeMod3.png",
-      "band": {
-        "cha": [
-          1,
-          1,
-          1
-        ],
-        "div": [
-          0.0285714,
-          0.0285714,
-          70
-        ],
-        "ex": [
-          40,
-          40,
-          10
-        ]
-      },
-      "spark": [
-        0.309524,
-        0.0769231,
-        58.799,
-        0.407407,
-        349.768,
-        116.659,
-        32.0752
+        121.628
       ],
       "seen": [
         0,
         12,
-        "ex>cha"
+        "ex>div"
       ]
     },
     {
-      "id": "soul-core-of-tacati",
-      "name": "Soul Core of Tacati",
-      "cat": "ultimatum",
-      "ex": 9.2,
-      "div": 1.4,
-      "cha": 26,
-      "vol": 4,
-      "liq": {
-        "ex": {
-          "s": 2576,
-          "v": 46
-        },
-        "div": {
-          "s": 997.232,
-          "v": 42
-        },
-        "cha": {
-          "s": 1629,
-          "v": 104
-        }
-      },
-      "icon": "/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQ3VycmVuY3kvU291bENvcmVzL0dyZWF0ZXJTb3VsQ29yZUNoYW9zIiwic2NhbGUiOjEsInJlYWxtIjoicG9lMiJ9XQ/cd9c4fb0a7/GreaterSoulCoreChaos.png",
-      "band": {
-        "cha": [
-          26,
-          26,
-          4
-        ],
-        "div": [
-          1.25,
-          2,
-          30
-        ],
-        "ex": [
-          5,
-          12,
-          5
-        ]
-      },
-      "spark": [
-        315.811,
-        356.126,
-        408.276,
-        433.518,
-        1675.97,
-        1220.65,
-        1943.64
-      ],
-      "seen": [
-        3,
-        12,
-        "ex>cha"
-      ]
-    },
-    {
-      "id": "soul-core-of-opiloti",
-      "name": "Soul Core of Opiloti",
-      "cat": "ultimatum",
-      "ex": 17.5,
+      "id": "lesser-storm-rune",
+      "name": "Lesser Storm Rune",
+      "cat": "runes",
+      "ex": 30,
       "div": null,
       "cha": null,
       "vol": 2,
       "liq": {
         "ex": {
-          "s": 1,
-          "v": 35
+          "s": 0,
+          "v": 60
         }
       },
-      "icon": "/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQ3VycmVuY3kvU291bENvcmVzL0dyZWF0ZXJTb3VsQ29yZVBoeXNpY2FsIiwic2NhbGUiOjEsInJlYWxtIjoicG9lMiJ9XQ/366f87b8f2/GreaterSoulCorePhysical.png",
+      "icon": "/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQ3VycmVuY3kvUnVuZXMvTGlnaHRuaW5nUnVuZVRpZXIxIiwic2NhbGUiOjEsInJlYWxtIjoicG9lMiJ9XQ/c84f26f318/LightningRuneTier1.png",
       "band": {
         "ex": [
-          10,
-          25,
+          30,
+          30,
           2
         ]
       },
       "spark": [
-        855.625,
-        165.002,
-        114.322,
-        189.196,
-        569.746,
-        629.591,
-        17.5
+        357.353,
+        83.1656,
+        30
       ]
     },
     {
-      "id": "uncut-spirit-gem-16",
-      "name": "Uncut Spirit Gem (Level 16)",
-      "cat": "uncutgems",
-      "ex": 5,
-      "div": 4,
-      "cha": null,
-      "vol": 7,
-      "liq": {
-        "ex": {
-          "s": 223,
-          "v": 35
-        },
-        "div": {
-          "s": 0,
-          "v": 28
-        }
-      },
-      "icon": "/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvR2Vtcy9VbmN1dFNraWxsR2VtQnVmZiIsInNjYWxlIjoxLCJyZWFsbSI6InBvZTIifV0/ab25e9aa3b/UncutSkillGemBuff.png",
-      "band": {
-        "div": [
-          4,
-          4,
-          7
-        ],
-        "ex": [
-          5,
-          5,
-          7
-        ]
-      },
-      "spark": [
-        1917.21,
-        2808.4,
-        1789.05,
-        1975.93,
-        1965.31,
-        2218.64,
-        1892.11
-      ],
-      "seen": [
-        1,
-        12,
-        "ex>div"
-      ]
-    },
-    {
-      "id": "omen-of-sinistral-necromancy",
-      "name": "Omen of Sinistral Necromancy",
-      "cat": "ritual",
-      "ex": 1,
-      "div": 0.0588235,
-      "cha": null,
-      "vol": 34,
-      "liq": {
-        "ex": {
-          "s": 387,
-          "v": 115
-        },
-        "div": {
-          "s": 997.232,
-          "v": 2
-        }
-      },
-      "icon": "/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQ3VycmVuY3kvT21lbnMvT21lbk9uQWJ5c3NBZGRQcmVmaXhlcyIsInNjYWxlIjoxLCJyZWFsbSI6InBvZTIifV0/1c0a646414/OmenOnAbyssAddPrefixes.png",
-      "band": {
-        "div": [
-          0.0333333,
-          0.25,
-          34
-        ],
-        "ex": [
-          1,
-          1,
-          115
-        ]
-      },
-      "spark": [
-        86.5584,
-        90.2182,
-        46.7047,
-        76.7962,
-        239.044,
-        185.555,
-        163.271
-      ],
-      "seen": [
-        1,
-        12,
-        "ex>div"
-      ]
-    },
-    {
-      "id": "regal",
-      "name": "Regal Orb",
+      "id": "perfect-orb-of-augmentation",
+      "name": "Perfect Orb of Augmentation",
       "cat": "currency",
-      "ex": 0.0967742,
-      "div": null,
+      "ex": 25.5,
+      "div": 0.285235,
+      "cha": 1,
+      "vol": 2,
+      "liq": {
+        "ex": {
+          "s": 19482,
+          "v": 51
+        },
+        "div": {
+          "s": 88030.4,
+          "v": 170
+        },
+        "cha": {
+          "s": 0,
+          "v": 60
+        }
+      },
+      "icon": "/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQ3VycmVuY3kvQ3VycmVuY3lBZGRNb2RUb01hZ2ljIiwic2NhbGUiOjEsInJlYWxtIjoicG9lMiJ9XQ/c8ad0ddc84/CurrencyAddModToMagic.png",
+      "band": {
+        "cha": [
+          1,
+          1,
+          60
+        ],
+        "div": [
+          0.1,
+          0.333333,
+          596
+        ],
+        "ex": [
+          25.5,
+          25.5,
+          2
+        ]
+      },
+      "spark": [
+        57.3009,
+        73.3697,
+        68.3266,
+        90.9754,
+        227.125,
+        151.638,
+        274.544
+      ],
+      "seen": [
+        6,
+        12,
+        "ex>div"
+      ]
+    },
+    {
+      "id": "greater-regal-orb",
+      "name": "Greater Regal Orb",
+      "cat": "currency",
+      "ex": 5,
+      "div": 0.0416667,
       "cha": null,
-      "vol": 310,
+      "vol": 10,
       "liq": {
         "ex": {
           "s": 0,
-          "v": 30
+          "v": 50
+        },
+        "div": {
+          "s": 0,
+          "v": 3
         }
       },
       "icon": "/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQ3VycmVuY3kvQ3VycmVuY3lVcGdyYWRlTWFnaWNUb1JhcmUiLCJzY2FsZSI6MSwicmVhbG0iOiJwb2UyIn1d/e8fb148e80/CurrencyUpgradeMagicToRare.png",
       "band": {
-        "ex": [
-          0.095,
-          0.1,
-          310
-        ]
-      },
-      "spark": [
-        1.72976,
-        2.27623,
-        1.29507,
-        1.2665,
-        1.51118,
-        1.47019,
-        0.657349
-      ]
-    },
-    {
-      "id": "uul-netols-catalyst",
-      "name": "Uul-Netol's Catalyst",
-      "cat": "breach",
-      "ex": 2,
-      "div": 0.133333,
-      "cha": null,
-      "vol": 15,
-      "liq": {
-        "ex": {
-          "s": 2172,
-          "v": 32
-        },
-        "div": {
-          "s": 17950.2,
-          "v": 2
-        }
-      },
-      "icon": "/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQ3VycmVuY3kvQnJlYWNoL0JyZWFjaENhdGFseXN0UGh5c2ljYWwiLCJzY2FsZSI6MSwicmVhbG0iOiJwb2UyIn1d/bc9406c106/BreachCatalystPhysical.png",
-      "band": {
-        "ex": [
-          2,
-          2,
-          16
-        ],
         "div": [
-          0.111111,
-          0.166667,
-          15
+          0.0416667,
+          0.0416667,
+          72
+        ],
+        "ex": [
+          5,
+          5,
+          10
         ]
       },
       "spark": [
-        25,
-        7.08161,
-        16.683,
-        81.6857,
-        55.3307,
-        26.9167,
-        36.4561
+        69.2368,
+        84.6935,
+        25.1447,
+        23.8934,
+        75.7331,
+        66.0394,
+        39.5456
       ],
       "seen": [
-        2,
+        0,
         12,
         "ex>div"
       ]
     },
     {
-      "id": "medveds-crest-of-the-circle",
-      "name": "Medved's Crest of the Circle",
-      "cat": "verisium",
-      "ex": 30,
+      "id": "essence-of-seeking",
+      "name": "Essence of Seeking",
+      "cat": "essences",
+      "ex": 50,
       "div": null,
       "cha": null,
       "vol": 1,
       "liq": {
         "ex": {
-          "s": 30,
-          "v": 30
+          "s": 0,
+          "v": 50
         }
       },
-      "icon": "/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQ3VycmVuY3kvRXhwZWRpdGlvbjIvVWh0cmVkQ3Jlc3QiLCJzY2FsZSI6MSwicmVhbG0iOiJwb2UyIn1d/273a9b8731/UhtredCrest.png",
+      "icon": "/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQ3VycmVuY3kvRXNzZW5jZS9Dcml0aWNhbEVzc2VuY2UiLCJzY2FsZSI6MSwicmVhbG0iOiJwb2UyIn1d/febf231da7/CriticalEssence.png",
       "band": {
         "ex": [
-          30,
-          30,
+          50,
+          50,
           1
         ]
       },
       "spark": [
-        94.4313,
-        126.407,
-        82.2368,
-        60.3586,
-        127.083,
-        121.051,
-        60.7899
+        5,
+        2810.78,
+        50
+      ]
+    },
+    {
+      "id": "transcendent-alloy",
+      "name": "Transcendent Alloy",
+      "cat": "verisium",
+      "ex": 50,
+      "div": 1.45455,
+      "cha": null,
+      "vol": 1,
+      "liq": {
+        "ex": {
+          "s": 318,
+          "v": 50
+        },
+        "div": {
+          "s": 10735.4,
+          "v": 16
+        }
+      },
+      "icon": "/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQ3VycmVuY3kvRXhwZWRpdGlvbjIvQWxsb3k1Iiwic2NhbGUiOjEsInJlYWxtIjoicG9lMiJ9XQ/4ffca7b84e/Alloy5.png",
+      "band": {
+        "ex": [
+          50,
+          50,
+          1
+        ],
+        "div": [
+          1,
+          6,
+          11
+        ]
+      },
+      "spark": [
+        14560.1,
+        6173.75,
+        9185.24,
+        7185.76,
+        14912.4,
+        7411.23,
+        3551.27
+      ],
+      "seen": [
+        1,
+        12,
+        "ex>div"
+      ]
+    },
+    {
+      "id": "craiceanns-rune-of-recovery",
+      "name": "Craiceann's Rune of Recovery",
+      "cat": "runes",
+      "ex": 50,
+      "div": 0.5,
+      "cha": null,
+      "vol": 1,
+      "liq": {
+        "ex": {
+          "s": 0,
+          "v": 50
+        },
+        "div": {
+          "s": 0,
+          "v": 1
+        }
+      },
+      "icon": "/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQ3VycmVuY3kvUnVuZXMvTmV3UnVuZTEwIiwic2NhbGUiOjEsInJlYWxtIjoicG9lMiJ9XQ/96c722e7d3/NewRune10.png",
+      "band": {
+        "div": [
+          0.5,
+          0.5,
+          2
+        ],
+        "ex": [
+          50,
+          50,
+          1
+        ]
+      },
+      "spark": [
+        2788.87,
+        1583.99,
+        1612.5,
+        1028.4,
+        4435.02,
+        751.593,
+        692.837
+      ],
+      "seen": [
+        0,
+        12,
+        "ex>div"
+      ]
+    },
+    {
+      "id": "varashtas-blessing",
+      "name": "Varashta's Blessing",
+      "cat": "lineagesupportgems",
+      "ex": 45,
+      "div": null,
+      "cha": null,
+      "vol": 1,
+      "liq": {
+        "ex": {
+          "s": 0,
+          "v": 45
+        }
+      },
+      "icon": "/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvR2Vtcy9OZXcvTmV3U3VwcG9ydC9MaW5lYWdlL0xpbmVhZ2VEamlubiIsInNjYWxlIjoxLCJyZWFsbSI6InBvZTIifV0/62882cee00/LineageDjinn.png",
+      "band": {
+        "ex": [
+          45,
+          45,
+          1
+        ]
+      },
+      "spark": [
+        200.006,
+        574.924,
+        855.612,
+        154.003,
+        468.899
+      ]
+    },
+    {
+      "id": "perfect-essence-of-the-infinite",
+      "name": "Perfect Essence of the Infinite",
+      "cat": "essences",
+      "ex": 6,
+      "div": null,
+      "cha": null,
+      "vol": 7,
+      "liq": {
+        "ex": {
+          "s": 798,
+          "v": 42
+        }
+      },
+      "icon": "/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQ3VycmVuY3kvRXNzZW5jZS9BdHRyaWJ1dGVFc3NlbmNlUGVyZmVjdCIsInNjYWxlIjoxLCJyZWFsbSI6InBvZTIifV0/ed201cbcb3/AttributeEssencePerfect.png",
+      "band": {
+        "ex": [
+          6,
+          6,
+          7
+        ]
+      },
+      "spark": [
+        69.3356,
+        23.9462,
+        18.8512,
+        80.3868,
+        14.0455,
+        69.7159
+      ]
+    },
+    {
+      "id": "uncut-spirit-gem-9",
+      "name": "Uncut Spirit Gem (Level 9)",
+      "cat": "uncutgems",
+      "ex": 41,
+      "div": null,
+      "cha": null,
+      "vol": 1,
+      "liq": {
+        "ex": {
+          "s": 1192,
+          "v": 41
+        }
+      },
+      "icon": "/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvR2Vtcy9VbmN1dFNraWxsR2VtQnVmZiIsInNjYWxlIjoxLCJyZWFsbSI6InBvZTIifV0/ab25e9aa3b/UncutSkillGemBuff.png",
+      "band": {
+        "ex": [
+          41,
+          41,
+          1
+        ]
+      },
+      "spark": [
+        5,
+        13155.5,
+        0.333333,
+        36025.9,
+        11317.4,
+        17876.5
+      ]
+    },
+    {
+      "id": "perfect-regal-orb",
+      "name": "Perfect Regal Orb",
+      "cat": "currency",
+      "ex": 40,
+      "div": 0.269841,
+      "cha": null,
+      "vol": 1,
+      "liq": {
+        "ex": {
+          "s": 21791,
+          "v": 40
+        },
+        "div": {
+          "s": 61191.9,
+          "v": 17
+        }
+      },
+      "icon": "/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQ3VycmVuY3kvQ3VycmVuY3lVcGdyYWRlTWFnaWNUb1JhcmUiLCJzY2FsZSI6MSwicmVhbG0iOiJwb2UyIn1d/e8fb148e80/CurrencyUpgradeMagicToRare.png",
+      "band": {
+        "div": [
+          0.263158,
+          0.333333,
+          63
+        ],
+        "ex": [
+          40,
+          40,
+          1
+        ]
+      },
+      "spark": [
+        182.64,
+        203.353,
+        143.899,
+        111.448,
+        237.813,
+        150.307,
+        210.979
+      ],
+      "seen": [
+        8,
+        12,
+        "ex>div"
+      ]
+    },
+    {
+      "id": "tuls-catalyst",
+      "name": "Tul's Catalyst",
+      "cat": "breach",
+      "ex": 10,
+      "div": 0.145161,
+      "cha": null,
+      "vol": 4,
+      "liq": {
+        "ex": {
+          "s": 3773,
+          "v": 40
+        },
+        "div": {
+          "s": 59044.8,
+          "v": 9
+        }
+      },
+      "icon": "/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQ3VycmVuY3kvQnJlYWNoL0JyZWFjaENhdGFseXN0Q29sZCIsInNjYWxlIjoxLCJyZWFsbSI6InBvZTIifV0/c3bc9abf43/BreachCatalystCold.png",
+      "band": {
+        "div": [
+          0.02,
+          0.666667,
+          62
+        ],
+        "ex": [
+          10,
+          10,
+          4
+        ]
+      },
+      "spark": [
+        293.37,
+        913.564,
+        188.373,
+        337.645,
+        255.991,
+        120.124,
+        217.714
+      ],
+      "seen": [
+        8,
+        12,
+        "ex>div"
+      ]
+    },
+    {
+      "id": "uncut-skill-gem-10",
+      "name": "Uncut Skill Gem (Level 10)",
+      "cat": "uncutgems",
+      "ex": 4.33333,
+      "div": 0.117647,
+      "cha": 0.5,
+      "vol": 9,
+      "liq": {
+        "ex": {
+          "s": 1,
+          "v": 39
+        },
+        "div": {
+          "s": 0,
+          "v": 2
+        },
+        "cha": {
+          "s": 0,
+          "v": 7
+        }
+      },
+      "icon": "/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvR2Vtcy9VbmN1dFNraWxsR2VtIiwic2NhbGUiOjEsInJlYWxtIjoicG9lMiJ9XQ/97f0ceba15/UncutSkillGem.png",
+      "band": {
+        "cha": [
+          0.5,
+          0.5,
+          14
+        ],
+        "div": [
+          0.117647,
+          0.117647,
+          17
+        ],
+        "ex": [
+          4,
+          4.5,
+          9
+        ]
+      },
+      "spark": [
+        163.397,
+        0.111111,
+        46.8175,
+        94.2563,
+        42.3048,
+        68.1117
+      ],
+      "seen": [
+        0,
+        12,
+        "ex>div"
+      ]
+    },
+    {
+      "id": "greater-jewellers-orb",
+      "name": "Greater Jeweller's Orb",
+      "cat": "currency",
+      "ex": 12.3831,
+      "div": 0.1,
+      "cha": 1.66667,
+      "vol": 3,
+      "liq": {
+        "ex": {
+          "s": 41,
+          "v": 1907
+        },
+        "div": {
+          "s": 0,
+          "v": 1
+        },
+        "cha": {
+          "s": 880,
+          "v": 5
+        }
+      },
+      "icon": "/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQ3VycmVuY3kvQ3VycmVuY3lSZXJvbGxTb2NrZXROdW1iZXJzMDIiLCJzY2FsZSI6MSwicmVhbG0iOiJwb2UyIn1d/7dd6ee75be/CurrencyRerollSocketNumbers02.png",
+      "band": {
+        "cha": [
+          1,
+          2,
+          3
+        ],
+        "div": [
+          0.1,
+          0.1,
+          10
+        ],
+        "ex": [
+          1,
+          30,
+          154
+        ]
+      },
+      "spark": [
+        86.1182,
+        70.6683,
+        79.5095,
+        66.1588,
+        135.307,
+        132.744,
+        69.5632
+      ],
+      "seen": [
+        7,
+        12,
+        "ex>cha"
+      ]
+    },
+    {
+      "id": "uncut-skill-gem-11",
+      "name": "Uncut Skill Gem (Level 11)",
+      "cat": "uncutgems",
+      "ex": 5.28571,
+      "div": null,
+      "cha": null,
+      "vol": 7,
+      "liq": {
+        "ex": {
+          "s": 27,
+          "v": 37
+        }
+      },
+      "icon": "/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvR2Vtcy9VbmN1dFNraWxsR2VtIiwic2NhbGUiOjEsInJlYWxtIjoicG9lMiJ9XQ/97f0ceba15/UncutSkillGem.png",
+      "band": {
+        "ex": [
+          0.333333,
+          9,
+          7
+        ]
+      },
+      "spark": [
+        428.209,
+        202.257,
+        135.227,
+        154.801,
+        209.901,
+        297.537,
+        209.332
+      ]
+    },
+    {
+      "id": "greater-essence-of-haste",
+      "name": "Greater Essence of Haste",
+      "cat": "essences",
+      "ex": 18,
+      "div": null,
+      "cha": null,
+      "vol": 2,
+      "liq": {
+        "ex": {
+          "s": 2021,
+          "v": 36
+        }
+      },
+      "icon": "/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQ3VycmVuY3kvRXNzZW5jZS9HcmVhdGVyU3BlZWRFc3NlbmNlIiwic2NhbGUiOjEsInJlYWxtIjoicG9lMiJ9XQ/5a72f95c24/GreaterSpeedEssence.png",
+      "band": {
+        "ex": [
+          18,
+          18,
+          2
+        ]
+      },
+      "spark": [
+        269.975,
+        185.064,
+        312.377,
+        196.208,
+        1466.33,
+        386.231,
+        18
+      ]
+    },
+    {
+      "id": "preserved-rib",
+      "name": "Preserved Rib",
+      "cat": "abyss",
+      "ex": 6,
+      "div": 0.333333,
+      "cha": 1.5,
+      "vol": 6,
+      "liq": {
+        "ex": {
+          "s": 0,
+          "v": 414
+        },
+        "div": {
+          "s": 0,
+          "v": 2
+        },
+        "cha": {
+          "s": 0,
+          "v": 9
+        }
+      },
+      "icon": "/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQ3VycmVuY3kvQWJ5c3MvUHJlc2VydmVkUmlicyIsInNjYWxlIjoxLCJyZWFsbSI6InBvZTIifV0/3676729ba0/PreservedRibs.png",
+      "band": {
+        "cha": [
+          1.5,
+          1.5,
+          6
+        ],
+        "div": [
+          0.333333,
+          0.333333,
+          6
+        ],
+        "ex": [
+          6,
+          6,
+          69
+        ]
+      },
+      "spark": [
+        67.2187,
+        52.7545,
+        63.6686,
+        64.0589,
+        117.15,
+        129.662,
+        97.1323
+      ],
+      "seen": [
+        3,
+        12,
+        "ex>div"
+      ]
+    },
+    {
+      "id": "omen-of-putrefaction",
+      "name": "Omen of Putrefaction",
+      "cat": "ritual",
+      "ex": 35,
+      "div": null,
+      "cha": null,
+      "vol": 1,
+      "liq": {
+        "ex": {
+          "s": 490,
+          "v": 35
+        }
+      },
+      "icon": "/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQ3VycmVuY3kvT21lbnMvT21lbk9uQWJ5c3NWZWlsQWxsQW5kQ29ycnVwdCIsInNjYWxlIjoxLCJyZWFsbSI6InBvZTIifV0/8c706ec466/OmenOnAbyssVeilAllAndCorrupt.png",
+      "band": {
+        "ex": [
+          35,
+          35,
+          1
+        ]
+      },
+      "spark": [
+        20.6382,
+        14.5425,
+        20.8595,
+        33.4737,
+        47.1042,
+        59.5971,
+        71.7973
+      ]
+    },
+    {
+      "id": "uncut-spirit-gem-18",
+      "name": "Uncut Spirit Gem (Level 18)",
+      "cat": "uncutgems",
+      "ex": 0.970588,
+      "div": null,
+      "cha": null,
+      "vol": 34,
+      "liq": {
+        "ex": {
+          "s": 33,
+          "v": 33
+        }
+      },
+      "icon": "/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvR2Vtcy9VbmN1dFNraWxsR2VtQnVmZiIsInNjYWxlIjoxLCJyZWFsbSI6InBvZTIifV0/ab25e9aa3b/UncutSkillGemBuff.png",
+      "band": {
+        "ex": [
+          0.9,
+          1,
+          34
+        ]
+      },
+      "spark": [
+        89.9133,
+        154.839,
+        61.3302,
+        96.8787,
+        86.0891,
+        47.6682,
+        26.7824
       ]
     },
     {
@@ -2497,21 +2472,13 @@
       "name": "Liquid Envy",
       "cat": "delirium",
       "ex": 29,
-      "div": 0.0128205,
-      "cha": 1.6,
+      "div": null,
+      "cha": null,
       "vol": 1,
       "liq": {
         "ex": {
           "s": 0,
           "v": 29
-        },
-        "div": {
-          "s": 0,
-          "v": 1
-        },
-        "cha": {
-          "s": 203.625,
-          "v": 8
         }
       },
       "icon": "/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQ3VycmVuY3kvRGlzdGlsbGVkRW1vdGlvbnMvRGlzdGlsbGVkRW52eSIsInNjYWxlIjoxLCJyZWFsbSI6InBvZTIifV0/abf219916e/DistilledEnvy.png",
@@ -2520,16 +2487,6 @@
           29,
           29,
           1
-        ],
-        "cha": [
-          1.5,
-          2,
-          5
-        ],
-        "div": [
-          0.0128205,
-          0.0128205,
-          78
         ]
       },
       "spark": [
@@ -2539,540 +2496,191 @@
         60.1384,
         156.351,
         91.7001,
-        31.6099
-      ],
-      "seen": [
-        1,
-        12,
-        "div>cha"
+        30.305
       ]
     },
     {
-      "id": "thane-grannells-rune-of-mastery",
-      "name": "Thane Grannell's Rune of Mastery",
-      "cat": "runes",
-      "ex": 26,
+      "id": "whetstone",
+      "name": "Blacksmith's Whetstone",
+      "cat": "currency",
+      "ex": 0.142857,
+      "div": 0.00840336,
+      "cha": 0.150538,
+      "vol": 186,
+      "liq": {
+        "ex": {
+          "s": 394,
+          "v": 40
+        },
+        "div": {
+          "s": 0,
+          "v": 2
+        },
+        "cha": {
+          "s": 0,
+          "v": 28
+        }
+      },
+      "icon": "/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQ3VycmVuY3kvQ3VycmVuY3lXZWFwb25RdWFsaXR5Iiwic2NhbGUiOjEsInJlYWxtIjoicG9lMiJ9XQ/18715ea7be/CurrencyWeaponQuality.png",
+      "band": {
+        "cha": [
+          0.149425,
+          0.166667,
+          186
+        ],
+        "div": [
+          0.00840336,
+          0.00840336,
+          238
+        ],
+        "ex": [
+          0.142857,
+          0.142857,
+          280
+        ]
+      },
+      "spark": [
+        8.0706,
+        10.953,
+        5.89861,
+        9.84909,
+        13.3271,
+        6.71639,
+        11.8612
+      ],
+      "seen": [
+        0,
+        12,
+        "ex>cha"
+      ]
+    },
+    {
+      "id": "swift-alloy",
+      "name": "Swift Alloy",
+      "cat": "verisium",
+      "ex": 25,
       "div": 3,
       "cha": null,
       "vol": 1,
       "liq": {
         "ex": {
-          "s": 319,
-          "v": 312
+          "s": 419,
+          "v": 250
         },
         "div": {
           "s": 0,
           "v": 3
         }
       },
-      "icon": "/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQ3VycmVuY3kvUnVuZXMvTmV3UnVuZTEyIiwic2NhbGUiOjEsInJlYWxtIjoicG9lMiJ9XQ/8fddac42a1/NewRune12.png",
+      "icon": "/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQ3VycmVuY3kvRXhwZWRpdGlvbjIvUHVyZVZlcmlzaXVtIiwic2NhbGUiOjEsInJlYWxtIjoicG9lMiJ9XQ/8418cd5cc3/PureVerisium.png",
       "band": {
-        "ex": [
-          26,
-          26,
-          12
-        ],
         "div": [
           3,
           3,
           1
+        ],
+        "ex": [
+          25,
+          25,
+          10
         ]
       },
       "spark": [
-        1377.54,
-        1468.8,
-        1549.84,
-        1337.89,
-        5127.39,
-        2437.13,
-        2359.06
+        721.626,
+        828.361,
+        309.257,
+        290.218,
+        1062.15,
+        936.325,
+        969.338
       ],
       "seen": [
-        1,
+        0,
         12,
         "ex>div"
       ]
     },
     {
-      "id": "uncut-spirit-gem-7",
-      "name": "Uncut Spirit Gem (Level 7)",
-      "cat": "uncutgems",
-      "ex": 13,
+      "id": "liquid-paranoia",
+      "name": "Liquid Paranoia",
+      "cat": "delirium",
+      "ex": 22,
       "div": null,
-      "cha": 1,
+      "cha": null,
+      "vol": 1,
+      "liq": {
+        "ex": {
+          "s": 0,
+          "v": 22
+        }
+      },
+      "icon": "/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQ3VycmVuY3kvRGlzdGlsbGVkRW1vdGlvbnMvRGlzdGlsbGVkUGFyYW5vaWEiLCJzY2FsZSI6MSwicmVhbG0iOiJwb2UyIn1d/279e807e8f/DistilledParanoia.png",
+      "band": {
+        "ex": [
+          22,
+          22,
+          1
+        ]
+      },
+      "spark": [
+        34.0667,
+        31.3722,
+        33.0267,
+        29,
+        46.3113,
+        41.5281,
+        22
+      ]
+    },
+    {
+      "id": "uncut-spirit-gem-4",
+      "name": "Uncut Spirit Gem (Level 4)",
+      "cat": "uncutgems",
+      "ex": 11,
+      "div": 13,
+      "cha": null,
       "vol": 2,
       "liq": {
         "ex": {
-          "s": 192,
-          "v": 39
+          "s": 497,
+          "v": 44
         },
-        "cha": {
-          "s": 0,
-          "v": 2
+        "div": {
+          "s": 1073.54,
+          "v": 26
         }
       },
       "icon": "/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvR2Vtcy9VbmN1dFNraWxsR2VtQnVmZiIsInNjYWxlIjoxLCJyZWFsbSI6InBvZTIifV0/ab25e9aa3b/UncutSkillGemBuff.png",
       "band": {
-        "cha": [
-          1,
-          1,
-          2
-        ],
-        "ex": [
+        "div": [
           13,
           13,
-          3
-        ]
-      },
-      "spark": [
-        2082.26,
-        17116.4,
-        16603.3,
-        574.924,
-        9671.51,
-        3127.93,
-        128.489
-      ],
-      "seen": [
-        0,
-        12,
-        "ex>cha"
-      ]
-    },
-    {
-      "id": "flesh-catalyst",
-      "name": "Flesh Catalyst",
-      "cat": "breach",
-      "ex": 0.5,
-      "div": 0.0987261,
-      "cha": null,
-      "vol": 52,
-      "liq": {
-        "ex": {
-          "s": 50,
-          "v": 26
-        },
-        "div": {
-          "s": 4986.16,
-          "v": 31
-        }
-      },
-      "icon": "/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQ3VycmVuY3kvQnJlYWNoL0JyZWFjaENhdGFseXN0TGlmZSIsInNjYWxlIjoxLCJyZWFsbSI6InBvZTIifV0/06ec489870/BreachCatalystLife.png",
-      "band": {
-        "div": [
-          0.0714286,
-          0.1,
-          314
-        ],
-        "ex": [
-          0.5,
-          0.5,
-          52
-        ]
-      },
-      "spark": [
-        22.8029,
-        15.8572,
-        14.382,
-        7.2633,
-        18.5235,
-        27.038,
-        85.0002
-      ],
-      "seen": [
-        2,
-        12,
-        "ex>div"
-      ]
-    },
-    {
-      "id": "soul-core-of-zalatl",
-      "name": "Soul Core of Zalatl",
-      "cat": "ultimatum",
-      "ex": 12,
-      "div": 3,
-      "cha": null,
-      "vol": 2,
-      "liq": {
-        "ex": {
-          "s": 828,
-          "v": 24
-        },
-        "div": {
-          "s": 0,
-          "v": 54
-        }
-      },
-      "icon": "/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQ3VycmVuY3kvU291bENvcmVzL0dyZWF0ZXJTb3VsQ29yZU1hbmEiLCJzY2FsZSI6MSwicmVhbG0iOiJwb2UyIn1d/1437190de2/GreaterSoulCoreMana.png",
-      "band": {
-        "div": [
-          3,
-          3,
-          18
-        ],
-        "ex": [
-          12,
-          12,
-          2
-        ]
-      },
-      "spark": [
-        703.274,
-        640.971,
-        859.795,
-        599.806,
-        3562.22,
-        1331.19,
-        2686.06
-      ],
-      "seen": [
-        2,
-        12,
-        "ex>div"
-      ]
-    },
-    {
-      "id": "sibilant-catalyst",
-      "name": "Sibilant Catalyst",
-      "cat": "breach",
-      "ex": 12,
-      "div": 0.578254,
-      "cha": null,
-      "vol": 2,
-      "liq": {
-        "ex": {
-          "s": 51404,
-          "v": 24
-        },
-        "div": {
-          "s": 1061050,
-          "v": 351
-        }
-      },
-      "icon": "/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQ3VycmVuY3kvQnJlYWNoL0JyZWFjaENhdGFseXN0Q2FzdGVyIiwic2NhbGUiOjEsInJlYWxtIjoicG9lMiJ9XQ/51dc6bc317/BreachCatalystCaster.png",
-      "band": {
-        "ex": [
-          12,
-          12,
           2
         ],
-        "div": [
-          0.333333,
-          1.28205,
-          607
+        "ex": [
+          11,
+          11,
+          4
         ]
       },
       "spark": [
-        216.168,
-        157.753,
-        127.296,
-        77.7185,
-        605.612,
-        294.758,
-        522.332
+        15436.6,
+        6545.77,
+        6094.65,
+        6572.33,
+        5686.17,
+        5642.86,
+        4439.45
       ],
       "seen": [
-        9,
+        6,
         12,
         "ex>div"
       ]
     },
     {
-      "id": "neural-catalyst",
-      "name": "Neural Catalyst",
-      "cat": "breach",
-      "ex": 1,
-      "div": 0.0769231,
-      "cha": null,
-      "vol": 21,
-      "liq": {
-        "ex": {
-          "s": 50,
-          "v": 21
-        },
-        "div": {
-          "s": 3988.93,
-          "v": 62
-        }
-      },
-      "icon": "/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQ3VycmVuY3kvQnJlYWNoL0JyZWFjaENhdGFseXN0TWFuYSIsInNjYWxlIjoxLCJyZWFsbSI6InBvZTIifV0/61d3a7a832/BreachCatalystMana.png",
-      "band": {
-        "div": [
-          0.0625,
-          0.0869565,
-          806
-        ],
-        "ex": [
-          1,
-          1,
-          21
-        ]
-      },
-      "spark": [
-        19.9462,
-        20.7846,
-        15.0472,
-        13.3485,
-        31.0565,
-        48.5786,
-        102.657
-      ],
-      "seen": [
-        1,
-        12,
-        "ex>div"
-      ]
-    },
-    {
-      "id": "uncut-skill-gem-19",
-      "name": "Uncut Skill Gem (Level 19)",
-      "cat": "uncutgems",
-      "ex": 1.23529,
-      "div": null,
-      "cha": 0.578947,
-      "vol": 17,
-      "liq": {
-        "ex": {
-          "s": 0,
-          "v": 21
-        },
-        "cha": {
-          "s": 3054.38,
-          "v": 11
-        }
-      },
-      "icon": "/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvR2Vtcy9VbmN1dFNraWxsR2VtIiwic2NhbGUiOjEsInJlYWxtIjoicG9lMiJ9XQ/97f0ceba15/UncutSkillGem.png",
-      "band": {
-        "cha": [
-          0.5,
-          1,
-          19
-        ],
-        "ex": [
-          1.2,
-          1.5,
-          17
-        ]
-      },
-      "spark": [
-        87.8107,
-        82.9453,
-        40.3692,
-        62.467,
-        54.5162,
-        62.9001,
-        59.9769
-      ],
-      "seen": [
-        1,
-        12,
-        "ex>cha"
-      ]
-    },
-    {
-      "id": "perfect-essence-of-enhancement",
-      "name": "Perfect Essence of Enhancement",
-      "cat": "essences",
-      "ex": 20,
-      "div": null,
-      "cha": null,
-      "vol": 1,
-      "liq": {
-        "ex": {
-          "s": 0,
-          "v": 20
-        }
-      },
-      "icon": "/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQ3VycmVuY3kvRXNzZW5jZS9EZWZlbmNlc0Vzc2VuY2VQZXJmZWN0Iiwic2NhbGUiOjEsInJlYWxtIjoicG9lMiJ9XQ/dd5b00f215/DefencesEssencePerfect.png",
-      "band": {
-        "ex": [
-          20,
-          20,
-          1
-        ]
-      },
-      "spark": [
-        101.527,
-        221.025,
-        233.585,
-        255.474,
-        431.844,
-        171.355,
-        20
-      ]
-    },
-    {
-      "id": "reaver-catalyst",
-      "name": "Reaver Catalyst",
-      "cat": "breach",
-      "ex": 20,
-      "div": 1.41479,
-      "cha": null,
-      "vol": 1,
-      "liq": {
-        "ex": {
-          "s": 25243,
-          "v": 20
-        },
-        "div": {
-          "s": 179502,
-          "v": 440
-        }
-      },
-      "icon": "/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQ3VycmVuY3kvQnJlYWNoL0JyZWFjaENhdGFseXN0QXR0YWNrIiwic2NhbGUiOjEsInJlYWxtIjoicG9lMiJ9XQ/ccc363f502/BreachCatalystAttack.png",
-      "band": {
-        "ex": [
-          20,
-          20,
-          1
-        ],
-        "div": [
-          0.2,
-          2.5,
-          311
-        ]
-      },
-      "spark": [
-        111.94,
-        90.7391,
-        65.5257,
-        62.4806,
-        510.349,
-        497.049,
-        1049.19
-      ],
-      "seen": [
-        7,
-        12,
-        "ex>div"
-      ]
-    },
-    {
-      "id": "uncut-support-gem-1",
-      "name": "Uncut Support Gem (Level 1)",
-      "cat": "uncutgems",
-      "ex": 1,
-      "div": 0.05,
-      "cha": null,
-      "vol": 20,
-      "liq": {
-        "ex": {
-          "s": 0,
-          "v": 36
-        },
-        "div": {
-          "s": 0,
-          "v": 1
-        }
-      },
-      "icon": "/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvR2Vtcy9VbmN1dFN1cHBvcnRHZW0iLCJzY2FsZSI6MSwicmVhbG0iOiJwb2UyIn1d/d1ffe1c951/UncutSupportGem.png",
-      "band": {
-        "div": [
-          0.05,
-          0.05,
-          20
-        ],
-        "ex": [
-          1,
-          1,
-          36
-        ]
-      },
-      "spark": [
-        60.6415,
-        48.2077,
-        15.5625,
-        29.8752,
-        6.17061,
-        9.02887,
-        13.1541
-      ],
-      "seen": [
-        0,
-        12,
-        "ex>div"
-      ]
-    },
-    {
-      "id": "omen-of-greater-exaltation",
-      "name": "Omen of Greater Exaltation",
-      "cat": "ritual",
-      "ex": 20,
-      "div": 0.136905,
-      "cha": null,
-      "vol": 1,
-      "liq": {
-        "ex": {
-          "s": 2000,
-          "v": 20
-        },
-        "div": {
-          "s": 217397,
-          "v": 23
-        }
-      },
-      "icon": "/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQ3VycmVuY3kvT21lbnMvVm9vZG9vT21lbnMxWWVsbG93Iiwic2NhbGUiOjEsInJlYWxtIjoicG9lMiJ9XQ/22d9b6478d/VoodooOmens1Yellow.png",
-      "band": {
-        "div": [
-          0.1,
-          0.5,
-          168
-        ],
-        "ex": [
-          20,
-          20,
-          1
-        ]
-      },
-      "spark": [
-        103.731,
-        80.3283,
-        176.379,
-        108.767,
-        260.808,
-        241.523,
-        112.558
-      ],
-      "seen": [
-        5,
-        12,
-        "ex>div"
-      ]
-    },
-    {
-      "id": "uncut-skill-gem-10",
-      "name": "Uncut Skill Gem (Level 10)",
-      "cat": "uncutgems",
-      "ex": 3.8,
-      "div": null,
-      "cha": null,
-      "vol": 5,
-      "liq": {
-        "ex": {
-          "s": 1,
-          "v": 19
-        }
-      },
-      "icon": "/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvR2Vtcy9VbmN1dFNraWxsR2VtIiwic2NhbGUiOjEsInJlYWxtIjoicG9lMiJ9XQ/97f0ceba15/UncutSkillGem.png",
-      "band": {
-        "ex": [
-          1,
-          4.5,
-          5
-        ]
-      },
-      "spark": [
-        163.397,
-        0.111111,
-        46.8175,
-        94.2563,
-        42.3048,
-        55.5915
-      ]
-    },
-    {
-      "id": "greater-essence-of-flames",
-      "name": "Greater Essence of Flames",
+      "id": "greater-essence-of-sorcery",
+      "name": "Greater Essence of Sorcery",
       "cat": "essences",
       "ex": 19,
       "div": null,
@@ -3084,7 +2692,7 @@
           "v": 19
         }
       },
-      "icon": "/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQ3VycmVuY3kvRXNzZW5jZS9HcmVhdGVyRmlyZUVzc2VuY2UiLCJzY2FsZSI6MSwicmVhbG0iOiJwb2UyIn1d/9b8d6e7b4e/GreaterFireEssence.png",
+      "icon": "/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQ3VycmVuY3kvRXNzZW5jZS9HcmVhdGVyQ2FzdGVyRXNzZW5jZSIsInNjYWxlIjoxLCJyZWFsbSI6InBvZTIifV0/14b7e4c8ef/GreaterCasterEssence.png",
       "band": {
         "ex": [
           19,
@@ -3093,279 +2701,57 @@
         ]
       },
       "spark": [
-        29,
-        48.8328,
-        92.6296,
+        16.3362,
+        15,
+        20,
+        100.531,
+        366.453,
+        60.7932,
         19
       ]
     },
     {
-      "id": "necrotic-catalyst",
-      "name": "Necrotic Catalyst",
-      "cat": "breach",
-      "ex": 6.33333,
-      "div": 4.78947,
+      "id": "uncut-skill-gem-9",
+      "name": "Uncut Skill Gem (Level 9)",
+      "cat": "uncutgems",
+      "ex": 9.5,
+      "div": 0.5,
       "cha": null,
-      "vol": 3,
-      "liq": {
-        "ex": {
-          "s": 3297,
-          "v": 19
-        },
-        "div": {
-          "s": 532522,
-          "v": 364
-        }
-      },
-      "icon": "/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQ3VycmVuY3kvQnJlYWNoL0JyZWFjaENhdGFseXN0TmVjcm90aWMiLCJzY2FsZSI6MSwicmVhbG0iOiJwb2UyIn1d/5e20b43820/BreachCatalystNecrotic.png",
-      "band": {
-        "div": [
-          0.1,
-          10,
-          76
-        ],
-        "ex": [
-          6,
-          7,
-          3
-        ]
-      },
-      "spark": [
-        92.7321,
-        99.6849,
-        102.791,
-        109.45,
-        1133.97,
-        882.967,
-        6098.85
-      ],
-      "seen": [
-        4,
-        12,
-        "ex>div"
-      ]
-    },
-    {
-      "id": "preserved-rib",
-      "name": "Preserved Rib",
-      "cat": "abyss",
-      "ex": 5.52941,
-      "div": 0.333333,
-      "cha": 1.5,
-      "vol": 3,
+      "vol": 2,
       "liq": {
         "ex": {
           "s": 0,
-          "v": 94
+          "v": 19
         },
         "div": {
           "s": 0,
           "v": 1
-        },
-        "cha": {
-          "s": 0,
-          "v": 6
         }
       },
-      "icon": "/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQ3VycmVuY3kvQWJ5c3MvUHJlc2VydmVkUmlicyIsInNjYWxlIjoxLCJyZWFsbSI6InBvZTIifV0/3676729ba0/PreservedRibs.png",
+      "icon": "/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvR2Vtcy9VbmN1dFNraWxsR2VtIiwic2NhbGUiOjEsInJlYWxtIjoicG9lMiJ9XQ/97f0ceba15/UncutSkillGem.png",
       "band": {
-        "cha": [
-          1.5,
-          1.5,
-          4
-        ],
         "div": [
-          0.333333,
-          0.333333,
-          3
-        ],
-        "ex": [
-          5.5,
-          6,
-          17
-        ]
-      },
-      "spark": [
-        67.2187,
-        52.7545,
-        63.6686,
-        64.0589,
-        117.15,
-        129.662,
-        117.667
-      ],
-      "seen": [
-        3,
-        12,
-        "ex>div"
-      ]
-    },
-    {
-      "id": "greater-storm-rune",
-      "name": "Greater Storm Rune",
-      "cat": "runes",
-      "ex": 1.23077,
-      "div": null,
-      "cha": null,
-      "vol": 13,
-      "liq": {
-        "ex": {
-          "s": 0,
-          "v": 16
-        }
-      },
-      "icon": "/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQ3VycmVuY3kvUnVuZXMvTGlnaHRuaW5nUnVuZVRpZXIyIiwic2NhbGUiOjEsInJlYWxtIjoicG9lMiJ9XQ/47c9eb3f9e/LightningRuneTier2.png",
-      "band": {
-        "ex": [
-          1,
-          2,
-          13
-        ]
-      },
-      "spark": [
-        38.8637,
-        56.3477,
-        42.6605,
-        53.4153,
-        66.6711,
-        47.8153,
-        85.4207
-      ]
-    },
-    {
-      "id": "greater-desert-rune",
-      "name": "Greater Desert Rune",
-      "cat": "runes",
-      "ex": 4,
-      "div": null,
-      "cha": 0.5,
-      "vol": 4,
-      "liq": {
-        "ex": {
-          "s": 2,
-          "v": 44
-        },
-        "cha": {
-          "s": 0,
-          "v": 2
-        }
-      },
-      "icon": "/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQ3VycmVuY3kvUnVuZXMvRmlyZVJ1bmVUaWVyMiIsInNjYWxlIjoxLCJyZWFsbSI6InBvZTIifV0/2c6986b94c/FireRuneTier2.png",
-      "band": {
-        "cha": [
           0.5,
           0.5,
-          4
+          2
         ],
         "ex": [
-          4,
-          4,
-          11
+          9.5,
+          9.5,
+          2
         ]
       },
       "spark": [
-        16.7381,
-        26.5052,
-        27.3988,
-        18.0306,
-        76.6932,
-        49.4088,
-        47.048
+        273.761,
+        145.773,
+        61.6,
+        131.249,
+        320.636,
+        110.474,
+        256.318
       ],
       "seen": [
         0,
-        12,
-        "ex>cha"
-      ]
-    },
-    {
-      "id": "skittering-catalyst",
-      "name": "Skittering Catalyst",
-      "cat": "breach",
-      "ex": 2,
-      "div": 0.377049,
-      "cha": null,
-      "vol": 7,
-      "liq": {
-        "ex": {
-          "s": 733,
-          "v": 14
-        },
-        "div": {
-          "s": 9972.32,
-          "v": 46
-        }
-      },
-      "icon": "/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQ3VycmVuY3kvQnJlYWNoL0JyZWFjaENhdGFseXN0U3BlZWQiLCJzY2FsZSI6MSwicmVhbG0iOiJwb2UyIn1d/14b5db3c3c/BreachCatalystSpeed.png",
-      "band": {
-        "div": [
-          0.37037,
-          0.5,
-          122
-        ],
-        "ex": [
-          2,
-          2,
-          7
-        ]
-      },
-      "spark": [
-        2,
-        65.4862,
-        13.4826,
-        22.3148,
-        53.6942,
-        121.18,
-        335.455
-      ],
-      "seen": [
-        4,
-        12,
-        "ex>div"
-      ]
-    },
-    {
-      "id": "soul-core-of-quipolatl",
-      "name": "Soul Core of Quipolatl",
-      "cat": "ultimatum",
-      "ex": 13,
-      "div": 14,
-      "cha": null,
-      "vol": 1,
-      "liq": {
-        "ex": {
-          "s": 249,
-          "v": 13
-        },
-        "div": {
-          "s": 0,
-          "v": 14
-        }
-      },
-      "icon": "/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQ3VycmVuY3kvU291bENvcmVzL0dyZWF0ZXJTb3VsQ29yZVNwZWVkIiwic2NhbGUiOjEsInJlYWxtIjoicG9lMiJ9XQ/d4967ad0f1/GreaterSoulCoreSpeed.png",
-      "band": {
-        "div": [
-          14,
-          14,
-          1
-        ],
-        "ex": [
-          13,
-          13,
-          1
-        ]
-      },
-      "spark": [
-        3414.54,
-        2109.11,
-        3420.11,
-        2790.51,
-        12063,
-        10462.2,
-        8106.35
-      ],
-      "seen": [
-        1,
         12,
         "ex>div"
       ]
@@ -3375,34 +2761,25 @@
       "name": "Omen of Chaotic Quantity",
       "cat": "ritual",
       "ex": 13,
-      "div": 3.08235,
-      "cha": 2.33333,
+      "div": 1.71186,
+      "cha": null,
       "vol": 1,
       "liq": {
         "ex": {
-          "s": 4315,
+          "s": 4302,
           "v": 13
         },
         "div": {
-          "s": 1205650,
-          "v": 1310
-        },
-        "cha": {
-          "s": 157199,
-          "v": 7
+          "s": 1277510,
+          "v": 202
         }
       },
       "icon": "/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQ3VycmVuY3kvT21lbnMvT21lbk9uQ2hhb3NNYXBQYWNrU2l6ZSIsInNjYWxlIjoxLCJyZWFsbSI6InBvZTIifV0/9ea6c86009/OmenOnChaosMapPackSize.png",
       "band": {
-        "cha": [
-          1,
-          3,
-          3
-        ],
         "div": [
           0.5,
-          4,
-          425
+          3.2,
+          118
         ],
         "ex": [
           13,
@@ -3417,7 +2794,7 @@
         290.293,
         780.738,
         521.894,
-        2008.48
+        1946.46
       ],
       "seen": [
         9,
@@ -3426,29 +2803,167 @@
       ]
     },
     {
-      "id": "uncut-spirit-gem-4",
-      "name": "Uncut Spirit Gem (Level 4)",
+      "id": "uncut-spirit-gem-7",
+      "name": "Uncut Spirit Gem (Level 7)",
       "cat": "uncutgems",
-      "ex": 11,
-      "div": 13,
+      "ex": 12.7778,
+      "div": 6,
       "cha": null,
       "vol": 1,
       "liq": {
         "ex": {
-          "s": 530,
-          "v": 11
+          "s": 171,
+          "v": 115
         },
         "div": {
-          "s": 997.232,
-          "v": 26
+          "s": 0,
+          "v": 6
         }
       },
       "icon": "/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvR2Vtcy9VbmN1dFNraWxsR2VtQnVmZiIsInNjYWxlIjoxLCJyZWFsbSI6InBvZTIifV0/ab25e9aa3b/UncutSkillGemBuff.png",
       "band": {
         "div": [
+          6,
+          6,
+          1
+        ],
+        "ex": [
+          12,
           13,
-          13,
-          2
+          9
+        ]
+      },
+      "spark": [
+        2082.26,
+        17116.4,
+        16603.3,
+        574.924,
+        9671.51,
+        3127.93,
+        304.201
+      ],
+      "seen": [
+        0,
+        12,
+        "ex>div"
+      ]
+    },
+    {
+      "id": "sibilant-catalyst",
+      "name": "Sibilant Catalyst",
+      "cat": "breach",
+      "ex": 12,
+      "div": 0.574879,
+      "cha": null,
+      "vol": 1,
+      "liq": {
+        "ex": {
+          "s": 51392,
+          "v": 12
+        },
+        "div": {
+          "s": 986585,
+          "v": 119
+        }
+      },
+      "icon": "/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQ3VycmVuY3kvQnJlYWNoL0JyZWFjaENhdGFseXN0Q2FzdGVyIiwic2NhbGUiOjEsInJlYWxtIjoicG9lMiJ9XQ/51dc6bc317/BreachCatalystCaster.png",
+      "band": {
+        "ex": [
+          12,
+          12,
+          1
+        ],
+        "div": [
+          0.285714,
+          2,
+          207
+        ]
+      },
+      "spark": [
+        216.168,
+        157.753,
+        127.296,
+        77.7185,
+        605.612,
+        294.758,
+        552.97
+      ],
+      "seen": [
+        10,
+        12,
+        "ex>div"
+      ]
+    },
+    {
+      "id": "uncut-support-gem-4",
+      "name": "Uncut Support Gem (Level 4)",
+      "cat": "uncutgems",
+      "ex": 1,
+      "div": 0.818182,
+      "cha": null,
+      "vol": 11,
+      "liq": {
+        "ex": {
+          "s": 14,
+          "v": 36
+        },
+        "div": {
+          "s": 1073.54,
+          "v": 9
+        }
+      },
+      "icon": "/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvR2Vtcy9VbmN1dFN1cHBvcnRHZW0iLCJzY2FsZSI6MSwicmVhbG0iOiJwb2UyIn1d/d1ffe1c951/UncutSupportGem.png",
+      "band": {
+        "div": [
+          0.8,
+          1,
+          11
+        ],
+        "ex": [
+          1,
+          1,
+          36
+        ]
+      },
+      "spark": [
+        119.01,
+        551.581,
+        652.06,
+        341.29,
+        330.89,
+        433.647,
+        116.693
+      ],
+      "seen": [
+        1,
+        12,
+        "ex>div"
+      ]
+    },
+    {
+      "id": "ancient-infuser",
+      "name": "Ancient Infuser",
+      "cat": "incursion",
+      "ex": 11,
+      "div": 3.90476,
+      "cha": null,
+      "vol": 1,
+      "liq": {
+        "ex": {
+          "s": 2079,
+          "v": 11
+        },
+        "div": {
+          "s": 38647.5,
+          "v": 82
+        }
+      },
+      "icon": "/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQ3VycmVuY3kvSW5jdXJzaW9uQ3JhZnRpbmdPcmJzL0luY3Vyc2lvbkFuY2llbnRJbmZ1c2lvbiIsInNjYWxlIjoxLCJyZWFsbSI6InBvZTIifV0/7d23730590/IncursionAncientInfusion.png",
+      "band": {
+        "div": [
+          2,
+          5,
+          21
         ],
         "ex": [
           11,
@@ -3457,16 +2972,16 @@
         ]
       },
       "spark": [
-        15436.6,
-        6545.77,
-        6094.65,
-        6572.33,
-        5686.17,
-        5642.86,
-        4329.5
+        1079.98,
+        1153.11,
+        530.619,
+        703.88,
+        3457.57,
+        1869.39,
+        3005.34
       ],
       "seen": [
-        5,
+        1,
         12,
         "ex>div"
       ]
@@ -3475,31 +2990,31 @@
       "id": "uncut-support-gem-3",
       "name": "Uncut Support Gem (Level 3)",
       "cat": "uncutgems",
-      "ex": 0.86,
-      "div": null,
-      "cha": 0.5,
-      "vol": 12,
+      "ex": 1,
+      "div": 0.1,
+      "cha": null,
+      "vol": 10,
       "liq": {
         "ex": {
           "s": 0,
-          "v": 86
+          "v": 41
         },
-        "cha": {
+        "div": {
           "s": 0,
-          "v": 6
+          "v": 1
         }
       },
       "icon": "/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvR2Vtcy9VbmN1dFN1cHBvcnRHZW0iLCJzY2FsZSI6MSwicmVhbG0iOiJwb2UyIn1d/d1ffe1c951/UncutSupportGem.png",
       "band": {
-        "cha": [
-          0.5,
-          0.5,
-          12
+        "div": [
+          0.1,
+          0.1,
+          10
         ],
         "ex": [
-          0.666667,
           1,
-          100
+          1,
+          41
         ]
       },
       "spark": [
@@ -3509,135 +3024,121 @@
         90.8238,
         18.2217,
         18.8096,
-        6.76169
+        11.7924
       ],
       "seen": [
         0,
         12,
-        "ex>cha"
+        "ex>div"
       ]
     },
     {
-      "id": "greater-essence-of-enhancement",
-      "name": "Greater Essence of Enhancement",
-      "cat": "essences",
-      "ex": 10,
-      "div": null,
-      "cha": null,
-      "vol": 1,
-      "liq": {
-        "ex": {
-          "s": 0,
-          "v": 10
-        }
-      },
-      "icon": "/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQ3VycmVuY3kvRXNzZW5jZS9HcmVhdGVyRGVmZW5jZXNFc3NlbmNlIiwic2NhbGUiOjEsInJlYWxtIjoicG9lMiJ9XQ/a0ed2df82c/GreaterDefencesEssence.png",
-      "band": {
-        "ex": [
-          10,
-          10,
-          1
-        ]
-      },
-      "spark": [
-        23.8161,
-        22.4772,
-        16.3367,
-        294.03,
-        133.683,
-        10
-      ]
-    },
-    {
-      "id": "essence-of-insulation",
-      "name": "Essence of Insulation",
-      "cat": "essences",
-      "ex": 10,
-      "div": null,
-      "cha": null,
-      "vol": 1,
-      "liq": {
-        "ex": {
-          "s": 5,
-          "v": 10
-        }
-      },
-      "icon": "/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQ3VycmVuY3kvRXNzZW5jZS9GaXJlUmVzaXN0YW5jZUVzc2VuY2UiLCJzY2FsZSI6MSwicmVhbG0iOiJwb2UyIn1d/228d48a458/FireResistanceEssence.png",
-      "band": {
-        "ex": [
-          10,
-          10,
-          1
-        ]
-      },
-      "spark": [
-        7.5,
-        5.5,
-        1,
-        10
-      ]
-    },
-    {
-      "id": "greater-essence-of-ice",
-      "name": "Greater Essence of Ice",
-      "cat": "essences",
-      "ex": 10,
-      "div": null,
-      "cha": null,
-      "vol": 1,
-      "liq": {
-        "ex": {
-          "s": 0,
-          "v": 10
-        }
-      },
-      "icon": "/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQ3VycmVuY3kvRXNzZW5jZS9HcmVhdGVyQ29sZEVzc2VuY2UiLCJzY2FsZSI6MSwicmVhbG0iOiJwb2UyIn1d/e5224bace0/GreaterColdEssence.png",
-      "band": {
-        "ex": [
-          10,
-          10,
-          1
-        ]
-      },
-      "spark": [
-        25,
-        25,
-        75.2407,
-        8.30159,
-        214.207,
-        10
-      ]
-    },
-    {
-      "id": "uncut-skill-gem-13",
-      "name": "Uncut Skill Gem (Level 13)",
+      "id": "uncut-spirit-gem-10",
+      "name": "Uncut Spirit Gem (Level 10)",
       "cat": "uncutgems",
-      "ex": 0.25641,
+      "ex": 5,
       "div": null,
       "cha": null,
-      "vol": 39,
+      "vol": 2,
       "liq": {
         "ex": {
           "s": 1,
           "v": 10
         }
       },
-      "icon": "/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvR2Vtcy9VbmN1dFNraWxsR2VtIiwic2NhbGUiOjEsInJlYWxtIjoicG9lMiJ9XQ/97f0ceba15/UncutSkillGem.png",
+      "icon": "/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvR2Vtcy9VbmN1dFNraWxsR2VtQnVmZiIsInNjYWxlIjoxLCJyZWFsbSI6InBvZTIifV0/ab25e9aa3b/UncutSkillGemBuff.png",
       "band": {
         "ex": [
-          0.166667,
-          1,
-          39
+          5,
+          5,
+          2
         ]
       },
       "spark": [
-        0.5,
-        1.66667,
-        43.0286,
-        0.8125,
-        77.0965,
-        41.8376,
-        0.25641
+        914.466,
+        5319.8,
+        16094.8,
+        2744.14,
+        1308.59,
+        2320.69
+      ]
+    },
+    {
+      "id": "uncut-skill-gem-18",
+      "name": "Uncut Skill Gem (Level 18)",
+      "cat": "uncutgems",
+      "ex": 0.1,
+      "div": null,
+      "cha": null,
+      "vol": 100,
+      "liq": {
+        "ex": {
+          "s": 0,
+          "v": 10
+        }
+      },
+      "icon": "/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvR2Vtcy9VbmN1dFNraWxsR2VtIiwic2NhbGUiOjEsInJlYWxtIjoicG9lMiJ9XQ/97f0ceba15/UncutSkillGem.png",
+      "band": {
+        "ex": [
+          0.1,
+          0.1,
+          100
+        ]
+      },
+      "spark": [
+        5.63878,
+        10.231,
+        1.71404,
+        3.08868,
+        6.21133,
+        3.62555,
+        1.62228
+      ]
+    },
+    {
+      "id": "greater-orb-of-augmentation",
+      "name": "Greater Orb of Augmentation",
+      "cat": "currency",
+      "ex": 0.409091,
+      "div": 0.002,
+      "cha": null,
+      "vol": 22,
+      "liq": {
+        "ex": {
+          "s": 0,
+          "v": 9
+        },
+        "div": {
+          "s": 0,
+          "v": 1
+        }
+      },
+      "icon": "/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQ3VycmVuY3kvQ3VycmVuY3lBZGRNb2RUb01hZ2ljIiwic2NhbGUiOjEsInJlYWxtIjoicG9lMiJ9XQ/c8ad0ddc84/CurrencyAddModToMagic.png",
+      "band": {
+        "div": [
+          0.002,
+          0.002,
+          500
+        ],
+        "ex": [
+          0.4,
+          0.5,
+          22
+        ]
+      },
+      "spark": [
+        3,
+        4.15665,
+        44.6312,
+        2.68889,
+        2.76461,
+        1.41743,
+        2.03415
+      ],
+      "seen": [
+        0,
+        12,
+        "ex>div"
       ]
     },
     {
@@ -3672,122 +3173,44 @@
       ]
     },
     {
-      "id": "refined-xophs-catalyst",
-      "name": "Refined Xoph's Catalyst",
-      "cat": "breach",
-      "ex": 3,
-      "div": 2.5,
-      "cha": null,
-      "vol": 3,
-      "liq": {
-        "ex": {
-          "s": 120,
-          "v": 9
-        },
-        "div": {
-          "s": 86759.2,
-          "v": 30
-        }
-      },
-      "icon": "/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQ3VycmVuY3kvQnJlYWNoL0pld2VsQ2F0YWx5c3RGaXJlIiwic2NhbGUiOjEsInJlYWxtIjoicG9lMiJ9XQ/d584c5922b/JewelCatalystFire.png",
-      "band": {
-        "div": [
-          1,
-          3,
-          12
-        ],
-        "ex": [
-          3,
-          3,
-          3
-        ]
-      },
-      "spark": [
-        1996.47,
-        1407.18,
-        1854.86,
-        931.623,
-        3191.1,
-        2601.15,
-        2336.73
-      ],
-      "seen": [
-        1,
-        12,
-        "ex>div"
-      ]
-    },
-    {
-      "id": "adaptive-catalyst",
-      "name": "Adaptive Catalyst",
-      "cat": "breach",
-      "ex": 0.5,
-      "div": null,
-      "cha": null,
-      "vol": 18,
-      "liq": {
-        "ex": {
-          "s": 50,
-          "v": 9
-        }
-      },
-      "icon": "/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQ3VycmVuY3kvQnJlYWNoL0JyZWFjaENhdGFseXN0QXR0cmlidXRlIiwic2NhbGUiOjEsInJlYWxtIjoicG9lMiJ9XQ/015f6c9ac8/BreachCatalystAttribute.png",
-      "band": {
-        "ex": [
-          0.5,
-          0.5,
-          18
-        ]
-      },
-      "spark": [
-        44.7074,
-        65.695,
-        34.5866,
-        31.6494,
-        79.202,
-        76.7568,
-        689.795
-      ]
-    },
-    {
-      "id": "greater-glacial-rune",
-      "name": "Greater Glacial Rune",
-      "cat": "runes",
+      "id": "uncut-support-gem-1",
+      "name": "Uncut Support Gem (Level 1)",
+      "cat": "uncutgems",
       "ex": 1,
-      "div": 0.142857,
+      "div": 0.0714286,
       "cha": null,
-      "vol": 7,
+      "vol": 8,
       "liq": {
         "ex": {
           "s": 0,
-          "v": 23
+          "v": 8
         },
         "div": {
           "s": 0,
           "v": 1
         }
       },
-      "icon": "/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQ3VycmVuY3kvUnVuZXMvQ29sZFJ1bmVUaWVyMiIsInNjYWxlIjoxLCJyZWFsbSI6InBvZTIifV0/9770dc929d/ColdRuneTier2.png",
+      "icon": "/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvR2Vtcy9VbmN1dFN1cHBvcnRHZW0iLCJzY2FsZSI6MSwicmVhbG0iOiJwb2UyIn1d/d1ffe1c951/UncutSupportGem.png",
       "band": {
         "div": [
-          0.142857,
-          0.142857,
-          7
+          0.0714286,
+          0.0714286,
+          14
         ],
         "ex": [
           1,
           1,
-          23
+          8
         ]
       },
       "spark": [
-        44.2232,
-        62.2914,
-        53.0871,
-        53.3408,
-        69.7447,
-        25.5858,
-        45.044
+        60.6415,
+        48.2077,
+        15.5625,
+        29.8752,
+        6.17061,
+        9.02887,
+        25.1564
       ],
       "seen": [
         0,
@@ -3796,43 +3219,89 @@
       ]
     },
     {
+      "id": "greater-desert-rune",
+      "name": "Greater Desert Rune",
+      "cat": "runes",
+      "ex": 4,
+      "div": null,
+      "cha": 0.5,
+      "vol": 2,
+      "liq": {
+        "ex": {
+          "s": 0,
+          "v": 8
+        },
+        "cha": {
+          "s": 0,
+          "v": 1
+        }
+      },
+      "icon": "/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQ3VycmVuY3kvUnVuZXMvRmlyZVJ1bmVUaWVyMiIsInNjYWxlIjoxLCJyZWFsbSI6InBvZTIifV0/2c6986b94c/FireRuneTier2.png",
+      "band": {
+        "cha": [
+          0.5,
+          0.5,
+          2
+        ],
+        "ex": [
+          4,
+          4,
+          2
+        ]
+      },
+      "spark": [
+        16.7381,
+        26.5052,
+        27.3988,
+        18.0306,
+        76.6932,
+        49.4088,
+        50.3653
+      ],
+      "seen": [
+        0,
+        12,
+        "ex>cha"
+      ]
+    },
+    {
       "id": "omen-of-dextral-necromancy",
       "name": "Omen of Dextral Necromancy",
       "cat": "ritual",
       "ex": 7,
       "div": 0.0333333,
-      "cha": 4.66667,
+      "cha": 5,
       "vol": 1,
       "liq": {
         "ex": {
           "s": 0,
-          "v": 7
+          "v": 112
         },
         "div": {
           "s": 0,
-          "v": 1
+          "v": 3
         },
         "cha": {
           "s": 0,
-          "v": 56
+          "v": 5
         }
       },
       "icon": "/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQ3VycmVuY3kvT21lbnMvT21lbk9uQWJ5c3NBZGRTdWZmaXhlcyIsInNjYWxlIjoxLCJyZWFsbSI6InBvZTIifV0/93e1dd20ce/OmenOnAbyssAddSuffixes.png",
       "band": {
         "cha": [
-          1,
           5,
-          12
+          5,
+          1
         ],
         "div": [
           0.0333333,
           0.0333333,
-          30
+          90
         ],
         "ex": [
           7,
           7,
-          1
+          16
         ]
       },
       "spark": [
@@ -3842,7 +3311,7 @@
         25.5121,
         172.119,
         53.4282,
-        162.383
+        122.064
       ],
       "seen": [
         0,
@@ -3851,34 +3320,781 @@
       ]
     },
     {
-      "id": "uncut-support-gem-2",
-      "name": "Uncut Support Gem (Level 2)",
+      "id": "uncut-skill-gem-19",
+      "name": "Uncut Skill Gem (Level 19)",
       "cat": "uncutgems",
-      "ex": 0.609756,
-      "div": null,
+      "ex": 0.479592,
+      "div": 0.141176,
       "cha": 1,
-      "vol": 11,
+      "vol": 13,
       "liq": {
         "ex": {
-          "s": 4,
-          "v": 25
+          "s": 0,
+          "v": 47
+        },
+        "div": {
+          "s": 0,
+          "v": 12
         },
         "cha": {
           "s": 0,
-          "v": 11
+          "v": 13
         }
       },
-      "icon": "/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvR2Vtcy9VbmN1dFN1cHBvcnRHZW0iLCJzY2FsZSI6MSwicmVhbG0iOiJwb2UyIn1d/d1ffe1c951/UncutSupportGem.png",
+      "icon": "/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvR2Vtcy9VbmN1dFNraWxsR2VtIiwic2NhbGUiOjEsInJlYWxtIjoicG9lMiJ9XQ/97f0ceba15/UncutSkillGem.png",
       "band": {
         "cha": [
           1,
           1,
-          11
+          13
+        ],
+        "div": [
+          0.125,
+          0.166667,
+          85
         ],
         "ex": [
+          0.0166667,
+          1.5,
+          98
+        ]
+      },
+      "spark": [
+        87.8107,
+        82.9453,
+        40.3692,
+        62.467,
+        54.5162,
+        62.9001,
+        66.8375
+      ],
+      "seen": [
+        2,
+        12,
+        "ex>div"
+      ]
+    },
+    {
+      "id": "uncut-skill-gem-6",
+      "name": "Uncut Skill Gem (Level 6)",
+      "cat": "uncutgems",
+      "ex": 0.666667,
+      "div": 0.384615,
+      "cha": null,
+      "vol": 9,
+      "liq": {
+        "ex": {
+          "s": 1,
+          "v": 6
+        },
+        "div": {
+          "s": 0,
+          "v": 5
+        }
+      },
+      "icon": "/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvR2Vtcy9VbmN1dFNraWxsR2VtIiwic2NhbGUiOjEsInJlYWxtIjoicG9lMiJ9XQ/97f0ceba15/UncutSkillGem.png",
+      "band": {
+        "ex": [
+          0.25,
+          1,
+          9
+        ],
+        "div": [
+          0.384615,
+          0.384615,
+          13
+        ]
+      },
+      "spark": [
+        62.2559,
+        139.5,
+        45.5,
+        35.6299,
+        125.846,
+        81.9754
+      ],
+      "seen": [
+        0,
+        12,
+        "ex>div"
+      ]
+    },
+    {
+      "id": "breachstone",
+      "name": "Breachstone",
+      "cat": "fragments",
+      "ex": 2,
+      "div": 0.5,
+      "cha": null,
+      "vol": 3,
+      "liq": {
+        "ex": {
+          "s": 1550,
+          "v": 6
+        },
+        "div": {
+          "s": 8588.33,
+          "v": 10
+        }
+      },
+      "icon": "/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQ3VycmVuY3kvQnJlYWNoL0JyZWFjaHN0b25lIiwic2NhbGUiOjEsInJlYWxtIjoicG9lMiJ9XQ/d60587d724/Breachstone.png",
+      "band": {
+        "div": [
           0.5,
-          0.909091,
-          41
+          0.5,
+          20
+        ],
+        "ex": [
+          2,
+          2,
+          3
+        ]
+      },
+      "spark": [
+        1048.24,
+        1071.18,
+        883.861,
+        843.062,
+        1902.83,
+        1258.4,
+        820.681
+      ],
+      "seen": [
+        5,
+        12,
+        "ex>div"
+      ]
+    },
+    {
+      "id": "expansive-alloy",
+      "name": "Expansive Alloy",
+      "cat": "verisium",
+      "ex": 3,
+      "div": null,
+      "cha": null,
+      "vol": 2,
+      "liq": {
+        "ex": {
+          "s": 6,
+          "v": 6
+        }
+      },
+      "icon": "/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQ3VycmVuY3kvRXhwZWRpdGlvbjIvU3RhbmRhcmRWZXJpc2l1bSIsInNjYWxlIjoxLCJyZWFsbSI6InBvZTIifV0/4ee9afb77c/StandardVerisium.png",
+      "band": {
+        "ex": [
+          1,
+          5,
+          2
+        ]
+      },
+      "spark": [
+        815.784,
+        431.5,
+        280.126,
+        486.052,
+        2028.44,
+        779.58,
+        447.899
+      ]
+    },
+    {
+      "id": "etcher",
+      "name": "Arcanist's Etcher",
+      "cat": "currency",
+      "ex": 0.111111,
+      "div": 0.04,
+      "cha": null,
+      "vol": 50,
+      "liq": {
+        "ex": {
+          "s": 399,
+          "v": 7
+        },
+        "div": {
+          "s": 212561,
+          "v": 2
+        }
+      },
+      "icon": "/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQ3VycmVuY3kvQ3VycmVuY3lXZWFwb25NYWdpY1F1YWxpdHkiLCJzY2FsZSI6MSwicmVhbG0iOiJwb2UyIn1d/516e8f1131/CurrencyWeaponMagicQuality.png",
+      "band": {
+        "div": [
+          0.04,
+          0.04,
+          50
+        ],
+        "ex": [
+          0.111111,
+          0.111111,
+          63
+        ]
+      },
+      "spark": [
+        18.8691,
+        34.2207,
+        9.21372,
+        13.6726,
+        26.7441,
+        19.6428,
+        22.2676
+      ],
+      "seen": [
+        1,
+        12,
+        "ex>div"
+      ]
+    },
+    {
+      "id": "an-audience-with-the-king",
+      "name": "An Audience with the King",
+      "cat": "fragments",
+      "ex": 1,
+      "div": 0.190476,
+      "cha": null,
+      "vol": 5,
+      "liq": {
+        "ex": {
+          "s": 709,
+          "v": 5
+        },
+        "div": {
+          "s": 25765,
+          "v": 4
+        }
+      },
+      "icon": "/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQ3VycmVuY3kvUml0dWFsL1Zvb2Rvb0tpbmdFZmZpZ3kiLCJzY2FsZSI6MSwicmVhbG0iOiJwb2UyIn1d/0b02c113cc/VoodooKingEffigy.png",
+      "band": {
+        "ex": [
+          1,
+          1,
+          5
+        ],
+        "div": [
+          0.166667,
+          0.333333,
+          21
+        ]
+      },
+      "spark": [
+        209.061,
+        193.93,
+        179.866,
+        191.889,
+        284.09,
+        167.979,
+        166.754
+      ],
+      "seen": [
+        3,
+        12,
+        "ex>div"
+      ]
+    },
+    {
+      "id": "greater-glacial-rune",
+      "name": "Greater Glacial Rune",
+      "cat": "runes",
+      "ex": 1,
+      "div": 0.142857,
+      "cha": 0.333333,
+      "vol": 5,
+      "liq": {
+        "ex": {
+          "s": 0,
+          "v": 5
+        },
+        "div": {
+          "s": 0,
+          "v": 1
+        },
+        "cha": {
+          "s": 0,
+          "v": 2
+        }
+      },
+      "icon": "/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQ3VycmVuY3kvUnVuZXMvQ29sZFJ1bmVUaWVyMiIsInNjYWxlIjoxLCJyZWFsbSI6InBvZTIifV0/9770dc929d/ColdRuneTier2.png",
+      "band": {
+        "cha": [
+          0.2,
+          1,
+          6
+        ],
+        "div": [
+          0.142857,
+          0.142857,
+          7
+        ],
+        "ex": [
+          1,
+          1,
+          5
+        ]
+      },
+      "spark": [
+        44.2232,
+        62.2914,
+        53.0871,
+        53.3408,
+        69.7447,
+        25.5858,
+        58.1505
+      ],
+      "seen": [
+        0,
+        12,
+        "ex>div"
+      ]
+    },
+    {
+      "id": "greater-resolve-rune",
+      "name": "Greater Resolve Rune",
+      "cat": "runes",
+      "ex": 1,
+      "div": 0.2,
+      "cha": null,
+      "vol": 5,
+      "liq": {
+        "ex": {
+          "s": 5,
+          "v": 49
+        },
+        "div": {
+          "s": 0,
+          "v": 1
+        }
+      },
+      "icon": "/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQ3VycmVuY3kvUnVuZXMvSW50UnVuZVRpZXIzIiwic2NhbGUiOjEsInJlYWxtIjoicG9lMiJ9XQ/badef31810/IntRuneTier3.png",
+      "band": {
+        "ex": [
+          1,
+          1,
+          49
+        ],
+        "div": [
+          0.2,
+          0.2,
+          5
+        ]
+      },
+      "spark": [
+        94.4137,
+        77.1709,
+        75.6997,
+        54.967,
+        152.384,
+        47.5484,
+        75.1376
+      ],
+      "seen": [
+        0,
+        12,
+        "ex>div"
+      ]
+    },
+    {
+      "id": "twilight-reliquary-key",
+      "name": "Twilight Reliquary Key",
+      "cat": "vaultkeys",
+      "ex": 5,
+      "div": 0.333333,
+      "cha": 1,
+      "vol": 1,
+      "liq": {
+        "ex": {
+          "s": 5,
+          "v": 5
+        },
+        "div": {
+          "s": 26838.5,
+          "v": 1
+        },
+        "cha": {
+          "s": 0,
+          "v": 1
+        }
+      },
+      "icon": "/gen/image/WzI4LDE0LHsiZiI6IjJESXRlbXMvTWFwcy9Ud2lsaWdodE9yZGVyUmVsaXF1YXJ5S2V5V29ybGQiLCJzY2FsZSI6MSwicmVhbG0iOiJwb2UyIn1d/11ce1d0bfd/TwilightOrderReliquaryKeyWorld.png",
+      "band": {
+        "ex": [
+          5,
+          5,
+          1
+        ],
+        "cha": [
+          1,
+          1,
+          1
+        ],
+        "div": [
+          0.333333,
+          0.333333,
+          3
+        ]
+      },
+      "spark": [
+        313.704,
+        39.9441,
+        98.3507,
+        105.678,
+        104.192,
+        213.542,
+        261.481
+      ],
+      "seen": [
+        4,
+        12,
+        "ex>div"
+      ]
+    },
+    {
+      "id": "uncut-spirit-gem-16",
+      "name": "Uncut Spirit Gem (Level 16)",
+      "cat": "uncutgems",
+      "ex": 5,
+      "div": 4,
+      "cha": 10,
+      "vol": 1,
+      "liq": {
+        "ex": {
+          "s": 190,
+          "v": 5
+        },
+        "div": {
+          "s": 0,
+          "v": 4
+        },
+        "cha": {
+          "s": 0,
+          "v": 40
+        }
+      },
+      "icon": "/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvR2Vtcy9VbmN1dFNraWxsR2VtQnVmZiIsInNjYWxlIjoxLCJyZWFsbSI6InBvZTIifV0/ab25e9aa3b/UncutSkillGemBuff.png",
+      "band": {
+        "cha": [
+          10,
+          10,
+          4
+        ],
+        "div": [
+          4,
+          4,
+          1
+        ],
+        "ex": [
+          5,
+          5,
+          1
+        ]
+      },
+      "spark": [
+        1917.21,
+        2808.4,
+        1789.05,
+        1975.93,
+        1965.31,
+        2218.64,
+        1989.14
+      ],
+      "seen": [
+        1,
+        12,
+        "ex>div"
+      ]
+    },
+    {
+      "id": "uncut-spirit-gem-13",
+      "name": "Uncut Spirit Gem (Level 13)",
+      "cat": "uncutgems",
+      "ex": 5,
+      "div": 1,
+      "cha": 20,
+      "vol": 1,
+      "liq": {
+        "ex": {
+          "s": 10,
+          "v": 5
+        },
+        "div": {
+          "s": 0,
+          "v": 7
+        },
+        "cha": {
+          "s": 0,
+          "v": 20
+        }
+      },
+      "icon": "/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvR2Vtcy9VbmN1dFNraWxsR2VtQnVmZiIsInNjYWxlIjoxLCJyZWFsbSI6InBvZTIifV0/ab25e9aa3b/UncutSkillGemBuff.png",
+      "band": {
+        "cha": [
+          20,
+          20,
+          1
+        ],
+        "div": [
+          1,
+          1,
+          7
+        ],
+        "ex": [
+          5,
+          5,
+          1
+        ]
+      },
+      "spark": [
+        298.033,
+        132.268,
+        94.4053,
+        218.447,
+        290.023,
+        478.814,
+        775.551
+      ],
+      "seen": [
+        0,
+        12,
+        "ex>cha"
+      ]
+    },
+    {
+      "id": "lesser-jewellers-orb",
+      "name": "Lesser Jeweller's Orb",
+      "cat": "currency",
+      "ex": 0.125,
+      "div": null,
+      "cha": null,
+      "vol": 32,
+      "liq": {
+        "ex": {
+          "s": 0,
+          "v": 4
+        }
+      },
+      "icon": "/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQ3VycmVuY3kvQ3VycmVuY3lSZXJvbGxTb2NrZXROdW1iZXJzMDEiLCJzY2FsZSI6MSwicmVhbG0iOiJwb2UyIn1d/b0b9a43ed8/CurrencyRerollSocketNumbers01.png",
+      "band": {
+        "ex": [
+          0.125,
+          0.125,
+          32
+        ]
+      },
+      "spark": [
+        0.0919538,
+        0.13837,
+        0.139272,
+        1.98734,
+        1.80629,
+        0.676574,
+        0.122201
+      ]
+    },
+    {
+      "id": "greater-storm-rune",
+      "name": "Greater Storm Rune",
+      "cat": "runes",
+      "ex": 2,
+      "div": 0.5,
+      "cha": 1,
+      "vol": 2,
+      "liq": {
+        "ex": {
+          "s": 0,
+          "v": 20
+        },
+        "div": {
+          "s": 0,
+          "v": 1
+        },
+        "cha": {
+          "s": 0,
+          "v": 4
+        }
+      },
+      "icon": "/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQ3VycmVuY3kvUnVuZXMvTGlnaHRuaW5nUnVuZVRpZXIyIiwic2NhbGUiOjEsInJlYWxtIjoicG9lMiJ9XQ/47c9eb3f9e/LightningRuneTier2.png",
+      "band": {
+        "cha": [
+          1,
+          1,
+          4
+        ],
+        "div": [
+          0.5,
+          0.5,
+          2
+        ],
+        "ex": [
+          2,
+          2,
+          10
+        ]
+      },
+      "spark": [
+        38.8637,
+        56.3477,
+        42.6605,
+        53.4153,
+        66.6711,
+        47.8153,
+        98.0626
+      ],
+      "seen": [
+        2,
+        12,
+        "ex>div"
+      ]
+    },
+    {
+      "id": "omen-of-chaotic-monsters",
+      "name": "Omen of Chaotic Monsters",
+      "cat": "ritual",
+      "ex": 2,
+      "div": 0.293103,
+      "cha": null,
+      "vol": 2,
+      "liq": {
+        "ex": {
+          "s": 120,
+          "v": 4
+        },
+        "div": {
+          "s": 244768,
+          "v": 17
+        }
+      },
+      "icon": "/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQ3VycmVuY3kvT21lbnMvT21lbk9uQ2hhb3NNYXBJdGVtUXVhbnRpdHkiLCJzY2FsZSI6MSwicmVhbG0iOiJwb2UyIn1d/dcd21d0252/OmenOnChaosMapItemQuantity.png",
+      "band": {
+        "div": [
+          0.25,
+          0.5,
+          58
+        ],
+        "ex": [
+          2,
+          2,
+          2
+        ]
+      },
+      "spark": [
+        104.782,
+        126.086,
+        104.153,
+        95.2227,
+        353.599,
+        271.537,
+        346.379
+      ],
+      "seen": [
+        3,
+        12,
+        "ex>div"
+      ]
+    },
+    {
+      "id": "uruks-smelting",
+      "name": "Uruk's Smelting",
+      "cat": "lineagesupportgems",
+      "ex": 2,
+      "div": null,
+      "cha": null,
+      "vol": 2,
+      "liq": {
+        "ex": {
+          "s": 0,
+          "v": 4
+        }
+      },
+      "icon": "/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvR2Vtcy9OZXcvTmV3U3VwcG9ydC9MaW5lYWdlL0xpbmVhZ2VBcm1vdXJCcmVhayIsInNjYWxlIjoxLCJyZWFsbSI6InBvZTIifV0/821e3c1334/LineageArmourBreak.png",
+      "band": {
+        "ex": [
+          2,
+          2,
+          2
+        ]
+      },
+      "spark": [
+        157.542,
+        348.776,
+        250.785,
+        209.419,
+        300.791,
+        161.767,
+        52.9063
+      ]
+    },
+    {
+      "id": "brutus-brain",
+      "name": "Brutus' Brain",
+      "cat": "lineagesupportgems",
+      "ex": 4,
+      "div": 6.53846,
+      "cha": null,
+      "vol": 1,
+      "liq": {
+        "ex": {
+          "s": 2,
+          "v": 4
+        },
+        "div": {
+          "s": 126678,
+          "v": 85
+        }
+      },
+      "icon": "/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvR2Vtcy9OZXcvTmV3U3VwcG9ydC9MaW5lYWdlL0xpbmVhZ2VNZWF0c2hpZWxkIiwic2NhbGUiOjEsInJlYWxtIjoicG9lMiJ9XQ/115edf7e2f/LineageMeatshield.png",
+      "band": {
+        "div": [
+          2,
+          30,
+          13
+        ],
+        "ex": [
+          4,
+          4,
+          1
+        ]
+      },
+      "spark": [
+        1940.5,
+        2910.33,
+        1645.31,
+        32899.7,
+        14855.9,
+        5426,
+        8078.27
+      ],
+      "seen": [
+        7,
+        12,
+        "ex>div"
+      ]
+    },
+    {
+      "id": "uncut-support-gem-2",
+      "name": "Uncut Support Gem (Level 2)",
+      "cat": "uncutgems",
+      "ex": 0.923077,
+      "div": 0.5,
+      "cha": null,
+      "vol": 4,
+      "liq": {
+        "ex": {
+          "s": 0,
+          "v": 24
+        },
+        "div": {
+          "s": 0,
+          "v": 2
+        }
+      },
+      "icon": "/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvR2Vtcy9VbmN1dFN1cHBvcnRHZW0iLCJzY2FsZSI6MSwicmVhbG0iOiJwb2UyIn1d/d1ffe1c951/UncutSupportGem.png",
+      "band": {
+        "div": [
+          0.5,
+          0.5,
+          4
+        ],
+        "ex": [
+          0.333333,
+          1,
+          26
         ]
       },
       "spark": [
@@ -3888,116 +4104,98 @@
         22.3182,
         24.3058,
         43.1177,
-        43.5553
+        57.9624
       ],
       "seen": [
         0,
         12,
-        "ex>cha"
+        "ex>div"
       ]
     },
     {
-      "id": "uncut-skill-gem-6",
-      "name": "Uncut Skill Gem (Level 6)",
+      "id": "uncut-skill-gem-15",
+      "name": "Uncut Skill Gem (Level 15)",
       "cat": "uncutgems",
-      "ex": 0.666667,
-      "div": null,
+      "ex": 0.137931,
+      "div": 0.04,
       "cha": null,
-      "vol": 9,
+      "vol": 25,
       "liq": {
         "ex": {
-          "s": 1,
-          "v": 6
-        }
-      },
-      "icon": "/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvR2Vtcy9VbmN1dFNraWxsR2VtIiwic2NhbGUiOjEsInJlYWxtIjoicG9lMiJ9XQ/97f0ceba15/UncutSkillGem.png",
-      "band": {
-        "ex": [
-          0.25,
-          1,
-          9
-        ]
-      },
-      "spark": [
-        62.2559,
-        139.5,
-        45.5,
-        35.6299,
-        125.846,
-        0.833333
-      ]
-    },
-    {
-      "id": "diluted-liquid-greed",
-      "name": "Diluted Liquid Greed",
-      "cat": "delirium",
-      "ex": 0.714286,
-      "div": null,
-      "cha": null,
-      "vol": 7,
-      "liq": {
-        "ex": {
-          "s": 22,
-          "v": 5
-        }
-      },
-      "icon": "/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQ3VycmVuY3kvRGlzdGlsbGVkRW1vdGlvbnMvRGlsdXRlZERpc3RpbGxlZEdyZWVkIiwic2NhbGUiOjEsInJlYWxtIjoicG9lMiJ9XQ/ddec210bbb/DilutedDistilledGreed.png",
-      "band": {
-        "ex": [
-          0.666667,
-          1,
-          7
-        ]
-      },
-      "spark": [
-        1,
-        35.5495,
-        15,
-        10.6723,
-        7.3576,
-        7.64644,
-        0.857143
-      ]
-    },
-    {
-      "id": "omen-of-putrefaction",
-      "name": "Omen of Putrefaction",
-      "cat": "ritual",
-      "ex": 5,
-      "div": 0.1,
-      "cha": null,
-      "vol": 1,
-      "liq": {
-        "ex": {
-          "s": 40,
-          "v": 5
+          "s": 0,
+          "v": 4
         },
         "div": {
           "s": 0,
           "v": 1
         }
       },
-      "icon": "/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQ3VycmVuY3kvT21lbnMvT21lbk9uQWJ5c3NWZWlsQWxsQW5kQ29ycnVwdCIsInNjYWxlIjoxLCJyZWFsbSI6InBvZTIifV0/8c706ec466/OmenOnAbyssVeilAllAndCorrupt.png",
+      "icon": "/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvR2Vtcy9VbmN1dFNraWxsR2VtIiwic2NhbGUiOjEsInJlYWxtIjoicG9lMiJ9XQ/97f0ceba15/UncutSkillGem.png",
       "band": {
-        "div": [
-          0.1,
-          0.1,
-          10
-        ],
         "ex": [
-          5,
-          5,
-          1
+          0.125,
+          0.142857,
+          29
+        ],
+        "div": [
+          0.04,
+          0.04,
+          25
         ]
       },
       "spark": [
-        20.6382,
-        14.5425,
-        20.8595,
-        33.4737,
-        47.1042,
-        59.5971,
-        90.1959
+        43.0699,
+        28.3681,
+        36.609,
+        15.6876,
+        4.91759,
+        20.2812
+      ],
+      "seen": [
+        0,
+        12,
+        "ex>div"
+      ]
+    },
+    {
+      "id": "regal",
+      "name": "Regal Orb",
+      "cat": "currency",
+      "ex": 0.1,
+      "div": 0.002,
+      "cha": null,
+      "vol": 30,
+      "liq": {
+        "ex": {
+          "s": 0,
+          "v": 3
+        },
+        "div": {
+          "s": 0,
+          "v": 1
+        }
+      },
+      "icon": "/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQ3VycmVuY3kvQ3VycmVuY3lVcGdyYWRlTWFnaWNUb1JhcmUiLCJzY2FsZSI6MSwicmVhbG0iOiJwb2UyIn1d/e8fb148e80/CurrencyUpgradeMagicToRare.png",
+      "band": {
+        "div": [
+          0.002,
+          0.002,
+          500
+        ],
+        "ex": [
+          0.1,
+          0.1,
+          30
+        ]
+      },
+      "spark": [
+        1.72976,
+        2.27623,
+        1.29507,
+        1.2665,
+        1.51118,
+        1.47019,
+        1.1153
       ],
       "seen": [
         0,
@@ -4012,11 +4210,11 @@
       "ex": 0.1,
       "div": null,
       "cha": null,
-      "vol": 50,
+      "vol": 30,
       "liq": {
         "ex": {
-          "s": 36,
-          "v": 5
+          "s": 33,
+          "v": 3
         }
       },
       "icon": "/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQ3VycmVuY3kvT21lbnMvT21lbkdhbWJsZU5vR29sZENvc3QiLCJzY2FsZSI6MSwicmVhbG0iOiJwb2UyIn1d/90225aff24/OmenGambleNoGoldCost.png",
@@ -4024,7 +4222,7 @@
         "ex": [
           0.1,
           0.1,
-          50
+          30
         ]
       },
       "spark": [
@@ -4034,588 +4232,205 @@
         17.0728,
         23.886,
         18.8886,
-        0.1125
+        0.108333
       ]
     },
     {
-      "id": "uncut-skill-gem-1",
-      "name": "Uncut Skill Gem (Level 1)",
-      "cat": "uncutgems",
-      "ex": 1,
-      "div": 7.08333,
-      "cha": null,
-      "vol": 5,
-      "liq": {
-        "ex": {
-          "s": 26,
-          "v": 5
-        },
-        "div": {
-          "s": 0,
-          "v": 85
-        }
-      },
-      "icon": "/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvR2Vtcy9VbmN1dFNraWxsR2VtIiwic2NhbGUiOjEsInJlYWxtIjoicG9lMiJ9XQ/97f0ceba15/UncutSkillGem.png",
-      "band": {
-        "div": [
-          7,
-          7.25,
-          12
-        ],
-        "ex": [
-          1,
-          1,
-          5
-        ]
-      },
-      "spark": [
-        2792.7,
-        3175.29,
-        1464.4,
-        2796.94,
-        10363.2,
-        3129.5,
-        3055.86
-      ],
-      "seen": [
-        2,
-        12,
-        "ex>div"
-      ]
-    },
-    {
-      "id": "brutus-brain",
-      "name": "Brutus' Brain",
-      "cat": "lineagesupportgems",
-      "ex": 5,
-      "div": 4.57143,
-      "cha": null,
-      "vol": 1,
-      "liq": {
-        "ex": {
-          "s": 2,
-          "v": 5
-        },
-        "div": {
-          "s": 153574,
-          "v": 64
-        }
-      },
-      "icon": "/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvR2Vtcy9OZXcvTmV3U3VwcG9ydC9MaW5lYWdlL0xpbmVhZ2VNZWF0c2hpZWxkIiwic2NhbGUiOjEsInJlYWxtIjoicG9lMiJ9XQ/115edf7e2f/LineageMeatshield.png",
-      "band": {
-        "div": [
-          3,
-          25,
-          14
-        ],
-        "ex": [
-          5,
-          5,
-          1
-        ]
-      },
-      "spark": [
-        1940.5,
-        2910.33,
-        1645.31,
-        32899.7,
-        14855.9,
-        5426,
-        8858.3
-      ],
-      "seen": [
-        6,
-        12,
-        "ex>div"
-      ]
-    },
-    {
-      "id": "uncut-skill-gem-18",
-      "name": "Uncut Skill Gem (Level 18)",
-      "cat": "uncutgems",
-      "ex": 0.111111,
-      "div": null,
-      "cha": 0.0465116,
-      "vol": 43,
-      "liq": {
-        "ex": {
-          "s": 0,
-          "v": 5
-        },
-        "cha": {
-          "s": 0,
-          "v": 2
-        }
-      },
-      "icon": "/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvR2Vtcy9VbmN1dFNraWxsR2VtIiwic2NhbGUiOjEsInJlYWxtIjoicG9lMiJ9XQ/97f0ceba15/UncutSkillGem.png",
-      "band": {
-        "cha": [
-          0.04,
-          0.0555556,
-          43
-        ],
-        "ex": [
-          0.1,
-          0.2,
-          45
-        ]
-      },
-      "spark": [
-        5.63878,
-        10.231,
-        1.71404,
-        3.08868,
-        6.21133,
-        3.62555,
-        2.38343
-      ],
-      "seen": [
-        0,
-        12,
-        "ex>cha"
-      ]
-    },
-    {
-      "id": "uruks-smelting",
-      "name": "Uruk's Smelting",
-      "cat": "lineagesupportgems",
-      "ex": 4,
-      "div": null,
-      "cha": 1,
-      "vol": 1,
-      "liq": {
-        "ex": {
-          "s": 0,
-          "v": 4
-        },
-        "cha": {
-          "s": 0,
-          "v": 1
-        }
-      },
-      "icon": "/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvR2Vtcy9OZXcvTmV3U3VwcG9ydC9MaW5lYWdlL0xpbmVhZ2VBcm1vdXJCcmVhayIsInNjYWxlIjoxLCJyZWFsbSI6InBvZTIifV0/821e3c1334/LineageArmourBreak.png",
-      "band": {
-        "cha": [
-          1,
-          1,
-          1
-        ],
-        "ex": [
-          4,
-          4,
-          1
-        ]
-      },
-      "spark": [
-        157.542,
-        348.776,
-        250.785,
-        209.419,
-        300.791,
-        161.767,
-        103.813
-      ],
-      "seen": [
-        0,
-        12,
-        "ex>cha"
-      ]
-    },
-    {
-      "id": "etcher",
-      "name": "Arcanist's Etcher",
-      "cat": "currency",
-      "ex": 0.111111,
-      "div": 0.0382514,
-      "cha": 0.0133333,
-      "vol": 36,
-      "liq": {
-        "ex": {
-          "s": 404,
-          "v": 4
-        },
-        "div": {
-          "s": 197452,
-          "v": 7
-        },
-        "cha": {
-          "s": 203.625,
-          "v": 1
-        }
-      },
-      "icon": "/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQ3VycmVuY3kvQ3VycmVuY3lXZWFwb25NYWdpY1F1YWxpdHkiLCJzY2FsZSI6MSwicmVhbG0iOiJwb2UyIn1d/516e8f1131/CurrencyWeaponMagicQuality.png",
-      "band": {
-        "cha": [
-          0.0133333,
-          0.0133333,
-          75
-        ],
-        "div": [
-          0.030303,
-          0.04,
-          183
-        ],
-        "ex": [
-          0.111111,
-          0.111111,
-          36
-        ]
-      },
-      "spark": [
-        18.8691,
-        34.2207,
-        9.21372,
-        13.6726,
-        26.7441,
-        19.6428,
-        23.8701
-      ],
-      "seen": [
-        1,
-        12,
-        "ex>div"
-      ]
-    },
-    {
-      "id": "greater-rebirth-rune",
-      "name": "Greater Rebirth Rune",
-      "cat": "runes",
-      "ex": 1,
-      "div": null,
-      "cha": null,
-      "vol": 3,
-      "liq": {
-        "ex": {
-          "s": 0,
-          "v": 3
-        }
-      },
-      "icon": "/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQ3VycmVuY3kvUnVuZXMvTGlmZVJlY292ZXJ5UnVuZVRpZXIyIiwic2NhbGUiOjEsInJlYWxtIjoicG9lMiJ9XQ/41b22fb4e5/LifeRecoveryRuneTier2.png",
-      "band": {
-        "ex": [
-          1,
-          1,
-          3
-        ]
-      },
-      "spark": [
-        37.3792,
-        21.1427,
-        4,
-        173.169,
-        46.2124,
-        1
-      ]
-    },
-    {
-      "id": "eshs-catalyst",
-      "name": "Esh's Catalyst",
+      "id": "xophs-catalyst",
+      "name": "Xoph's Catalyst",
       "cat": "breach",
       "ex": 3,
-      "div": 0.478261,
+      "div": 0.5,
       "cha": null,
       "vol": 1,
       "liq": {
         "ex": {
-          "s": 2316,
+          "s": 6921,
           "v": 3
         },
         "div": {
-          "s": 0,
-          "v": 44
+          "s": 65486,
+          "v": 5
         }
       },
-      "icon": "/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQ3VycmVuY3kvQnJlYWNoL0JyZWFjaENhdGFseXN0TGlnaHRuaW5nIiwic2NhbGUiOjEsInJlYWxtIjoicG9lMiJ9XQ/299e62fc33/BreachCatalystLightning.png",
+      "icon": "/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQ3VycmVuY3kvQnJlYWNoL0JyZWFjaENhdGFseXN0RmlyZSIsInNjYWxlIjoxLCJyZWFsbSI6InBvZTIifV0/05b1999374/BreachCatalystFire.png",
       "band": {
+        "div": [
+          0.5,
+          0.5,
+          10
+        ],
         "ex": [
           3,
           3,
           1
-        ],
-        "div": [
-          0.4375,
-          0.5,
-          92
         ]
       },
       "spark": [
-        166.161,
-        622.519,
-        36.382,
-        151.951,
-        263.459,
-        198.816,
-        358.964
+        109.892,
+        65.8374,
+        74.9862,
+        190.056,
+        242.458,
+        133.119,
+        189.435
       ],
       "seen": [
-        4,
+        7,
         12,
         "ex>div"
       ]
     },
     {
-      "id": "uncut-skill-gem-3",
-      "name": "Uncut Skill Gem (Level 3)",
+      "id": "uncut-skill-gem-17",
+      "name": "Uncut Skill Gem (Level 17)",
       "cat": "uncutgems",
-      "ex": 1,
+      "ex": 0.0681818,
       "div": null,
-      "cha": null,
-      "vol": 3,
+      "cha": 0.025,
+      "vol": 40,
       "liq": {
         "ex": {
-          "s": 18,
-          "v": 3
-        }
-      },
-      "icon": "/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvR2Vtcy9VbmN1dFNraWxsR2VtIiwic2NhbGUiOjEsInJlYWxtIjoicG9lMiJ9XQ/97f0ceba15/UncutSkillGem.png",
-      "band": {
-        "ex": [
-          1,
-          1,
-          3
-        ]
-      },
-      "spark": [
-        1,
-        1047.71,
-        63.098,
-        767.601,
-        274.672,
-        320.242,
-        93.5206
-      ]
-    },
-    {
-      "id": "uncut-skill-gem-4",
-      "name": "Uncut Skill Gem (Level 4)",
-      "cat": "uncutgems",
-      "ex": 1,
-      "div": null,
-      "cha": null,
-      "vol": 3,
-      "liq": {
-        "ex": {
-          "s": 1,
-          "v": 3
-        }
-      },
-      "icon": "/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvR2Vtcy9VbmN1dFNraWxsR2VtIiwic2NhbGUiOjEsInJlYWxtIjoicG9lMiJ9XQ/97f0ceba15/UncutSkillGem.png",
-      "band": {
-        "ex": [
-          1,
-          1,
-          3
-        ]
-      },
-      "spark": [
-        175.957,
-        198.433,
-        28,
-        32.3257,
-        126.831,
-        1
-      ]
-    },
-    {
-      "id": "uncut-skill-gem-5",
-      "name": "Uncut Skill Gem (Level 5)",
-      "cat": "uncutgems",
-      "ex": 1,
-      "div": 0.571429,
-      "cha": null,
-      "vol": 3,
-      "liq": {
-        "ex": {
-          "s": 10,
-          "v": 3
-        },
-        "div": {
           "s": 0,
-          "v": 4
+          "v": 9
+        },
+        "cha": {
+          "s": 0,
+          "v": 1
         }
       },
       "icon": "/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvR2Vtcy9VbmN1dFNraWxsR2VtIiwic2NhbGUiOjEsInJlYWxtIjoicG9lMiJ9XQ/97f0ceba15/UncutSkillGem.png",
       "band": {
         "ex": [
-          1,
-          1,
-          3
+          0.0357143,
+          0.0833333,
+          132
         ],
-        "div": [
-          0.571429,
-          0.571429,
-          7
+        "cha": [
+          0.025,
+          0.025,
+          40
         ]
       },
       "spark": [
-        39.1771,
-        255.816,
-        352.246,
-        375.833,
-        3817.28,
-        1844.27,
-        348.702
+        37.5373,
+        0.267556,
+        4.97813,
+        3.23016,
+        31.4137,
+        1.67673,
+        0.482687
       ],
       "seen": [
         0,
         12,
-        "ex>div"
+        "ex>cha"
       ]
     },
     {
-      "id": "bhatairs-vengeance",
-      "name": "Bhatair's Vengeance",
-      "cat": "lineagesupportgems",
+      "id": "essence-of-the-infinite",
+      "name": "Essence of the Infinite",
+      "cat": "essences",
       "ex": 1,
       "div": null,
       "cha": null,
-      "vol": 3,
+      "vol": 2,
       "liq": {
         "ex": {
           "s": 0,
-          "v": 3
+          "v": 2
         }
       },
-      "icon": "/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvR2Vtcy9OZXcvTmV3U3VwcG9ydC9MaW5lYWdlL1NoYXR0ZXJlZEZhbmciLCJzY2FsZSI6MSwicmVhbG0iOiJwb2UyIn1d/ed794a9e4b/ShatteredFang.png",
+      "icon": "/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQ3VycmVuY3kvRXNzZW5jZS9BdHRyaWJ1dGVFc3NlbmNlIiwic2NhbGUiOjEsInJlYWxtIjoicG9lMiJ9XQ/58f9516082/AttributeEssence.png",
       "band": {
         "ex": [
           1,
           1,
-          3
+          2
         ]
       },
       "spark": [
-        40,
-        132.008,
-        60.2564,
-        48.7033,
-        135.077,
-        26.272,
+        53.8547,
+        0.145455,
         1
       ]
     },
     {
-      "id": "uncut-spirit-gem-18",
-      "name": "Uncut Spirit Gem (Level 18)",
-      "cat": "uncutgems",
-      "ex": 0.15625,
-      "div": 0.111111,
+      "id": "omen-of-chaotic-effectiveness",
+      "name": "Omen of Chaotic Effectiveness",
+      "cat": "ritual",
+      "ex": 2,
+      "div": 0.537037,
       "cha": null,
-      "vol": 18,
+      "vol": 1,
       "liq": {
         "ex": {
-          "s": 36,
-          "v": 5
+          "s": 416,
+          "v": 2
         },
         "div": {
-          "s": 0,
-          "v": 2
+          "s": 111648,
+          "v": 29
         }
       },
-      "icon": "/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvR2Vtcy9VbmN1dFNraWxsR2VtQnVmZiIsInNjYWxlIjoxLCJyZWFsbSI6InBvZTIifV0/ab25e9aa3b/UncutSkillGemBuff.png",
-      "band": {
-        "ex": [
-          0.1,
-          1,
-          32
-        ],
-        "div": [
-          0.111111,
-          0.111111,
-          18
-        ]
-      },
-      "spark": [
-        89.9133,
-        154.839,
-        61.3302,
-        96.8787,
-        86.0891,
-        47.6682,
-        39.6883
-      ],
-      "seen": [
-        0,
-        12,
-        "ex>div"
-      ]
-    },
-    {
-      "id": "uncut-skill-gem-14",
-      "name": "Uncut Skill Gem (Level 14)",
-      "cat": "uncutgems",
-      "ex": 0.0508475,
-      "div": 0.0392157,
-      "cha": null,
-      "vol": 51,
-      "liq": {
-        "ex": {
-          "s": 0,
-          "v": 6
-        },
-        "div": {
-          "s": 0,
-          "v": 2
-        }
-      },
-      "icon": "/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvR2Vtcy9VbmN1dFNraWxsR2VtIiwic2NhbGUiOjEsInJlYWxtIjoicG9lMiJ9XQ/97f0ceba15/UncutSkillGem.png",
+      "icon": "/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQ3VycmVuY3kvT21lbnMvT21lbk9uQ2hhb3NNYXBNb25zdGVyRWZmZWN0aXZlbmVzcyIsInNjYWxlIjoxLCJyZWFsbSI6InBvZTIifV0/1dc9f3dea9/OmenOnChaosMapMonsterEffectiveness.png",
       "band": {
         "div": [
-          0.0384615,
-          0.04,
-          51
-        ],
-        "ex": [
-          0.04,
           0.25,
-          118
+          1,
+          54
+        ],
+        "ex": [
+          2,
+          2,
+          1
         ]
       },
       "spark": [
-        0.261111,
-        15.7809,
-        2.97195,
-        5.13161,
-        4.53763,
-        10.312,
-        5.93853
+        354.717,
+        353.183,
+        305.155,
+        331.194,
+        1456.14,
+        538.525,
+        768.94
       ],
       "seen": [
-        0,
+        9,
         12,
         "ex>div"
       ]
     },
     {
-      "id": "uncut-skill-gem-16",
-      "name": "Uncut Skill Gem (Level 16)",
-      "cat": "uncutgems",
-      "ex": 0.2,
+      "id": "chayulas-catalyst",
+      "name": "Chayula's Catalyst",
+      "cat": "breach",
+      "ex": 2,
       "div": null,
       "cha": null,
-      "vol": 10,
+      "vol": 1,
       "liq": {
         "ex": {
-          "s": 0,
+          "s": 1422,
           "v": 2
         }
       },
-      "icon": "/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvR2Vtcy9VbmN1dFNraWxsR2VtIiwic2NhbGUiOjEsInJlYWxtIjoicG9lMiJ9XQ/97f0ceba15/UncutSkillGem.png",
+      "icon": "/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQ3VycmVuY3kvQnJlYWNoL0JyZWFjaENhdGFseXN0Q2hhb3MiLCJzY2FsZSI6MSwicmVhbG0iOiJwb2UyIn1d/c80d8d7b1b/BreachCatalystChaos.png",
       "band": {
         "ex": [
-          0.2,
-          0.2,
-          10
+          2,
+          2,
+          1
         ]
       },
       "spark": [
-        5.09809,
-        0.333333,
-        4.88889,
-        6.10159,
-        55.5659,
-        34.5511,
-        19.5956
+        193.359,
+        92.9133,
+        152.342,
+        316.713,
+        591.472,
+        367.585,
+        295.894
       ]
     },
     {
@@ -4623,13 +4438,17 @@
       "name": "Vilenta's Propulsion",
       "cat": "lineagesupportgems",
       "ex": 2,
-      "div": null,
+      "div": 0.333333,
       "cha": null,
       "vol": 1,
       "liq": {
         "ex": {
           "s": 0,
           "v": 2
+        },
+        "div": {
+          "s": 0,
+          "v": 1
         }
       },
       "icon": "/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvR2Vtcy9OZXcvTmV3U3VwcG9ydC9MaW5lYWdlL0xpbmVhZ2VWaWxlbnRhIiwic2NhbGUiOjEsInJlYWxtIjoicG9lMiJ9XQ/abda900f3c/LineageVilenta.png",
@@ -4638,6 +4457,11 @@
           2,
           2,
           1
+        ],
+        "div": [
+          0.333333,
+          0.333333,
+          3
         ]
       },
       "spark": [
@@ -4647,21 +4471,150 @@
         101.83,
         323.9,
         208.751,
-        89.6271
+        149.38
+      ],
+      "seen": [
+        0,
+        12,
+        "ex>div"
       ]
     },
     {
-      "id": "uncut-skill-gem-8",
-      "name": "Uncut Skill Gem (Level 8)",
-      "cat": "uncutgems",
+      "id": "diluted-liquid-guilt",
+      "name": "Diluted Liquid Guilt",
+      "cat": "delirium",
       "ex": 1,
-      "div": 0.5,
+      "div": null,
       "cha": null,
       "vol": 2,
       "liq": {
         "ex": {
-          "s": 4,
-          "v": 4
+          "s": 1,
+          "v": 2
+        }
+      },
+      "icon": "/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQ3VycmVuY3kvRGlzdGlsbGVkRW1vdGlvbnMvRGlsdXRlZERpc3RpbGxlZEd1aWx0Iiwic2NhbGUiOjEsInJlYWxtIjoicG9lMiJ9XQ/ddbd513a9b/DilutedDistilledGuilt.png",
+      "band": {
+        "ex": [
+          1,
+          1,
+          2
+        ]
+      },
+      "spark": [
+        1.14,
+        8.81481,
+        13.1346,
+        1,
+        80.5721,
+        4.12856,
+        1
+      ]
+    },
+    {
+      "id": "omen-of-sinistral-necromancy",
+      "name": "Omen of Sinistral Necromancy",
+      "cat": "ritual",
+      "ex": 1,
+      "div": 0.25,
+      "cha": null,
+      "vol": 2,
+      "liq": {
+        "ex": {
+          "s": 385,
+          "v": 2
+        },
+        "div": {
+          "s": 0,
+          "v": 6
+        }
+      },
+      "icon": "/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQ3VycmVuY3kvT21lbnMvT21lbk9uQWJ5c3NBZGRQcmVmaXhlcyIsInNjYWxlIjoxLCJyZWFsbSI6InBvZTIifV0/1c0a646414/OmenOnAbyssAddPrefixes.png",
+      "band": {
+        "div": [
+          0.25,
+          0.25,
+          24
+        ],
+        "ex": [
+          1,
+          1,
+          2
+        ]
+      },
+      "spark": [
+        86.5584,
+        90.2182,
+        46.7047,
+        76.7962,
+        239.044,
+        185.555,
+        191.453
+      ],
+      "seen": [
+        1,
+        12,
+        "ex>div"
+      ]
+    },
+    {
+      "id": "omen-of-the-sovereign",
+      "name": "Omen of the Sovereign",
+      "cat": "ritual",
+      "ex": 0.153846,
+      "div": 0.0322581,
+      "cha": null,
+      "vol": 13,
+      "liq": {
+        "ex": {
+          "s": 0,
+          "v": 2
+        },
+        "div": {
+          "s": 0,
+          "v": 1
+        }
+      },
+      "icon": "/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQ3VycmVuY3kvT21lbnMvT21lbk9uQWJ5c3NHdWFyZW50ZWVkTGljaFR5cGVNb2QxIiwic2NhbGUiOjEsInJlYWxtIjoicG9lMiJ9XQ/a4962e6d7b/OmenOnAbyssGuarenteedLichTypeMod1.png",
+      "band": {
+        "div": [
+          0.0322581,
+          0.0322581,
+          31
+        ],
+        "ex": [
+          0.153846,
+          0.153846,
+          13
+        ]
+      },
+      "spark": [
+        2.90224,
+        7.29365,
+        3.87614,
+        4.62443,
+        10.0209,
+        6.7369,
+        24.4441
+      ],
+      "seen": [
+        0,
+        12,
+        "ex>div"
+      ]
+    },
+    {
+      "id": "uncut-skill-gem-13",
+      "name": "Uncut Skill Gem (Level 13)",
+      "cat": "uncutgems",
+      "ex": 0.25,
+      "div": 0.2,
+      "cha": null,
+      "vol": 5,
+      "liq": {
+        "ex": {
+          "s": 1,
+          "v": 2
         },
         "div": {
           "s": 0,
@@ -4671,24 +4624,24 @@
       "icon": "/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvR2Vtcy9VbmN1dFNraWxsR2VtIiwic2NhbGUiOjEsInJlYWxtIjoicG9lMiJ9XQ/97f0ceba15/UncutSkillGem.png",
       "band": {
         "div": [
-          0.5,
-          0.5,
-          2
+          0.2,
+          0.2,
+          5
         ],
         "ex": [
-          0.333333,
-          3,
-          4
+          0.166667,
+          0.5,
+          8
         ]
       },
       "spark": [
-        212,
-        173.111,
-        284.672,
-        239.26,
-        1068.78,
-        2338.99,
-        166.872
+        0.5,
+        1.66667,
+        43.0286,
+        0.8125,
+        77.0965,
+        41.8376,
+        41.4952
       ],
       "seen": [
         0,
@@ -4697,227 +4650,55 @@
       ]
     },
     {
-      "id": "romiras-requital",
-      "name": "Romira's Requital",
-      "cat": "lineagesupportgems",
-      "ex": 1,
-      "div": null,
-      "cha": null,
-      "vol": 2,
-      "liq": {
-        "ex": {
-          "s": 0,
-          "v": 2
-        }
-      },
-      "icon": "/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvR2Vtcy9OZXcvTmV3U3VwcG9ydC9MaW5lYWdlL0xpbmVhZ2VSb21pcmEiLCJzY2FsZSI6MSwicmVhbG0iOiJwb2UyIn1d/62c07d95f0/LineageRomira.png",
-      "band": {
-        "ex": [
-          1,
-          1,
-          2
-        ]
-      },
-      "spark": [
-        116.972,
-        88.7784,
-        122.952,
-        183.525,
-        112.253,
-        144.426,
-        89.9798
-      ]
-    },
-    {
-      "id": "diluted-liquid-ire",
-      "name": "Diluted Liquid Ire",
-      "cat": "delirium",
-      "ex": 0.333333,
-      "div": null,
+      "id": "uncut-skill-gem-3",
+      "name": "Uncut Skill Gem (Level 3)",
+      "cat": "uncutgems",
+      "ex": 0.166667,
+      "div": 0.5,
       "cha": null,
       "vol": 6,
       "liq": {
         "ex": {
+          "s": 2,
+          "v": 1
+        },
+        "div": {
           "s": 0,
-          "v": 2
+          "v": 3
         }
       },
-      "icon": "/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQ3VycmVuY3kvRGlzdGlsbGVkRW1vdGlvbnMvRGlsdXRlZERpc3RpbGxlZElyZSIsInNjYWxlIjoxLCJyZWFsbSI6InBvZTIifV0/623d6e522b/DilutedDistilledIre.png",
+      "icon": "/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvR2Vtcy9VbmN1dFNraWxsR2VtIiwic2NhbGUiOjEsInJlYWxtIjoicG9lMiJ9XQ/97f0ceba15/UncutSkillGem.png",
       "band": {
+        "div": [
+          0.5,
+          0.5,
+          6
+        ],
         "ex": [
-          0.2,
-          1,
+          0.166667,
+          0.166667,
           6
         ]
       },
       "spark": [
-        3.77095,
-        0.763111,
-        0.9895,
-        0.666667,
-        62.0068,
-        1.09072,
-        0.333333
+        1,
+        1047.71,
+        63.098,
+        767.601,
+        274.672,
+        320.242,
+        151.837
+      ],
+      "seen": [
+        0,
+        12,
+        "ex>div"
       ]
     },
     {
-      "id": "transmute",
-      "name": "Orb of Transmutation",
-      "cat": "currency",
-      "ex": 0.02,
-      "div": null,
-      "cha": null,
-      "vol": 50,
-      "liq": {
-        "ex": {
-          "s": 0,
-          "v": 1
-        }
-      },
-      "icon": "/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQ3VycmVuY3kvQ3VycmVuY3lVcGdyYWRlVG9NYWdpYyIsInNjYWxlIjoxLCJyZWFsbSI6InBvZTIifV0/2f8e1ff9f8/CurrencyUpgradeToMagic.png",
-      "band": {
-        "ex": [
-          0.02,
-          0.02,
-          50
-        ]
-      },
-      "spark": [
-        0.100747,
-        2.15535,
-        0.0333333,
-        1.94109,
-        0.904897,
-        0.128675,
-        0.02
-      ]
-    },
-    {
-      "id": "lesser-body-rune",
-      "name": "Lesser Body Rune",
+      "id": "courtesan-mannans-rune-of-cruelty",
+      "name": "Courtesan Mannan's Rune of Cruelty",
       "cat": "runes",
-      "ex": 1,
-      "div": null,
-      "cha": null,
-      "vol": 1,
-      "liq": {
-        "ex": {
-          "s": 0,
-          "v": 1
-        }
-      },
-      "icon": "/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQ3VycmVuY3kvUnVuZXMvTGlmZVJ1bmVUaWVyMSIsInNjYWxlIjoxLCJyZWFsbSI6InBvZTIifV0/edcef0a1c6/LifeRuneTier1.png",
-      "band": {
-        "ex": [
-          1,
-          1,
-          1
-        ]
-      },
-      "spark": [
-        1.5,
-        134.176,
-        56.1228,
-        1
-      ]
-    },
-    {
-      "id": "greater-vision-rune",
-      "name": "Greater Vision Rune",
-      "cat": "runes",
-      "ex": 1,
-      "div": null,
-      "cha": null,
-      "vol": 1,
-      "liq": {
-        "ex": {
-          "s": 247,
-          "v": 1
-        }
-      },
-      "icon": "/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQ3VycmVuY3kvUnVuZXMvQWNjdXJhY3lSdW5lVGllcjIiLCJzY2FsZSI6MSwicmVhbG0iOiJwb2UyIn1d/88ab9b96b4/AccuracyRuneTier2.png",
-      "band": {
-        "ex": [
-          1,
-          1,
-          1
-        ]
-      },
-      "spark": [
-        19.5,
-        55.2948,
-        26.687,
-        946.811,
-        2471,
-        1064.64,
-        670.348
-      ]
-    },
-    {
-      "id": "greater-essence-of-the-body",
-      "name": "Greater Essence of the Body",
-      "cat": "essences",
-      "ex": 1,
-      "div": null,
-      "cha": null,
-      "vol": 1,
-      "liq": {
-        "ex": {
-          "s": 0,
-          "v": 1
-        }
-      },
-      "icon": "/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQ3VycmVuY3kvRXNzZW5jZS9HcmVhdGVyTGlmZUVzc2VuY2UiLCJzY2FsZSI6MSwicmVhbG0iOiJwb2UyIn1d/8906b401fe/GreaterLifeEssence.png",
-      "band": {
-        "ex": [
-          1,
-          1,
-          1
-        ]
-      },
-      "spark": [
-        191.559,
-        1,
-        1,
-        1,
-        26.8724,
-        1
-      ]
-    },
-    {
-      "id": "soul-core-of-cholotl",
-      "name": "Soul Core of Cholotl",
-      "cat": "ultimatum",
-      "ex": 1,
-      "div": null,
-      "cha": null,
-      "vol": 1,
-      "liq": {
-        "ex": {
-          "s": 9,
-          "v": 1
-        }
-      },
-      "icon": "/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQ3VycmVuY3kvU291bENvcmVzL0dyZWF0ZXJTb3VsQ29yZURleCIsInNjYWxlIjoxLCJyZWFsbSI6InBvZTIifV0/c732c8a579/GreaterSoulCoreDex.png",
-      "band": {
-        "ex": [
-          1,
-          1,
-          1
-        ]
-      },
-      "spark": [
-        1,
-        3934.33,
-        13686.4,
-        10862.5,
-        6696.48
-      ]
-    },
-    {
-      "id": "xipocados-soul-core-of-dominion",
-      "name": "Xipocado's Soul Core of Dominion",
-      "cat": "ultimatum",
       "ex": 1,
       "div": 5,
       "cha": null,
@@ -4932,7 +4713,7 @@
           "v": 5
         }
       },
-      "icon": "/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQ3VycmVuY3kvU291bENvcmVzL05ld1NvdWxDb3JlTWluaW9uIiwic2NhbGUiOjEsInJlYWxtIjoicG9lMiJ9XQ/b1e7975db2/NewSoulCoreMinion.png",
+      "icon": "/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQ3VycmVuY3kvUnVuZXMvTmV3UnVuZTExIiwic2NhbGUiOjEsInJlYWxtIjoicG9lMiJ9XQ/da1b427b23/NewRune11.png",
       "band": {
         "ex": [
           1,
@@ -4946,12 +4727,13 @@
         ]
       },
       "spark": [
-        1608.19,
-        1345.72,
-        1160.63,
-        4858.6,
-        2732.43,
-        2493.58
+        950.727,
+        1611.94,
+        1179.63,
+        565.808,
+        5094.5,
+        3659.42,
+        3835.26
       ],
       "seen": [
         0,
@@ -4960,12 +4742,89 @@
       ]
     },
     {
-      "id": "preserved-jawbone",
-      "name": "Preserved Jawbone",
-      "cat": "abyss",
+      "id": "uncut-skill-gem-16",
+      "name": "Uncut Skill Gem (Level 16)",
+      "cat": "uncutgems",
+      "ex": 0.25,
+      "div": null,
+      "cha": null,
+      "vol": 4,
+      "liq": {
+        "ex": {
+          "s": 0,
+          "v": 1
+        }
+      },
+      "icon": "/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvR2Vtcy9VbmN1dFNraWxsR2VtIiwic2NhbGUiOjEsInJlYWxtIjoicG9lMiJ9XQ/97f0ceba15/UncutSkillGem.png",
+      "band": {
+        "ex": [
+          0.25,
+          0.25,
+          4
+        ]
+      },
+      "spark": [
+        5.09809,
+        0.333333,
+        4.88889,
+        6.10159,
+        55.5659,
+        34.5511,
+        13.1471
+      ]
+    },
+    {
+      "id": "uncut-skill-gem-4",
+      "name": "Uncut Skill Gem (Level 4)",
+      "cat": "uncutgems",
       "ex": 1,
-      "div": 0.190476,
-      "cha": 0.913043,
+      "div": 0.5,
+      "cha": null,
+      "vol": 1,
+      "liq": {
+        "ex": {
+          "s": 0,
+          "v": 1
+        },
+        "div": {
+          "s": 0,
+          "v": 1
+        }
+      },
+      "icon": "/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvR2Vtcy9VbmN1dFNraWxsR2VtIiwic2NhbGUiOjEsInJlYWxtIjoicG9lMiJ9XQ/97f0ceba15/UncutSkillGem.png",
+      "band": {
+        "div": [
+          0.5,
+          0.5,
+          2
+        ],
+        "ex": [
+          1,
+          1,
+          1
+        ]
+      },
+      "spark": [
+        175.957,
+        198.433,
+        28,
+        32.3257,
+        126.831,
+        179.59
+      ],
+      "seen": [
+        0,
+        12,
+        "ex>div"
+      ]
+    },
+    {
+      "id": "uncut-skill-gem-2",
+      "name": "Uncut Skill Gem (Level 2)",
+      "cat": "uncutgems",
+      "ex": 1,
+      "div": 0.285714,
+      "cha": null,
       "vol": 1,
       "liq": {
         "ex": {
@@ -4973,132 +4832,31 @@
           "v": 1
         },
         "div": {
-          "s": 997.232,
-          "v": 4
-        },
-        "cha": {
-          "s": 0,
-          "v": 21
-        }
-      },
-      "icon": "/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQ3VycmVuY3kvQWJ5c3MvUHJlc2VydmVkSmF3Ym9uZSIsInNjYWxlIjoxLCJyZWFsbSI6InBvZTIifV0/2bb7939b21/PreservedJawbone.png",
-      "band": {
-        "ex": [
-          1,
-          1,
-          1
-        ],
-        "cha": [
-          0.909091,
-          1,
-          23
-        ],
-        "div": [
-          0.181818,
-          0.2,
-          21
-        ]
-      },
-      "spark": [
-        20.0369,
-        7.49246,
-        6.88129,
-        11.3873,
-        87.1223,
-        141.817,
-        175.829
-      ],
-      "seen": [
-        5,
-        12,
-        "ex>div"
-      ]
-    },
-    {
-      "id": "uncut-spirit-gem-17",
-      "name": "Uncut Spirit Gem (Level 17)",
-      "cat": "uncutgems",
-      "ex": 0.5,
-      "div": 0.25,
-      "cha": null,
-      "vol": 2,
-      "liq": {
-        "ex": {
-          "s": 0,
-          "v": 1
-        },
-        "div": {
-          "s": 0,
-          "v": 1
-        }
-      },
-      "icon": "/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvR2Vtcy9VbmN1dFNraWxsR2VtQnVmZiIsInNjYWxlIjoxLCJyZWFsbSI6InBvZTIifV0/ab25e9aa3b/UncutSkillGemBuff.png",
-      "band": {
-        "div": [
-          0.25,
-          0.25,
-          4
-        ],
-        "ex": [
-          0.5,
-          0.5,
-          2
-        ]
-      },
-      "spark": [
-        422.737,
-        187.909,
-        99.4643,
-        148.065,
-        185.152,
-        115.758,
-        123.813
-      ],
-      "seen": [
-        1,
-        12,
-        "ex>div"
-      ]
-    },
-    {
-      "id": "uncut-skill-gem-12",
-      "name": "Uncut Skill Gem (Level 12)",
-      "cat": "uncutgems",
-      "ex": 0.1,
-      "div": 0.0645161,
-      "cha": null,
-      "vol": 10,
-      "liq": {
-        "ex": {
-          "s": 0,
-          "v": 1
-        },
-        "div": {
           "s": 0,
           "v": 2
         }
       },
       "icon": "/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvR2Vtcy9VbmN1dFNraWxsR2VtIiwic2NhbGUiOjEsInJlYWxtIjoicG9lMiJ9XQ/97f0ceba15/UncutSkillGem.png",
       "band": {
-        "ex": [
-          0.1,
-          0.1,
-          10
-        ],
         "div": [
-          0.0645161,
-          0.0645161,
-          31
+          0.25,
+          0.333333,
+          7
+        ],
+        "ex": [
+          1,
+          1,
+          1
         ]
       },
       "spark": [
-        90.27,
-        29.1814,
-        0.1,
-        0.119048,
-        24.539,
-        39.389,
-        24.3994
+        152,
+        214.463,
+        208.295,
+        246.077,
+        367.042,
+        132.275,
+        175.285
       ],
       "seen": [
         0,
@@ -5107,41 +4865,9 @@
       ]
     },
     {
-      "id": "uncut-skill-gem-17",
-      "name": "Uncut Skill Gem (Level 17)",
-      "cat": "uncutgems",
-      "ex": 0.05,
-      "div": null,
-      "cha": null,
-      "vol": 20,
-      "liq": {
-        "ex": {
-          "s": 0,
-          "v": 1
-        }
-      },
-      "icon": "/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvR2Vtcy9VbmN1dFNraWxsR2VtIiwic2NhbGUiOjEsInJlYWxtIjoicG9lMiJ9XQ/97f0ceba15/UncutSkillGem.png",
-      "band": {
-        "ex": [
-          0.05,
-          0.05,
-          20
-        ]
-      },
-      "spark": [
-        37.5373,
-        0.267556,
-        4.97813,
-        3.23016,
-        31.4137,
-        1.67673,
-        0.0583333
-      ]
-    },
-    {
-      "id": "diluted-liquid-guilt",
-      "name": "Diluted Liquid Guilt",
-      "cat": "delirium",
+      "id": "tacatis-ire",
+      "name": "Tacati's Ire",
+      "cat": "lineagesupportgems",
       "ex": 1,
       "div": null,
       "cha": null,
@@ -5152,7 +4878,7 @@
           "v": 1
         }
       },
-      "icon": "/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQ3VycmVuY3kvRGlzdGlsbGVkRW1vdGlvbnMvRGlsdXRlZERpc3RpbGxlZEd1aWx0Iiwic2NhbGUiOjEsInJlYWxtIjoicG9lMiJ9XQ/ddbd513a9b/DilutedDistilledGuilt.png",
+      "icon": "/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvR2Vtcy9OZXcvTmV3U3VwcG9ydC9MaW5lYWdlL0xpbmVhZ2VUYWNhdGkiLCJzY2FsZSI6MSwicmVhbG0iOiJwb2UyIn1d/d5ded1baa6/LineageTacati.png",
       "band": {
         "ex": [
           1,
@@ -5161,13 +4887,136 @@
         ]
       },
       "spark": [
-        1.14,
-        8.81481,
-        13.1346,
+        20.2738,
         1,
-        80.5721,
-        4.12856,
+        1,
+        53.4891,
+        23.9772,
         1
+      ]
+    },
+    {
+      "id": "daressos-passion",
+      "name": "Daresso's Passion",
+      "cat": "lineagesupportgems",
+      "ex": 1,
+      "div": null,
+      "cha": 0.333333,
+      "vol": 1,
+      "liq": {
+        "ex": {
+          "s": 0,
+          "v": 1
+        },
+        "cha": {
+          "s": 0,
+          "v": 1
+        }
+      },
+      "icon": "/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvR2Vtcy9OZXcvTmV3U3VwcG9ydC9MaW5lYWdlL0xpbmVhZ2VEYXJlc3NvIiwic2NhbGUiOjEsInJlYWxtIjoicG9lMiJ9XQ/31805870df/LineageDaresso.png",
+      "band": {
+        "ex": [
+          1,
+          1,
+          1
+        ],
+        "cha": [
+          0.333333,
+          0.333333,
+          3
+        ]
+      },
+      "spark": [
+        176.033,
+        180.357,
+        104.4,
+        113.346,
+        115.036,
+        156.283,
+        176.508
+      ],
+      "seen": [
+        0,
+        12,
+        "ex>cha"
+      ]
+    },
+    {
+      "id": "greater-essence-of-alacrity",
+      "name": "Greater Essence of Alacrity",
+      "cat": "essences",
+      "ex": 1,
+      "div": null,
+      "cha": null,
+      "vol": 1,
+      "liq": {
+        "ex": {
+          "s": 0,
+          "v": 1
+        }
+      },
+      "icon": "/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQ3VycmVuY3kvRXNzZW5jZS9HcmVhdGVyU3BlZWRDYXN0ZXJFc3NlbmNlIiwic2NhbGUiOjEsInJlYWxtIjoicG9lMiJ9XQ/b77c25162f/GreaterSpeedCasterEssence.png",
+      "band": {
+        "ex": [
+          1,
+          1,
+          1
+        ]
+      },
+      "spark": [
+        98.8745,
+        141.48,
+        20,
+        200.095,
+        70,
+        108.082,
+        1
+      ]
+    },
+    {
+      "id": "bhatairs-vengeance",
+      "name": "Bhatair's Vengeance",
+      "cat": "lineagesupportgems",
+      "ex": 1,
+      "div": null,
+      "cha": 2,
+      "vol": 1,
+      "liq": {
+        "ex": {
+          "s": 0,
+          "v": 3
+        },
+        "cha": {
+          "s": 0,
+          "v": 2
+        }
+      },
+      "icon": "/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvR2Vtcy9OZXcvTmV3U3VwcG9ydC9MaW5lYWdlL1NoYXR0ZXJlZEZhbmciLCJzY2FsZSI6MSwicmVhbG0iOiJwb2UyIn1d/ed794a9e4b/ShatteredFang.png",
+      "band": {
+        "cha": [
+          2,
+          2,
+          1
+        ],
+        "ex": [
+          1,
+          1,
+          3
+        ]
+      },
+      "spark": [
+        40,
+        132.008,
+        60.2564,
+        48.7033,
+        135.077,
+        26.272,
+        37.5833
+      ],
+      "seen": [
+        0,
+        12,
+        "ex>cha"
       ]
     },
     {
@@ -5175,35 +5024,17 @@
       "name": "Arakaali's Lust",
       "cat": "lineagesupportgems",
       "ex": 1,
-      "div": 0.0909091,
-      "cha": 1,
+      "div": null,
+      "cha": null,
       "vol": 1,
       "liq": {
         "ex": {
           "s": 0,
           "v": 1
-        },
-        "div": {
-          "s": 0,
-          "v": 1
-        },
-        "cha": {
-          "s": 0,
-          "v": 2
         }
       },
       "icon": "/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvR2Vtcy9OZXcvTmV3U3VwcG9ydC9MaW5lYWdlL0xpbmVhZ2VBcmFrYWFsaSIsInNjYWxlIjoxLCJyZWFsbSI6InBvZTIifV0/be37cb2c77/LineageArakaali.png",
       "band": {
-        "cha": [
-          1,
-          1,
-          2
-        ],
-        "div": [
-          0.0909091,
-          0.0909091,
-          11
-        ],
         "ex": [
           1,
           1,
@@ -5216,76 +5047,172 @@
         59.0412,
         136.85,
         216.302,
-        50.6958
+        34.1305
+      ]
+    },
+    {
+      "id": "romiras-requital",
+      "name": "Romira's Requital",
+      "cat": "lineagesupportgems",
+      "ex": 1,
+      "div": null,
+      "cha": null,
+      "vol": 1,
+      "liq": {
+        "ex": {
+          "s": 0,
+          "v": 1
+        }
+      },
+      "icon": "/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvR2Vtcy9OZXcvTmV3U3VwcG9ydC9MaW5lYWdlL0xpbmVhZ2VSb21pcmEiLCJzY2FsZSI6MSwicmVhbG0iOiJwb2UyIn1d/62c07d95f0/LineageRomira.png",
+      "band": {
+        "ex": [
+          1,
+          1,
+          1
+        ]
+      },
+      "spark": [
+        116.972,
+        88.7784,
+        122.952,
+        183.525,
+        112.253,
+        144.426,
+        60.3199
+      ]
+    },
+    {
+      "id": "diluted-liquid-ire",
+      "name": "Diluted Liquid Ire",
+      "cat": "delirium",
+      "ex": 0.2,
+      "div": null,
+      "cha": null,
+      "vol": 5,
+      "liq": {
+        "ex": {
+          "s": 0,
+          "v": 1
+        }
+      },
+      "icon": "/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQ3VycmVuY3kvRGlzdGlsbGVkRW1vdGlvbnMvRGlsdXRlZERpc3RpbGxlZElyZSIsInNjYWxlIjoxLCJyZWFsbSI6InBvZTIifV0/623d6e522b/DilutedDistilledIre.png",
+      "band": {
+        "ex": [
+          0.2,
+          0.2,
+          5
+        ]
+      },
+      "spark": [
+        3.77095,
+        0.763111,
+        0.9895,
+        0.666667,
+        62.0068,
+        1.09072,
+        0.266667
+      ]
+    },
+    {
+      "id": "uncut-skill-gem-14",
+      "name": "Uncut Skill Gem (Level 14)",
+      "cat": "uncutgems",
+      "ex": 0.0555556,
+      "div": 0.0322581,
+      "cha": 0.0769231,
+      "vol": 13,
+      "liq": {
+        "ex": {
+          "s": 0,
+          "v": 1
+        },
+        "div": {
+          "s": 0,
+          "v": 1
+        },
+        "cha": {
+          "s": 0,
+          "v": 1
+        }
+      },
+      "icon": "/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvR2Vtcy9VbmN1dFNraWxsR2VtIiwic2NhbGUiOjEsInJlYWxtIjoicG9lMiJ9XQ/97f0ceba15/UncutSkillGem.png",
+      "band": {
+        "cha": [
+          0.0769231,
+          0.0769231,
+          13
+        ],
+        "div": [
+          0.0322581,
+          0.0322581,
+          31
+        ],
+        "ex": [
+          0.0555556,
+          0.0555556,
+          18
+        ]
+      },
+      "spark": [
+        0.261111,
+        15.7809,
+        2.97195,
+        5.13161,
+        4.53763,
+        10.312,
+        10.9189
       ],
       "seen": [
         0,
         12,
-        "ex>cha"
+        "ex>div"
       ]
     },
     {
-      "id": "wisdom",
-      "name": "Scroll of Wisdom",
-      "cat": "currency",
-      "ex": 0.003003,
-      "div": null,
+      "id": "uncut-skill-gem-7",
+      "name": "Uncut Skill Gem (Level 7)",
+      "cat": "uncutgems",
+      "ex": 0.0625,
+      "div": 3,
       "cha": null,
-      "vol": 333,
+      "vol": 4,
       "liq": {
         "ex": {
           "s": 0,
           "v": 1
-        }
-      },
-      "icon": "/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQ3VycmVuY3kvQ3VycmVuY3lJZGVudGlmaWNhdGlvbiIsInNjYWxlIjoxLCJyZWFsbSI6InBvZTIifV0/884f7bc58b/CurrencyIdentification.png",
-      "band": {
-        "ex": [
-          0.003003,
-          0.003003,
-          333
-        ]
-      },
-      "spark": [
-        0.00625,
-        1.07089,
-        0.204746,
-        0.81876,
-        0.0478237,
-        0.0366921,
-        0.003003
-      ]
-    },
-    {
-      "id": "dominus-grasp",
-      "name": "Dominus' Grasp",
-      "cat": "lineagesupportgems",
-      "ex": 0.333333,
-      "div": null,
-      "cha": null,
-      "vol": 3,
-      "liq": {
-        "ex": {
+        },
+        "div": {
           "s": 0,
-          "v": 1
+          "v": 12
         }
       },
-      "icon": "/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvR2Vtcy9OZXcvTmV3U3VwcG9ydC9MaW5lYWdlL0xpbmVhZ2VNZXJjeSIsInNjYWxlIjoxLCJyZWFsbSI6InBvZTIifV0/38123ca95d/LineageMercy.png",
+      "icon": "/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvR2Vtcy9VbmN1dFNraWxsR2VtIiwic2NhbGUiOjEsInJlYWxtIjoicG9lMiJ9XQ/97f0ceba15/UncutSkillGem.png",
       "band": {
         "ex": [
-          0.333333,
-          0.333333,
-          3
+          0.0625,
+          0.0625,
+          16
+        ],
+        "div": [
+          2,
+          4,
+          4
         ]
       },
       "spark": [
-        757.077,
-        641.63,
-        269.374,
-        290.872,
-        1873.84,
-        874.534,
-        400.557
+        2081.76,
+        4961.13,
+        1531.33,
+        832.529,
+        5536.77,
+        3609.37,
+        1474.74
+      ],
+      "seen": [
+        1,
+        12,
+        "ex>div"
       ]
     }
   ]
