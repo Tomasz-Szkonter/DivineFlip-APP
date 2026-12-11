@@ -22,7 +22,6 @@
   "rateHist": {
     "div": {
       "6h": [
-        522.14,
         592.895,
         594.319,
         698.468,
@@ -51,7 +50,6 @@
     },
     "cha": {
       "6h": [
-        120.388,
         122.375,
         124.286,
         131.522,
@@ -99,7 +97,7 @@
       ]
     }
   },
-  "updated": "2026-12-11T09:10:35.917Z",
+  "updated": "2026-12-11T10:30:35.196Z",
   "source": "github-action",
   "warnings": [
     "No current league has traded for 81 h (Runes of Aldur — ended?). Showing Standard until a new league starts trading."
